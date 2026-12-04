@@ -261,3 +261,22 @@ can't be assessed, because loss trajectories were not saved.
 **Interim Cora report.** Pubmed's cells (H114, H115) are still running, so the Cora hypotheses are reported with
 a conservative Bonferroni bound, 8 × p, which is at least the Holm-adjusted p. "Support" is declared early only
 if the bound is < .05; otherwise the verdict waits for the full Holm family.
+
+## Amendment 3 (2026-11-26, learner decision; before any H110-H117 estimate was computed): failed Part R reproduction check
+
+Only the mismatches themselves had been seen: values that differ from the original run, in 7 cells. No estimate, p-value or verdict for H110-H117 had been computed or inspected.
+
+- **What happened.** The exact-reproduction check passes for Part A (15 cells × 8 arms). For Part R, 7 of 50 Cora cells differ from the original run in the STEM-based arms, and sometimes in SAGE-VG, by up to 3.48 points (S0 accuracy, 0 edges, graph 9; first reported as 2.3 before the full mismatch list was printed):
+  - 0 edges: graphs 7, 8, 9;
+  - 2000 edges: graphs 2, 5, 6, 7.
+- **Probe (job 34203625).** Two affected cells were rerun twice each on three nodes. Those reruns were bit-identical to each other and to the follow-up grid, supporting repeatability for the tested cells. The cause of their disagreement with the original results remains unidentified (same code tag and CPU type).
+- **Decision.**
+  - Part A must still reproduce exactly.
+  - Part R mismatches are reported cell by cell (new value, original value, difference), and the analysis continues using the new values.
+  - H110-H117 are unaffected in definition.
+- **Correction to the original experiment.** The original H100-H104 family is reported twice, as originally reported and as recomputed with the reproducible new runs:
+  - Shared arms take the new values.
+  - S-VGr was not re-run, so its original values are used in both versions (H102).
+  - All mismatches are at 0 or 2000 edges. So only H100 and the Part R clean guardrail can change in value. Holm adjustment is recomputed across the family.
+  - H103 (Part A) reproduces exactly.
+  - Both versions also report the original Part A clean guardrail.

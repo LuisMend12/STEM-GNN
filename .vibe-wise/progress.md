@@ -4,8 +4,8 @@ No learning events recorded yet.
 
 ## Pending decision: failed Part R reproduction check
 - 2026-11-26: the pre-declared exact-reproduction check failed for Cora Part R: 7/50 cells differ from the original run in the STEM-based arms (and sometimes SAGE-VG); Part A reproduces exactly. Same CPU type everywhere; likely run-to-run floating-point nondeterminism. A probe rerunning two mismatched cells twice each is running (job 34203625).
-- Stage: awaiting reasoning (Build checkpoint): how to treat the failed check in the analysis and write-up.
-- Probe result (2026-11-26): the new code is deterministic (2 reruns x 2 cells on 3 nodes are bit-identical to the grid). The 7 mismatches are in the ORIGINAL experiment's runs (up to 2.3 points for S-VG at 2000 edges, graph 2), cause unidentified. The nondeterminism hypothesis is refuted for current runs. The original H100 at 2000 edges used 4 of the 7 affected cells.
+- Stage: resolved 2026-11-26. Learner decision: report the 7 cells, continue with the new (reproducible) values, and recompute the original H100-H104. AI feedback: show original and recomputed side by side; only H100 and the R clean guardrail can change (all mismatches at 0/2000 edges); H102's S-VGr arm was not re-run. Recorded as protocol Amendment 3.
+- Probe result (2026-11-26): the new code is deterministic (2 reruns x 2 cells on 3 nodes are bit-identical to the grid). The 7 mismatches are in the ORIGINAL experiment's runs (up to 3.48 points, S0 at 0 edges graph 9; earlier '2.3' was S-VG at 2000 edges graph 2), cause unidentified. The nondeterminism hypothesis is refuted for current runs. The original H100 at 2000 edges used 4 of the 7 affected cells.
 
 ## Pending decision: dataset extension
 - Learner asked (2026-11-25) to also run on PubMed, Wiki-CS, Arxiv, WN18RR, FB15K237, HIV, PCBA, plus an "Avg." column.
@@ -27,3 +27,21 @@ No learning events recorded yet.
 Note: learning mode started 2026-11-25, after the VGAE follow-up protocol and code
 (experiments/vgae-followup/) were already written by the AI and Codex-reviewed. Those
 design choices are AI-proposed, not learner decisions.
+
+## Interim Cora analysis (2026-11-27, job 34234992; Codex-reviewed)
+- Recomputed original H100 +0.03 -> -0.44 (still AGAINST); original R clean guardrail flips to NOT MET; H103 unchanged (SUPPORTED).
+- H110 +2.07 [+0.68,+3.45], Bonferroni bound .0511 -> pending full Holm; Q1 Cora INCONCLUSIVE (only the support p misses).
+- H113, H117 AGAINST; H111, H112, H116 pending. Pubmed A grid complete; next: q1_diagnostic pubmed, then full analysis.
+
+## Final H110-H117 analysis (2026-11-29, job 34419805; Codex results review applied)
+- No claim C1-C4 met. H110 Cora +2.07, Holm .0511 -> INCONCLUSIVE; H114 Pubmed +1.20 inconclusive; H113/H117 AGAINST; rest inconclusive.
+- Exploratory: SAGE-VG - SAGE adaptive +3.39 (15/15) Cora, +3.00 (9/9) Pubmed, incl. its own strong + weight-aware attacks; costs ~1 pt under heavy random noise on Pubmed.
+- Wiki-CS R: 13 preempted cells resubmitted (job 34419811); Wiki-CS still descriptive-only and excluded.
+
+## Wiki-CS complete (2026-11-30, job 34420592; Codex results review applied)
+- H110-H117 unchanged. Wiki-CS (descriptive): S-VG - S0 random injection +0.72..+1.49 (top level +1.49 [+0.37,+2.62]); adaptive +0.99, 8/9; S-SJ beats S-VG under adaptive by 2.31 (9/9); SAGE-VG adaptive gain only +0.90.
+- Anomaly: RUNG-lite collapses at Wiki-CS R levels 3-4 (acc ~23, macro-F1 ~4); cause unverified (prediction counts needed). RUNG-VG contrasts there are dominated by the collapse.
+
+## RUNG-lite collapse diagnostic + advisor report (2026-12-02; Codex-reviewed)
+- Wiki-CS L3-4: RUNG-lite fails to train (best val 22.8; MLP output ~uniform, single class at k=0); RUNG-VG avoids it. Mechanism (all edges kept, weak anchor) untested. Cora control fine.
+- Advisor report written as a Claude Doc: https://claude.ai/artifact/9UHG4vSqh6h9GyGLiyqEoL

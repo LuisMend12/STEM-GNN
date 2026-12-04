@@ -106,11 +106,65 @@ def reproduction(R, A):
             with open(os.path.join(OLD, f"R_level{lvl}_graph{g}_{OLD_TAG}.json")) as f:
                 old = {r["arm"]: r for r in json.load(f)["rows"]}
             for arm in OLD_R_ARMS:
+                assert R[(arm, li, g)]["level"] == lvl, (arm, li, g, R[(arm, li, g)]["level"])
                 for m in ("acc", "macro_f1"):
                     if R[(arm, li, g)][m] != old[arm][m]:
                         fail.append((lvl, g, arm, m, R[(arm, li, g)][m], old[arm][m]))
-    assert not fail, f"Part R does not reproduce the original: {fail[:5]} ({len(fail)} mismatches)"
-    print(f"Cora R: all 50 cells x {len(OLD_R_ARMS)} shared arms reproduce the original accuracy and macro-F1 exactly")
+    cells = sorted({(lvl, g) for lvl, g, *_ in fail})
+    if not fail:
+        print(f"Cora R: all 50 cells x {len(OLD_R_ARMS)} shared arms reproduce the original accuracy and macro-F1 exactly")
+        return fail
+    print(f"Cora R (Amendment 3): {len(cells)}/50 cells do not reproduce the original run "
+          f"({len(fail)} arm-metric values). Probe job 34203625 repeated two affected cells "
+          "consistently; the new values are used and H100-H104 are recomputed below. "
+          "Mismatches (values are proportions; difference is in points):")
+    for lvl, g, arm, m, new, old in fail:
+        print(f"  R level {lvl} graph {g} {arm:<9} {m:<8} "
+              f"new {new!r} original {old!r} diff_points {100 * (new - old):+.12g}")
+    return fail
+
+
+H10X_LEVELS = (0, 500, 1000, 2000, 5000)
+
+
+def original_h100_h104(R, A):
+    """Amendment 3: the original H100-H104 family, as reported and recomputed with the reproducible new Cora runs.
+    Shared arms take the new values; S-VGr (H102) was not re-run, so its original values are used in both."""
+    old_r = {}
+    for li, lvl in enumerate(H10X_LEVELS):
+        for g in range(GRAPHS):
+            with open(os.path.join(OLD, f"R_level{lvl}_graph{g}_{OLD_TAG}.json")) as f:
+                for row in json.load(f)["rows"]:
+                    old_r[(row["arm"], li, g)] = row["acc"]
+    new_r = {**old_r, **{(arm, li, g): R[(arm, li, g)]["acc"] for arm in OLD_R_ARMS
+                         for li in range(LEVELS) for g in range(GRAPHS)}}
+    cells = A_CELLS["cora"]
+    old_a = {}
+    for s_, e in cells:
+        with open(os.path.join(OLD, f"A_split{s_}_seed{e}_{OLD_TAG}.json")) as f:
+            for row in json.load(f)["rows"]:
+                old_a[(row["arm"], s_, e)] = row
+    new_a = {(arm, s_, e): {"worst_node@0.2": A[(arm, s_, e)]["old_worst_node@0.2"], "clean": A[(arm, s_, e)]["clean"]}
+             for arm in ("S-VG", "S0") for s_, e in cells}
+    print("\n# Original H100-H104 family (Amendment 3): as reported vs recomputed with the reproducible runs")
+    for label, rr, aa in (("as reported", old_r, old_a), ("recomputed", new_r, new_a)):
+        r = lambda arm, li: np.array([rr[(arm, li, g)] for g in range(GRAPHS)], dtype=float)
+        a = lambda arm, m: np.array([aa[(arm, s_, e)][m] for s_, e in cells], dtype=float)
+        tests = {"H100 S-VG - S0, R 2000": r("S-VG", 3) - r("S0", 3),
+                 "H101 S-VG - S0, R 5000": r("S-VG", 4) - r("S0", 4),
+                 "H102 S-VG - S-VGr, R 5000 (S-VGr original)": r("S-VG", 4) - r("S-VGr", 4),
+                 "H103 S-VG - S0, A worst-node@20%": a("S-VG", "worst_node@0.2") - a("S0", "worst_node@0.2"),
+                 "H104 SAGE-VG - SAGE, R 5000": r("SAGE-VG", 4) - r("SAGE", 4)}
+        res = {k: an.paired(d) for k, d in tests.items()}
+        ph = an.holm({k: v["p"] for k, v in res.items()})
+        print(f"## {label}")
+        for k, v in res.items():
+            verdict = "SUPPORTED" if v["mean"] >= 2 and ph[k] < 0.05 else ("AGAINST" if v["hi"] < 1 else "INCONCLUSIVE")
+            print(f"  {k}: {an.fmt(v)} holm={ph[k]:.4f} -> {verdict}")
+        g_r = an.paired(r("S-VG", 0) - r("S0", 0))
+        print(f"  Guardrail R clean (0 edges): {an.fmt(g_r)} -> {'MET' if guard(g_r) else 'NOT MET'}")
+        g_a = an.paired(a("S-VG", "clean") - a("S0", "clean"))
+        print(f"  Guardrail A clean: {an.fmt(g_a)} -> {'MET' if guard(g_a) else 'NOT MET'}")
 
 
 FAMILY_SIZE = 8  # H110-H117
@@ -205,6 +259,7 @@ def main(interim=False):
         elif a_files or r_files:
             print(f"{ds}: descriptive grid incomplete; skipping ({len(a_files)} A files, {len(r_files)} R files)")
     reproduction(data["cora"][0], data["cora"][1])
+    original_h100_h104(data["cora"][0], data["cora"][1])
     tests, guards = {}, {}
     for ds, (R, A, aucs) in data.items():
         r = lambda arm, li, m="acc": np.array([R[(arm, li, g)][m] for g in range(GRAPHS)], dtype=float)
