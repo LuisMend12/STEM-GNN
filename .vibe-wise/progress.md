@@ -45,3 +45,20 @@ design choices are AI-proposed, not learner decisions.
 ## RUNG-lite collapse diagnostic + advisor report (2026-12-02; Codex-reviewed)
 - Wiki-CS L3-4: RUNG-lite fails to train (best val 22.8; MLP output ~uniform, single class at k=0); RUNG-VG avoids it. Mechanism (all edges kept, weak anchor) untested. Cora control fine.
 - Advisor report written as a Claude Doc: https://claude.ai/artifact/9UHG4vSqh6h9GyGLiyqEoL
+
+## 2026-12-04 — Research question broadened (slides)
+- Learner asked to generalize the RQ beyond STEM-GNN to other architectures (e.g. SAGE).
+- Cover now asks: "Do edge weights learned from graph structure make GNNs more robust?" and is scoped to STEM-lite, SAGE and RUNG-lite.
+- Evidence gap: the "beyond simpler weighting" part (Jaccard, S-SJ) was tested only for STEM-lite. SAGE and RUNG were compared only to their unweighted versions.
+- Codex reviews: round 2 NO-GO, 3 fixes applied; round 3 GO. Deck republished as version 1796436415-cb10.
+- Pending learner decision: whether to add Jaccard arms for SAGE and RUNG (SAGE-SJ, RUNG-SJ), so the broader question is fully testable.
+
+## 2026-12-04: Jaccard arms launched, Citeseer and paper protocols designed
+- Jaccard arms SAGE-SJ and RUNG-SJ (Amendment 4): sparse differentiable Jaccard; the selfcheck passed (jobs 34876508/34876562). The grid was submitted as jobs 34877318-34877323: A = Cora 15, Pubmed 9, Wiki-CS 9; R = 50 per dataset.
+- Codex review of jaccard_arms: NO-GO with 7 items. Applied 1, 2, 3 (partly: macro-F1 added; a mismatch is recorded rather than stopping the cell), 5, 6 (the bitwise test was extended to Pubmed and Wiki-CS) and 7. Rejected 4: JSON null loads as None and compares equal.
+- Learner decision: add Citeseer, pre-registered (H124-H128 join the H120-H128 Holm family).
+- Learner decision: mirror the STEM-GNN paper's evaluation (clean, edge deletion, feature masking, degree and homophily shift, tri-objective) on Cora, PubMed, WikiCS, Arxiv and Citeseer. Primary family P (60 tests) = edge deletion at 50% and degree OOD-worst; VG vs. unweighted and VG vs. Jaccard.
+- Pending: Codex review of paper_rqs.py, prep_tags.py and followup_cs.py; data prep jobs 34877757 (Citeseer) and 34877758 (Arxiv).
+- Open for the learner: whether to keep the +2/+1 thresholds for the paper-protocol family. Effects of random deletion may be smaller. Decide before any results are seen.
+- 2026-12-05, learner decision: keep the +2 / +1 thresholds for family P, for consistency. Recorded in protocol.md before any paper result was opened.
+- Paper grid: Cora, PubMed, WikiCS and Citeseer done (200/200). Arxiv submitted as job 34900844. paper_analysis.py: Codex NO-GO; fixes 1-4 applied. Fix 5 rejected: it flagged corrupted characters, but the file is valid UTF-8.

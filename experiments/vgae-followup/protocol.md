@@ -280,3 +280,114 @@ Only the mismatches themselves had been seen: values that differ from the origin
   - All mismatches are at 0 or 2000 edges. So only H100 and the Part R clean guardrail can change in value. Holm adjustment is recomputed across the family.
   - H103 (Part A) reproduces exactly.
   - Both versions also report the original Part A clean guardrail.
+
+## Amendment 4 (2026-12-04, learner request; before any SAGE-SJ or RUNG-SJ model was trained): Jaccard arms for SAGE and RUNG-lite
+
+**Why.** The research question was broadened to "Do edge weights learned from graph structure make GNNs more robust, beyond simpler structural weights?" Only STEM-lite had a Jaccard arm (S-SJ), and S-SJ was never attacked itself, so it gives no fair adaptive comparison. This amendment adds the simpler-weight comparison for SAGE and RUNG-lite.
+
+**New arms** (`STEM-GNN/scripts/vgae_weighting/jaccard_arms.py`; followup.py and followup_extra.py are unchanged):
+- **SAGE-SJ:** SAGE-VG's model and neighbor-weight formula (same tau 0.3, eps 0.2, seed base + 700), with the VGAE cosine replaced by the structural Jaccard of the edge's endpoints.
+- **RUNG-SJ:** RUNG-VG's model with the same replacement (seed base + 702).
+- **Jaccard computation.** It is computed sparsely, with an exact hand-written gradient in the edge weights, so attacks can go through it on every dataset. It is checked against the dense scorer (forward and gradient) and a finite difference. It uses structure and attack edge weights only, never node text.
+
+**Part A** (all cells: Cora 15, Pubmed 9, Wiki-CS 9):
+- **Own attacks.** Each new arm gets the same suite as SAGE-VG and RUNG-VG, at 10% and 20% budgets and with the same seed offsets: 5 standard, 8 strong and 3 weight-aware attacks (bpda_flat, detach, twin).
+- **Validation.** Graphs are validated and saved atomically, as in the main protocol.
+- **Reproduction checks.**
+  - The stored arms must reproduce their stored clean, worst-node@10%/20% and own_all@20% values exactly on the stored graphs, or the cell stops.
+  - SAGE and RUNG-lite are retrained with their seeds, and parameter equality with the stored models is recorded.
+- **Endpoint: worst-node accuracy over the full union.** The full union is the stored expanded union plus the new graphs: 2 arms × 16 attacks = 32 per budget, so the 20% endpoint, which counts both budgets as before, adds 64. The clean graph is included. Every arm, old and new, is rescored on it. Adding graphs can only lower an arm's worst-node score; this also applies to SAGE-VG and RUNG-VG.
+
+**Part R** (all datasets, 5 levels × 10 graphs):
+- The new arms are trained on the same noisy graph and seeds as SAGE-VG and RUNG-VG.
+- SAGE, SAGE-VG, RUNG-lite and RUNG-VG are retrained in the same job. Exact agreement with the stored rows (accuracy, validation, macro-F1) is recorded, and any mismatch is reported cell by cell as in Amendment 3. Comparisons use the values from the same job.
+- Part R is descriptive.
+
+**Hypotheses (new Holm family; same rules as H110-H117: two-sided paired t, 95% CI, points; support = mean ≥ +2 and Holm p < .05; evidence against = upper CI < +1).**
+
+| ID | Comparison | Endpoint | n |
+|---|---|---|---|
+| H120 | SAGE-VG − SAGE-SJ | Cora A worst-node@20%, full union | 15 |
+| H121 | SAGE-VG − SAGE-SJ | Pubmed A worst-node@20%, full union | 9 |
+| H122 | RUNG-VG − RUNG-SJ | Cora A worst-node@20%, full union | 15 |
+| H123 | RUNG-VG − RUNG-SJ | Pubmed A worst-node@20%, full union | 9 |
+
+**Guardrails.** For each pair, Part A clean accuracy must have mean ≥ −1 and lower CI > −2.
+
+**Claim C5.** VGAE weights beat the simpler structural weight inside a model: SAGE, if H120 and H121 are both supported with their guardrails; RUNG-lite, if H122 and H123 are. This is subject to the RUNG text qualification above and to the RUNG-lite training collapse seen on Wiki-CS.
+
+**Descriptive:**
+- Wiki-CS (as in Amendment 1);
+- SAGE-SJ − SAGE and RUNG-SJ − RUNG-lite;
+- the same comparisons on the stored expanded union;
+- SAGE-VG and SAGE − their H110-era values (how much the new graphs lower them);
+- own-attack worst-node per family;
+- Part R at every level.
+
+**Effort.** Attack effort is matched between each VG/SJ pair (same suite, same offsets), but the Jaccard is parameter-free, so "detach" and "bpda_flat" act on a different gradient path than for the VGAE. These comparisons are therefore treated as stated, not as equal attack strength.
+
+## Amendment 5 (2026-12-04, learner decisions; before any Citeseer data, any paper-protocol result, or any H120-H123 output was seen): Citeseer, and the STEM-GNN paper's evaluation protocols
+
+**Decisions.** The learner asked for:
+1. more datasets: Citeseer, pre-registered;
+2. the research questions of the STEM-GNN paper (arXiv 2602.09258, Sec. 5), on the paper's node datasets plus Citeseer;
+3. confirmatory tests on the structural endpoints only.
+
+When this was written, the Amendment 4 jobs were running, but no output file had been read.
+
+### Part I: Citeseer in the attack study (`followup_cs.py`)
+- **Data** (`prep_tags.py`).
+  - Citeseer-TAG: 3,186 nodes, 6 classes, title + abstract, from Graph-COM/Text-Attributed-Graphs at a pinned revision. The pickles were read with a restricted loader.
+  - Text is re-encoded with all-MiniLM-L6-v2, as for Wiki-CS.
+  - Split 0 is the public split (120/500/2,566). Splits 1-9 are Cora-style random splits (20 training nodes per class, 500 validation, the rest test) from a fixed generator.
+- **Cells.** Part A uses Cora's layout: splits 0-2 × seeds 0-4, so n = 15. Part R has 50 cells. Arms, recipes, attack suite and Jaccard arms are identical to Cora/Pubmed (main protocol and Amendment 4).
+- **Endpoint.** Worst-node@20% over the full union (the follow-up's graphs plus the SAGE-SJ/RUNG-SJ graphs) for every Citeseer test.
+- **Family.** The tests below join the Amendment 4 family, which is now **H120-H128** with one Holm adjustment. Rules and clean guardrails are the same.
+
+| ID | Comparison | Endpoint | n |
+|---|---|---|---|
+| H124 | S-VG − S0 | Citeseer A worst-node@20%, full union | 15 |
+| H125 | RUNG-VG − RUNG-lite | Citeseer A worst-node@20%, full union | 15 |
+| H126 | SAGE-VG − SAGE | Citeseer A worst-node@20%, full union | 15 |
+| H127 | SAGE-VG − SAGE-SJ | Citeseer A worst-node@20%, full union | 15 |
+| H128 | RUNG-VG − RUNG-SJ | Citeseer A worst-node@20%, full union | 15 |
+
+H126 is the first confirmatory test of the exploratory SAGE-VG gain seen on Cora and Pubmed.
+
+### Part II: the paper's protocols (`paper_rqs.py`)
+- **Datasets.** Cora, PubMed, WikiCS and Arxiv (the paper's node datasets) plus Citeseer.
+  - Arxiv is ogbn-arxiv with the official split and title + abstract encoded like Wiki-CS.
+  - The paper's full STEM-GNN is replaced by our STEM-lite (S0), as in the rest of this study. These are evaluations that use the paper's protocols. They are not a reproduction of the paper's model or numbers.
+- **Seeds.** 10 per dataset and protocol; 20 on WikiCS, as in the paper. The standard protocol uses split = seed mod (number of splits): Arxiv has one split, so its seeds vary only initialisation and training.
+- **Arms.** All 11: S0, S-VG, S-SJ, SAGE, SAGE-VG, SAGE-SJ, GCN, RUNG-lite, RUNG-VG, RUNG-SJ, MLP-M. Recipes and seed offsets are those of `train_ext` / `fit_new`.
+- **Protocols.** All under frozen deployment. Buckets and ID splits use the repo's own functions, executed unchanged.
+  - **std:** clean test accuracy; inference-time undirected edge deletion on test nodes at p = .4/.5/.6 (nested draws, seeded by split as in the repo script); Bernoulli feature masking on test nodes at α = .4/.5/.6.
+  - **degree:** 15% low/high degree buckets, class-stratified ID split (50/25/25); OOD-worst = min(OOD-low, OOD-high).
+  - **homophily:** the same with buckets by mean one-hop feature cosine. Features define the buckets only; edge weights never see them.
+  - **tri:** feature-alignment buckets (bottom 10/20/30% = OOD3/2/1; ID = 30-80%).
+    - Fit = ID test accuracy.
+    - OOD-worst = min over OOD1-3.
+    - Perturb-mean = ID test accuracy under masking at .2/.4/.6/.8.
+    - Avg = mean of the three.
+- **Primary family P (separate Holm adjustment; 60 tests).** Each test is a paired two-sided t over seeds on one dataset, with the same support and evidence-against rules as H110-H128.
+  - Endpoints:
+    - **E1:** std test accuracy under 50% edge deletion;
+    - **E2:** degree-shift OOD-worst.
+  - Comparisons:
+    - VG − unweighted: S-VG − S0, SAGE-VG − SAGE, RUNG-VG − RUNG-lite;
+    - VG − Jaccard: S-VG − S-SJ, SAGE-VG − SAGE-SJ, RUNG-VG − RUNG-SJ.
+  - Size: 6 comparisons × 2 endpoints × 5 datasets.
+  - **Guardrail:** std clean accuracy of the same pair and dataset, mean ≥ −1 and lower CI > −2.
+- **Descriptive:**
+  - edge deletion at .4/.6;
+  - feature masking (a control: structure-only weights cannot react to features);
+  - homophily shift;
+  - every tri-objective quantity;
+  - ID accuracies, GCN and MLP-M;
+  - per-dataset tables in the paper's layout.
+- **Caveats.**
+  - Seeds share splits (always on Arxiv and Citeseer's std protocol), so the t-tests are conditional on these splits, as before.
+  - The RUNG-lite training collapse seen on Wiki-CS may recur.
+  - The thresholds (+2 support, +1 against) are kept from the attack study for consistency. Random deletion and shift effects may be smaller, so means and intervals are reported for every test.
+
+**Amendment 5 threshold confirmation (2026-12-05, learner decision).** Family P keeps support = mean ≥ +2 points and Holm p < .05, and evidence against = upper CI < +1. The reason is consistency with H110-H128. This was decided before any paper-protocol result file was opened. Only the selfcheck's single smoke-test seed (Cora, seed 0) had been printed, and it is not part of the analysis.
