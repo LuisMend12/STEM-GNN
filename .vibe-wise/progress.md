@@ -62,3 +62,9 @@ design choices are AI-proposed, not learner decisions.
 - Open for the learner: whether to keep the +2/+1 thresholds for the paper-protocol family. Effects of random deletion may be smaller. Decide before any results are seen.
 - 2026-12-05, learner decision: keep the +2 / +1 thresholds for family P, for consistency. Recorded in protocol.md before any paper result was opened.
 - Paper grid: Cora, PubMed, WikiCS and Citeseer done (200/200). Arxiv submitted as job 34900844. paper_analysis.py: Codex NO-GO; fixes 1-4 applied. Fix 5 rejected: it flagged corrupted characters, but the file is valid UTF-8.
+
+## 2026-12-06: Family P (paper protocols) results
+- Arxiv 40/40 done (8 tasks preempted and resubmitted as job 34909706). The analysis ran on the cluster (job 34940948) on 240 files with one code hash. Output: experiments/vgae-followup/paper_analysis.txt on the cluster.
+- Result: 1 of 60 supported, Wiki-CS RUNG-VG − RUNG-lite at E1 (+2.39, Holm p = .0006). Clean accuracy is +2.59 for the same pair, so the gain is in clean accuracy and simply persists under edge deletion. It also reflects RUNG-lite's known training collapse on Wiki-CS (sd 1.84 vs 0.43). Other verdicts: 47 against (no gain ≥ +1 point; this does not mean harmful), 12 inconclusive (mostly the noisy Cora and Citeseer cells).
+- Codex review: GO with a framing requirement. Describe the result as a clean-accuracy gain, not a robustness gain, and do not present it as structure-only, since RUNG's coefficients read text. Codex's quoted table means were wrong, but its differences were right; I checked the differences myself.
+- The watcher was down overnight; 25 attack cells stalled and were resubmitted at 08:52. H120-H128 is still waiting on Wiki-CS (0/9) and Citeseer (0/15) Jaccard cells.
