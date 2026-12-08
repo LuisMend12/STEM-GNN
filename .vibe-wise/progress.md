@@ -68,3 +68,8 @@ design choices are AI-proposed, not learner decisions.
 - Result: 1 of 60 supported, Wiki-CS RUNG-VG − RUNG-lite at E1 (+2.39, Holm p = .0006). Clean accuracy is +2.59 for the same pair, so the gain is in clean accuracy and simply persists under edge deletion. It also reflects RUNG-lite's known training collapse on Wiki-CS (sd 1.84 vs 0.43). Other verdicts: 47 against (no gain ≥ +1 point; this does not mean harmful), 12 inconclusive (mostly the noisy Cora and Citeseer cells).
 - Codex review: GO with a framing requirement. Describe the result as a clean-accuracy gain, not a robustness gain, and do not present it as structure-only, since RUNG's coefficients read text. Codex's quoted table means were wrong, but its differences were right; I checked the differences myself.
 - The watcher was down overnight; 25 attack cells stalled and were resubmitted at 08:52. H120-H128 is still waiting on Wiki-CS (0/9) and Citeseer (0/15) Jaccard cells.
+
+## 2026-12-07: Slides updated
+- Deck v1796676071-8855 (https://claude.ai/artifact/HVyrPBNMP3s1yqN11iMBuh): new slides paper (family P table), masking (exploratory lead), status (H120-H128 progress); updated cover, setup, answer, caveats, next.
+- Codex fact-check: NO-GO with 8 items. Applied 1-4 and 7, plus the column label from 6. Rejected 6's ranges (they mixed up pairs; recomputed from paper_analysis.txt), 5 (H120-H123 are SAGE/RUNG, not STEM-lite) and 8's title change (the title is the learner's chosen research question; the pass is already qualified on the slide).
+- Cluster: the self-renewing watcher job watch_sj (34961903) now resubmits stalled attack cells.
