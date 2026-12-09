@@ -1,0 +1,145 @@
+S-SJ was never attacked itself (Amendment 6): every S-VG - S-SJ attack comparison is of the U_exp kind.
+
+## H120-H128: 9 tests, one Holm adjustment; worst-node@20% on the full union (points)
+support = mean >= +2 and Holm p < 0.05; against = upper CI < +1; clean guardrail = mean >= -1 and lower CI > -2
+H120 cora      SAGE-VG  - SAGE-SJ   +2.62 [+2.29, +2.95] p=0.0000 wins 15/15 holm=0.0000 -> SUPPORTED   [clean -0.13, lo -0.40: guardrail MET]
+H121 pubmed    SAGE-VG  - SAGE-SJ   +3.04 [+2.39, +3.69] p=0.0000 wins 9/9 holm=0.0000 -> SUPPORTED   [clean -0.15, lo -0.41: guardrail MET]
+H122 cora      RUNG-VG  - RUNG-SJ   +3.54 [+1.22, +5.86] p=0.0056 wins 11/15 holm=0.0224 -> SUPPORTED   [clean +0.95, lo +0.17: guardrail MET]
+H123 pubmed    RUNG-VG  - RUNG-SJ   -0.52 [-3.44, +2.39] p=0.6895 wins 5/9 holm=1.0000 -> INCONCLUSIVE   [clean -0.21, lo -0.76: guardrail MET]
+H124 citeseer  S-VG     - S0        +2.21 [+1.60, +2.81] p=0.0000 wins 14/15 holm=0.0000 -> SUPPORTED   [clean -0.13, lo -0.48: guardrail MET]
+H125 citeseer  RUNG-VG  - RUNG-lite +1.05 [-3.16, +5.25] p=0.6018 wins 10/15 holm=1.0000 -> INCONCLUSIVE   [clean +0.18, lo -0.17: guardrail MET]
+H126 citeseer  SAGE-VG  - SAGE      +2.79 [+2.16, +3.41] p=0.0000 wins 15/15 holm=0.0000 -> SUPPORTED   [clean -0.17, lo -0.54: guardrail MET]
+H127 citeseer  SAGE-VG  - SAGE-SJ   +2.99 [+2.41, +3.56] p=0.0000 wins 15/15 holm=0.0000 -> SUPPORTED   [clean -0.18, lo -0.58: guardrail MET]
+H128 citeseer  RUNG-VG  - RUNG-SJ   +1.52 [-3.35, +6.39] p=0.5145 wins 12/15 holm=1.0000 -> INCONCLUSIVE   [clean +0.12, lo -0.08: guardrail MET]
+
+Claim C5 (SAGE): MET (H120 and H121, with guardrails)
+Claim C5 (RUNG-lite): NOT MET (H122 and H123, with guardrails; subject to the RUNG text qualification)
+
+## Family M (Amendment 6): 15 tests, one Holm adjustment (points)
+M1 = (VG - base) on U_std minus on U_full: positive = gain larger under the weaker evaluation
+M2 = (VG - SJ) on U_full minus on U_exp: positive = Jaccard baseline looked stronger while unattacked
+M1 cora      S-VG     - S0        +0.90 [+0.38, +1.42] p=0.0024 wins 13/15 holm=0.0308 -> INCONCLUSIVE
+M1 cora      SAGE-VG  - SAGE      +0.96 [+0.52, +1.40] p=0.0004 wins 13/15 holm=0.0054 -> INCONCLUSIVE
+M1 cora      RUNG-VG  - RUNG-lite +0.13 [-0.34, +0.59] p=0.5611 wins 9/15 holm=1.0000 -> AGAINST
+M2 cora      SAGE-VG  - SAGE-SJ   -0.27 [-0.45, -0.09] p=0.0058 wins 3/15 holm=0.0582 -> AGAINST
+M2 cora      RUNG-VG  - RUNG-SJ   +0.64 [+0.09, +1.18] p=0.0252 wins 12/15 holm=0.1764 -> INCONCLUSIVE
+M1 pubmed    S-VG     - S0        +0.58 [-0.21, +1.38] p=0.1288 wins 7/9 holm=0.6442 -> INCONCLUSIVE
+M1 pubmed    SAGE-VG  - SAGE      +0.31 [-0.34, +0.97] p=0.3007 wins 6/9 holm=1.0000 -> AGAINST
+M1 pubmed    RUNG-VG  - RUNG-lite +1.40 [+0.45, +2.35] p=0.0095 wins 7/9 holm=0.0857 -> INCONCLUSIVE
+M2 pubmed    SAGE-VG  - SAGE-SJ   -0.03 [-0.18, +0.12] p=0.6268 wins 4/9 holm=1.0000 -> AGAINST
+M2 pubmed    RUNG-VG  - RUNG-SJ   +0.30 [+0.12, +0.47] p=0.0047 wins 8/9 holm=0.0522 -> AGAINST
+M1 citeseer  S-VG     - S0        +0.32 [+0.17, +0.48] p=0.0005 wins 13/15 holm=0.0064 -> AGAINST
+M1 citeseer  SAGE-VG  - SAGE      +0.47 [+0.19, +0.75] p=0.0027 wins 13/15 holm=0.0330 -> AGAINST
+M1 citeseer  RUNG-VG  - RUNG-lite +0.72 [+0.16, +1.29] p=0.0157 wins 11/15 holm=0.1255 -> INCONCLUSIVE
+M2 citeseer  SAGE-VG  - SAGE-SJ   +0.19 [+0.02, +0.36] p=0.0325 wins 12/15 holm=0.1953 -> AGAINST
+M2 citeseer  RUNG-VG  - RUNG-SJ   +0.07 [-0.17, +0.31] p=0.5398 wins 8/15 holm=1.0000 -> AGAINST
+
+Claim C-M1: NOT MET (an M1 test supported: False; an M1 mean below -2: False)
+Claim C-M2: NOT MET (an M2 test supported: False)
+
+## Descriptive: M1/M2 on Wiki-CS (1/9 cells)
+fewer than 2 cells: not reported
+
+## Descriptive: worst-node@20% (%) along U_std -> U_exp -> U_full (Cora also U_orig, the original set)
+
+### cora (n = 15)
+S0         orig  38.35  std  38.23  exp  33.98  full  33.07
+S-VG       orig  41.43  std  41.10  exp  36.04  full  35.04
+S-SJ       orig  39.22  std  38.97  exp  34.27  full  33.15
+SAGE       orig  36.11  std  35.90  exp  31.58  full  30.66
+SAGE-VG    orig  40.41  std  40.00  exp  34.97  full  33.79
+SAGE-SJ    orig  36.74  std  36.48  exp  32.08  full  31.17
+GCN        orig  35.79  std  35.40  exp  29.37  full  28.38
+RUNG-lite  orig  56.01  std  54.97  exp  50.36  full  48.90
+RUNG-VG    orig  57.86  std  56.40  exp  51.33  full  50.19
+RUNG-SJ    orig  54.48  std  53.50  exp  48.43  full  46.65
+MLP-M      orig  69.95  std  69.95  exp  69.95  full  69.95
+gap (points)
+S-VG     - S0        orig  +3.09  std  +2.87  exp  +2.07  full  +1.97
+SAGE-VG  - SAGE      orig  +4.30  std  +4.10  exp  +3.39  full  +3.14
+RUNG-VG  - RUNG-lite orig  +1.85  std  +1.42  exp  +0.97  full  +1.29
+SAGE-VG  - SAGE-SJ   orig  +3.68  std  +3.51  exp  +2.89  full  +2.62
+RUNG-VG  - RUNG-SJ   orig  +3.38  std  +2.89  exp  +2.90  full  +3.54
+S-VG     - S-SJ      orig  +2.21  std  +2.12  exp  +1.77  full  +1.89
+
+### pubmed (n = 9)
+S0         std  42.32  exp  33.80  full  32.85
+S-VG       std  44.15  exp  35.00  full  34.09
+S-SJ       std  42.47  exp  34.14  full  33.06
+SAGE       std  35.70  exp  28.02  full  27.08
+SAGE-VG    std  39.01  exp  31.02  full  30.07
+SAGE-SJ    std  35.76  exp  27.95  full  27.03
+GCN        std  33.20  exp  24.78  full  23.87
+RUNG-lite  std  50.08  exp  43.77  full  42.52
+RUNG-VG    std  50.50  exp  42.47  full  41.54
+RUNG-SJ    std  49.55  exp  43.29  full  42.07
+MLP-M      std  74.51  exp  74.51  full  74.51
+gap (points)
+S-VG     - S0        std  +1.82  exp  +1.20  full  +1.24
+SAGE-VG  - SAGE      std  +3.31  exp  +3.00  full  +2.99
+RUNG-VG  - RUNG-lite std  +0.42  exp  -1.30  full  -0.98
+SAGE-VG  - SAGE-SJ   std  +3.25  exp  +3.07  full  +3.04
+RUNG-VG  - RUNG-SJ   std  +0.95  exp  -0.82  full  -0.52
+S-VG     - S-SJ      std  +1.68  exp  +0.86  full  +1.03
+
+### citeseer (n = 15)
+S0         std  39.29  exp  35.55  full  34.53
+S-VG       std  41.82  exp  37.73  full  36.74
+S-SJ       std  39.26  exp  35.32  full  34.22
+SAGE       std  34.67  exp  31.33  full  30.07
+SAGE-VG    std  37.93  exp  33.95  full  32.86
+SAGE-SJ    std  34.72  exp  31.15  full  29.87
+GCN        std  30.97  exp  25.82  full  24.49
+RUNG-lite  std  37.84  exp  34.62  full  33.47
+RUNG-VG    std  39.61  exp  35.56  full  34.51
+RUNG-SJ    std  37.90  exp  34.11  full  32.99
+MLP-M      std  68.57  exp  68.57  full  68.57
+gap (points)
+S-VG     - S0        std  +2.53  exp  +2.19  full  +2.21
+SAGE-VG  - SAGE      std  +3.26  exp  +2.62  full  +2.79
+RUNG-VG  - RUNG-lite std  +1.77  exp  +0.94  full  +1.05
+SAGE-VG  - SAGE-SJ   std  +3.21  exp  +2.80  full  +2.99
+RUNG-VG  - RUNG-SJ   std  +1.71  exp  +1.45  full  +1.52
+S-VG     - S-SJ      std  +2.56  exp  +2.41  full  +2.51
+
+## Descriptive: weight-aware share of own-attack drop, own_all - own_strong @20% (points; <= 0)
+cora      S-VG     -1.76 [-1.97, -1.55] p=0.0000 wins 0/15
+cora      SAGE-VG  -1.83 [-2.17, -1.49] p=0.0000 wins 0/15
+cora      RUNG-VG  -1.15 [-1.35, -0.95] p=0.0000 wins 0/15
+cora      SAGE-SJ  -0.63 [-0.75, -0.50] p=0.0000 wins 0/15
+cora      RUNG-SJ  -0.47 [-0.61, -0.34] p=0.0000 wins 0/15
+pubmed    S-VG     -1.42 [-1.61, -1.23] p=0.0000 wins 0/9
+pubmed    SAGE-VG  -1.03 [-1.15, -0.92] p=0.0000 wins 0/9
+pubmed    RUNG-VG  -1.22 [-1.63, -0.81] p=0.0001 wins 0/9
+pubmed    SAGE-SJ  -0.36 [-0.40, -0.33] p=0.0000 wins 0/9
+pubmed    RUNG-SJ  -0.48 [-0.62, -0.34] p=0.0001 wins 0/9
+citeseer  S-VG     -0.79 [-1.07, -0.50] p=0.0000 wins 0/15
+citeseer  SAGE-VG  -0.48 [-0.69, -0.28] p=0.0002 wins 0/15
+citeseer  RUNG-VG  -1.22 [-1.38, -1.06] p=0.0000 wins 0/15
+citeseer  SAGE-SJ  -0.52 [-0.76, -0.28] p=0.0004 wins 0/15
+citeseer  RUNG-SJ  -0.63 [-0.82, -0.45] p=0.0000 wins 0/15
+
+## Descriptive: each Jaccard arm's own drop when its attacks are added, U_exp - U_full (points; >= 0)
+cora      SAGE-SJ  +0.91 [+0.69, +1.13] p=0.0000 wins 15/15
+cora      RUNG-SJ  +1.78 [+1.20, +2.36] p=0.0000 wins 15/15
+pubmed    SAGE-SJ  +0.92 [+0.52, +1.32] p=0.0007 wins 9/9
+pubmed    RUNG-SJ  +1.23 [+0.83, +1.62] p=0.0001 wins 9/9
+citeseer  SAGE-SJ  +1.28 [+1.08, +1.49] p=0.0000 wins 15/15
+citeseer  RUNG-SJ  +1.12 [+0.85, +1.39] p=0.0000 wins 15/15
+
+## Descriptive: H120-H128 scored on U_exp instead of U_full (shown only; never a verdict)
+H120 cora      SAGE-VG  - SAGE-SJ   +2.89 [+2.49, +3.30] p=0.0000 wins 15/15 holm=0.0000 -> would be SUPPORTED
+H121 pubmed    SAGE-VG  - SAGE-SJ   +3.07 [+2.49, +3.65] p=0.0000 wins 9/9 holm=0.0000 -> would be SUPPORTED
+H122 cora      RUNG-VG  - RUNG-SJ   +2.90 [+0.85, +4.95] p=0.0090 wins 12/15 holm=0.0359 -> would be SUPPORTED
+H123 pubmed    RUNG-VG  - RUNG-SJ   -0.82 [-3.77, +2.13] p=0.5391 wins 5/9 holm=1.0000 -> would be INCONCLUSIVE
+H124 citeseer  S-VG     - S0        +2.19 [+1.63, +2.74] p=0.0000 wins 14/15 holm=0.0000 -> would be SUPPORTED
+H125 citeseer  RUNG-VG  - RUNG-lite +0.94 [-3.20, +5.08] p=0.6345 wins 10/15 holm=1.0000 -> would be INCONCLUSIVE
+H126 citeseer  SAGE-VG  - SAGE      +2.62 [+2.16, +3.09] p=0.0000 wins 15/15 holm=0.0000 -> would be SUPPORTED
+H127 citeseer  SAGE-VG  - SAGE-SJ   +2.80 [+2.25, +3.35] p=0.0000 wins 15/15 holm=0.0000 -> would be SUPPORTED
+H128 citeseer  RUNG-VG  - RUNG-SJ   +1.45 [-3.37, +6.27] p=0.5289 wins 12/15 holm=1.0000 -> would be INCONCLUSIVE
+
+## Reproduction flags (retrained SAGE / RUNG-lite parameters equal to stored models)
+cora      cells 15: 30/30 equal
+pubmed    cells 9: 18/18 equal
+citeseer  cells 15: 30/30 equal
+wikics    cells 1: 2/2 equal

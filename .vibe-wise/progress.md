@@ -73,3 +73,10 @@ design choices are AI-proposed, not learner decisions.
 - Deck v1796676071-8855 (https://claude.ai/artifact/HVyrPBNMP3s1yqN11iMBuh): new slides paper (family P table), masking (exploratory lead), status (H120-H128 progress); updated cover, setup, answer, caveats, next.
 - Codex fact-check: NO-GO with 8 items. Applied 1-4 and 7, plus the column label from 6. Rejected 6's ranges (they mixed up pairs; recomputed from paper_analysis.txt), 5 (H120-H123 are SAGE/RUNG, not STEM-lite) and 8's title change (the title is the learner's chosen research question; the pass is already qualified on the slide).
 - Cluster: the self-renewing watcher job watch_sj (34961903) now resubmits stalled attack cells.
+
+## 2026-12-09: Amendment 6 (family M) and H120-H128 results
+- Learner decision: pre-register the methodological analysis first. Amendment 6 written (M1 = gain shrinkage from U_std to U_full; M2 = change in VG-vs-Jaccard gap once Jaccard arms are attacked; 15 tests, +2/+1 rules). Codex: GO with one wording fix (applied).
+- analyze_jaccard.py: Codex NO-GO with 3 fixes (duplicate-row check, row split/seed check, sign of own-drop label), all applied. Ran on cluster job 35077798; output experiments/vgae-followup/jaccard_analysis.txt.
+- H120-H128: SUPPORTED H120 (+2.62), H121 (+3.04), H122 (+3.54), H124 (+2.21), H126 (+2.79), H127 (+2.99); inconclusive H123, H125, H128. All guardrails met. C5 SAGE MET; C5 RUNG NOT MET (H123).
+- Family M: 0/15 supported. M1 shrinkage 0.13-1.40 points; M2 between -0.27 and +0.64. C-M1 and C-M2 NOT MET: the "weak evaluation inflates comparisons" hypothesis was not supported at the +2 bar. Absolute worst-node drops a lot (e.g. Pubmed S0 42.3 -> 32.9), but gaps between arms are stable.
+- Codex results review: verdicts, Holm values and gap arithmetic verified. Its NO-GO on a hash mismatch was a prompt error (I gave the script hash, not the output file hash). Caveats to keep: SAGE's gain is specific to adaptive attacks (family P vs SAGE-SJ was AGAINST on random deletion and degree shift); Wiki-CS 1/9; RUNG CIs wide; attack convergence not recorded; effort not matched.

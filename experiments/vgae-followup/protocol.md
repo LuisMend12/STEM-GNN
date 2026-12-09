@@ -391,3 +391,48 @@ H126 is the first confirmatory test of the exploratory SAGE-VG gain seen on Cora
   - The thresholds (+2 support, +1 against) are kept from the attack study for consistency. Random deletion and shift effects may be smaller, so means and intervals are reported for every test.
 
 **Amendment 5 threshold confirmation (2026-12-05, learner decision).** Family P keeps support = mean ≥ +2 points and Holm p < .05, and evidence against = upper CI < +1. The reason is consistency with H110-H128. This was decided before any paper-protocol result file was opened. Only the selfcheck's single smoke-test seed (Cora, seed 0) had been printed, and it is not part of the analysis.
+
+## Amendment 6 (2026-12-09, learner decision; before any H120-H128 output or any quantity below was computed): how much weak evaluation inflates the comparisons
+
+**Why.** The candidate methodological contribution is: "claims that learned edge weighting improves robustness need attacks that are strong and aimed at the weights, and simple baselines that are attacked too." This amendment tests it on stored Part A results only, with no new training or attacks. The Amendment 4 / Part I result files (`*_sj.json`) were listed and their field names read to design this. No accuracy value from them, and no H120-H128 estimate, had been computed or printed. The learner chose to pre-register before computing.
+
+**Data.** Part A worst-node@20% from the `*_sj.json` files. Confirmatory datasets: Cora (n = 15), Pubmed (n = 9) and Citeseer (n = 15). Wiki-CS is descriptive only (Amendment 1), whenever its cells finish.
+
+**Attack sets (all nested, all include the clean graph, both budgets as in the main protocol).**
+- **U_std:** the standard suite only (`std_worst_node@0.2` in `rows_parent_union`): the five PRBCD variants on each attacked arm plus SAGE-surrogate transfer. This is the closest stored analogue of the original, weaker evaluation, and it exists on every dataset.
+- **U_exp:** the expanded union (`worst_node@0.2` in `rows_parent_union`): U_std plus the strong suite, GCN transfer and the weight-aware attacks on the VG arms.
+- **U_full:** the full union (`worst_node@0.2` in `rows_full_union`): U_exp plus every attack aimed at SAGE-SJ and RUNG-SJ.
+
+**Family M (one Holm adjustment, 15 tests; separate from H120-H128 and P; two-sided paired t over cells; 95% CI; points).** Thresholds follow the learner's decision to keep the same rules everywhere: **support** = mean ≥ +2 and Holm p < .05; **evidence against** = upper CI < +1; otherwise inconclusive.
+
+| ID | Quantity (per cell) | Pairs | Datasets | Tests |
+|---|---|---|---|---|
+| M1 | **Gain shrinkage under the fuller evaluation:** (VG − base) on U_std minus (VG − base) on U_full | S-VG − S0, SAGE-VG − SAGE, RUNG-VG − RUNG-lite | Cora, Pubmed, Citeseer | 9 |
+| M2 | **Unattacked-baseline bias:** (VG − SJ) on U_full minus (VG − SJ) on U_exp, i.e. how much the VG-vs-Jaccard gap changes once the Jaccard arm is attacked itself | SAGE-VG − SAGE-SJ, RUNG-VG − RUNG-SJ | Cora, Pubmed, Citeseer | 6 |
+
+Positive M1 means the learned-weight gain is larger under the weaker evaluation. Positive M2 means the Jaccard baseline looked stronger, relative to the VG arm, while it was not attacked.
+
+**Why M2 is a gap and not the Jaccard arm's own drop.** Adding graphs can only lower an arm's worst-node score, so "SJ loses accuracy when attacked" is guaranteed to be ≥ 0 and is reported descriptively only. The VG arm is rescored on the same new graphs, so the change in the gap can have either sign.
+
+**Claims.**
+- **C-M1 (the fuller evaluation protocol shrinks the learned-weight gain; this does not isolate attack strength per graph):** at least one M1 test supported, and no M1 test with a mean below −2.
+- **C-M2 (an unattacked simple baseline distorts the comparison):** at least one M2 test supported.
+- The methodological contribution is stated as supported only for the pairs and datasets whose tests are supported; otherwise it is reported as a hypothesis with its estimates.
+
+**Descriptive (no tests):**
+- every M1/M2 quantity on Wiki-CS;
+- the three-step path U_std → U_exp → U_full for each arm's worst-node and each pair's gap;
+- for Cora only, the original attack set (`old_worst_node@0.2`) as a fourth, weakest step;
+- the weight-aware share of the drop: `own_all@0.2 − own_strong@0.2` for S-VG, SAGE-VG, RUNG-VG, SAGE-SJ and RUNG-SJ;
+- each SJ arm's own drop (U_exp − U_full);
+- whether any H120-H128 verdict would differ if scored on U_exp instead of U_full (shown, never used as a verdict).
+
+**Known instance, stated in advance.** S-SJ (STEM-lite with Jaccard weights) was never attacked itself in any part of this study. Every S-VG − S-SJ attack-study comparison, including the descriptive Wiki-CS "S-SJ beats S-VG by 2.31" from H110-H117, is therefore of the U_exp kind that M2 examines, and is reported with that caveat. No S-SJ attacks are added by this amendment.
+
+**Caveats.**
+- U_std → U_full adds both more attacks and different attack types; M1 measures the combined effect of the evaluation an author might have stopped at, not attack strength per graph.
+- Attack effort is not matched between arms (main protocol, Amendment 4); M1 and M2 are statements about these evaluation protocols, not about equal attack budgets.
+- Attack convergence was not recorded, so U_full is not a guaranteed worst case; stronger attacks could shrink gains further.
+- Prior work (e.g. Mujkanovic et al., NeurIPS 2022) already shows that adaptive attacks break many GNN defenses; any contribution here is the measurement for learned structural edge weighting and its simple baselines, and is positioned after a prior-art check.
+
+**Analysis code.** One script computes H120-H128 (Amendments 4-5, as registered) and family M, and is Codex-reviewed before it runs on the cluster.
