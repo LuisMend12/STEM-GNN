@@ -1,0 +1,51 @@
+## Family D (Amendment 7): 6 tests, one Holm adjustment
+D1 = AUC(VGAE) - AUC(Jaccard), retained vs inserted edges (AUC points); support >= +5, against upper CI < +2
+D2 = inserted-edge weight share, Jaccard minus VGAE (percentage points); support >= +2, against upper CI < +1
+D1 cora      +20.75 [+19.86, +21.64] p=0.0000 wins 15/15 holm=0.0000 -> SUPPORTED
+D2 cora      +6.06 [+5.91, +6.21] p=0.0000 wins 15/15 holm=0.0000 -> SUPPORTED
+D1 pubmed    +14.35 [+13.09, +15.60] p=0.0000 wins 9/9 holm=0.0000 -> SUPPORTED
+D2 pubmed    +7.37 [+7.09, +7.65] p=0.0000 wins 9/9 holm=0.0000 -> SUPPORTED
+D1 citeseer  +19.02 [+18.38, +19.66] p=0.0000 wins 15/15 holm=0.0000 -> SUPPORTED
+D2 citeseer  +8.50 [+7.76, +9.24] p=0.0000 wins 15/15 holm=0.0000 -> SUPPORTED
+
+## Reading (fixed in advance)
+cora      D1 SUPPORTED    D2 SUPPORTED    -> detection
+pubmed    D1 SUPPORTED    D2 SUPPORTED    -> detection
+citeseer  D1 SUPPORTED    D2 SUPPORTED    -> detection
+
+## Descriptive: per-scorer means over cells
+cora      AUC VGAE 0.767  Jaccard 0.560 | inserted-edge weight share: VGAE 35.63%  Jaccard 41.70%  uniform 42.10%
+pubmed    AUC VGAE 0.788  Jaccard 0.645 | inserted-edge weight share: VGAE 39.59%  Jaccard 46.96%  uniform 46.99%
+citeseer  AUC VGAE 0.795  Jaccard 0.604 | inserted-edge weight share: VGAE 39.38%  Jaccard 47.89%  uniform 48.41%
+
+## Descriptive: D1 and D2 by attack kind (points)
+cora      std      D1 +19.95 [+18.70, +21.20] p=0.0000 wins 15/15 (cells 15/15) | D2 +6.14 [+5.97, +6.31] p=0.0000 wins 15/15 (cells 15/15)
+cora      strong   D1 +20.76 [+20.02, +21.49] p=0.0000 wins 15/15 (cells 15/15) | D2 +4.87 [+4.73, +5.01] p=0.0000 wins 15/15 (cells 15/15)
+cora      weight   D1 +22.05 [+21.10, +23.01] p=0.0000 wins 15/15 (cells 15/15) | D2 +9.12 [+8.91, +9.33] p=0.0000 wins 15/15 (cells 15/15)
+pubmed    std      D1 +12.54 [+11.28, +13.79] p=0.0000 wins 9/9 (cells 9/9) | D2 +4.59 [+4.27, +4.90] p=0.0000 wins 9/9 (cells 9/9)
+pubmed    strong   D1 +12.60 [+11.22, +13.98] p=0.0000 wins 9/9 (cells 9/9) | D2 +6.81 [+6.52, +7.10] p=0.0000 wins 9/9 (cells 9/9)
+pubmed    weight   D1 +22.03 [+20.97, +23.08] p=0.0000 wins 9/9 (cells 9/9) | D2 +13.51 [+12.85, +14.18] p=0.0000 wins 9/9 (cells 9/9)
+citeseer  std      D1 +17.08 [+16.34, +17.82] p=0.0000 wins 15/15 (cells 15/15) | D2 +5.78 [+5.64, +5.92] p=0.0000 wins 15/15 (cells 15/15)
+citeseer  strong   D1 +17.97 [+17.13, +18.81] p=0.0000 wins 15/15 (cells 15/15) | D2 +8.35 [+7.48, +9.22] p=0.0000 wins 15/15 (cells 15/15)
+citeseer  weight   D1 +25.07 [+23.79, +26.35] p=0.0000 wins 15/15 (cells 15/15) | D2 +13.47 [+11.83, +15.10] p=0.0000 wins 15/15 (cells 15/15)
+
+## Descriptive: D1 and D2 by attacked arm (points)
+cora      SAGE-VG  D1 +11.34 [+10.59, +12.09] p=0.0000 wins 15/15 (cells 15/15) | D2 +2.29 [+2.13, +2.45] p=0.0000 wins 15/15 (cells 15/15)
+cora      SAGE-SJ  D1 +30.16 [+28.93, +31.39] p=0.0000 wins 15/15 (cells 15/15) | D2 +9.84 [+9.65, +10.02] p=0.0000 wins 15/15 (cells 15/15)
+pubmed    SAGE-VG  D1 +1.09 [-1.10, +3.28] p=0.2843 wins 5/9 (cells 9/9) | D2 +1.22 [+0.76, +1.67] p=0.0003 wins 9/9 (cells 9/9)
+pubmed    SAGE-SJ  D1 +27.60 [+27.15, +28.05] p=0.0000 wins 9/9 (cells 9/9) | D2 +13.53 [+13.02, +14.03] p=0.0000 wins 9/9 (cells 9/9)
+citeseer  SAGE-VG  D1 +9.83 [+8.97, +10.69] p=0.0000 wins 15/15 (cells 15/15) | D2 +2.96 [+2.54, +3.38] p=0.0000 wins 15/15 (cells 15/15)
+citeseer  SAGE-SJ  D1 +28.22 [+27.56, +28.87] p=0.0000 wins 15/15 (cells 15/15) | D2 +14.05 [+12.87, +15.22] p=0.0000 wins 15/15 (cells 15/15)
+
+## Descriptive: clean-graph weight sharpness (test nodes with degree >= 2)
+cora      VGAE     effective neighbors / degree 0.984  within-neighborhood sd of score/tau 0.205
+cora      Jaccard  effective neighbors / degree 0.983  within-neighborhood sd of score/tau 0.165
+pubmed    VGAE     effective neighbors / degree 0.981  within-neighborhood sd of score/tau 0.235
+pubmed    Jaccard  effective neighbors / degree 0.996  within-neighborhood sd of score/tau 0.056
+citeseer  VGAE     effective neighbors / degree 0.991  within-neighborhood sd of score/tau 0.133
+citeseer  Jaccard  effective neighbors / degree 0.986  within-neighborhood sd of score/tau 0.131
+
+## Descriptive: attack edits that are deletions, and graphs with no inserted edge
+cora      deletions 13.93% of edits; graphs without insertions 0, with insertions but none reaching a test node 0, of 480; graphs used: D1 480, D2 480
+pubmed    deletions 1.83% of edits; graphs without insertions 0, with insertions but none reaching a test node 0, of 288; graphs used: D1 288, D2 288
+citeseer  deletions 2.33% of edits; graphs without insertions 0, with insertions but none reaching a test node 0, of 480; graphs used: D1 480, D2 480

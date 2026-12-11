@@ -436,3 +436,85 @@ Positive M1 means the learned-weight gain is larger under the weaker evaluation.
 - Prior work (e.g. Mujkanovic et al., NeurIPS 2022) already shows that adaptive attacks break many GNN defenses; any contribution here is the measurement for learned structural edge weighting and its simple baselines, and is positioned after a prior-art check.
 
 **Analysis code.** One script computes H120-H128 (Amendments 4-5, as registered) and family M, and is Codex-reviewed before it runs on the cluster.
+
+## Amendment 7 (2026-12-09, learner decision; before any quantity below was computed): why do learned weights help SAGE under attack?
+
+**Why.** H120, H121 and H127 found SAGE-VG beats SAGE-SJ by about +3 points of worst-node accuracy under adaptive attack, while family P found no such gain under random deletion or degree shift. Before building a method on this, the learner asked for a mechanism diagnostic. It uses stored checkpoints and attack graphs only: no training and no new attacks.
+
+**Two candidate mechanisms, stated in advance.**
+- **Detection:** the VGAE ranks attacker-inserted edges below real edges better than Jaccard does.
+- **Scale:** both scorers rank attacker edges about equally well, but VGAE cosine scores (range −1 to 1) spread much more than Jaccard scores (mostly 0 to 0.3). Under the same softmax temperature (τ = 0.3, ε = 0.2), VGAE weights are sharper, so less weight lands on attacker edges even without better ranking.
+
+**Data.** Confirmatory cells: Cora 15, Pubmed 9, Citeseer 15 (Part A). Graphs per cell: the 20%-budget attack graphs aimed at SAGE-VG (its 16 own attacks: 5 standard, 8 strong, 3 weight-aware; from the follow-up checkpoint) and at SAGE-SJ (its 16; from the Amendment 4 checkpoint), so 32 graphs. Each graph file is checked against its checkpoint (key, checkpoint id, edit validation) as in the producing scripts. Both scorers are evaluated on every graph, exactly as the models see it:
+- VGAE: the stored SAGE-VG scorer, `scores(g)` (it re-encodes the attacked graph);
+- Jaccard: unweighted structural Jaccard of the attacked graph (`sparse_jaccard`, bit-equal to the SAGE-SJ scorer for unweighted graphs).
+
+Inserted edges = directed edges in the attacked graph but not the clean graph; retained = in both.
+
+**Family D (one Holm adjustment, 6 tests; two-sided paired t over cells).** A cell's value is its mean over those of its 32 graphs where the quantity is defined: D1 needs at least one inserted edge; D2 needs at least one inserted edge reaching a test node. The number of graphs excluded per dataset is reported. A confirmatory cell with no defined graph stops the analysis.
+
+| ID | Quantity per graph | Units | Support | Against |
+|---|---|---|---|---|
+| D1 | AUC of the scores, retained (positive) vs inserted (negative) edges; VGAE minus Jaccard | AUC points (×100) | mean ≥ +5 and Holm p < .05 | upper CI < +2 |
+| D2 | Neighbor-weight share on inserted edges, averaged over test nodes receiving at least one inserted edge (SAGE aggregation targets, `tgt = 1`); Jaccard weights minus VGAE weights | percentage points | mean ≥ +2 and Holm p < .05 | upper CI < +1 |
+
+D1 and D2 each run on Cora, Pubmed and Citeseer. Positive values favour the VGAE (better ranking; less weight on attacker edges).
+
+**Reading, fixed in advance (per dataset, then summarized across datasets).**
+- D1 supported and D2 supported: **detection** mechanism.
+- D1 against and D2 supported: **scale** mechanism.
+- D1 inconclusive and D2 supported: weights explain the gain, ranking unresolved.
+- D2 against: less weight on attacker edges does not explain the SAGE gain; look elsewhere (for example, the architecture).
+- Anything else: inconclusive.
+
+**Descriptive (no tests):**
+- each scorer's AUC and weight share separately, and the uniform-weight share (inserted edges' share of neighbors), per dataset;
+- the same split by attack kind (standard, strong, weight-aware) and by attacked arm (SAGE-VG vs SAGE-SJ graphs);
+- weight sharpness on the clean graph: mean effective number of neighbors, exp(entropy of a test node's weights) divided by its degree, for VGAE vs Jaccard weights; and the within-neighborhood standard deviation of score/τ;
+- the share of attack edits that are deletions rather than insertions;
+- any descriptive group with no defined graph in a cell is reported as unavailable, not dropped silently.
+
+**Not covered.** Why SAGE and not STEM-lite or RUNG (for example SAGE's separate self path) needs new model arms and is not tested here. Wiki-CS has 1 of 9 Jaccard cells and is not reported. A scale finding would motivate a calibrated-Jaccard control (for example a rescaled temperature), which needs new training and a new amendment.
+
+**Code.** `STEM-GNN/scripts/vgae_weighting/mechanism_diag.py`, Codex-reviewed before it runs on the cluster.
+
+## Amendment 8: scorer screen — memorisation check and structural-feature VGAE (written 2026-12-09, after family D results, before any screen run)
+
+**Why.** Family D read "detection" on all three datasets. Two open issues remain. (1) The VGAE is fitted transductively on the clean graph including test nodes' edges, and its per-node embeddings are free parameters, so it may partly *remember* clean neighbourhoods; in transductive evasion that alone can give robustness (Gosch et al., NeurIPS 2023, as reported in review; not yet read in full here). This would also inflate D1. (2) The user asked whether giving the VGAE structural node features increases the advantage. Text features stay excluded (user decision, 2026-12-09: structural features only).
+
+**Design (descriptive screen, transfer-only).** Per Part A cell (Cora 15, Pubmed 9, Citeseer 15), five SAGE arms are fitted on the clean graph with the same recipe as SAGE-VG but fit seed base + 750 (attacked models used base + 700), so every arm is evaluated by **transfer only**. Scorers (all structure-only, τ = 0.3, ε = 0.2, VGAE recipe unchanged, VGAE fit seed base + 950 for all four VGAEs):
+
+| Arm | Scorer |
+|---|---|
+| VG-re | plain StructVGAE (control) |
+| VG-ind | plain StructVGAE fitted on the clean graph minus every edge touching a test node |
+| VGs | learned embedding concatenated with structural features |
+| VGs-only | structural features only (no per-node parameters) |
+| SJ | structural Jaccard |
+
+Structural features of the graph the scorer is given (recomputed on each attacked graph): log(1 + degree) and random-walk return probabilities diag((D⁻¹A)^k), k = 1..16. No text.
+
+**Graph pool per cell.** Every stored 20%-budget attacked graph of the follow-up cell plus SAGE-SJ's own 16, validated by the existing loaders. Per arm: clean accuracy, worst-node accuracy over clean + pool, AUC (retained vs inserted edges) and inserted-edge weight share (test nodes receiving ≥ 1 inserted edge), per graph.
+
+**Reading rules, fixed now (descriptive; paired t over cells; no Holm; no confirmatory claim).**
+- Memorisation, per dataset, on worst-node(VG-ind) − worst-node(VG-re): mean ≤ −2 and upper CI < 0 → "removing test-node edges from VGAE fitting lowers robustness"; lower CI > −1 → "no sign that test-edge memory matters"; otherwise unresolved. VG-ind is an **incident-edge ablation**: test nodes keep their (negatively sampled, KL-regularised) embeddings, so it does not remove every route of test-node information. VGs-only (no per-node parameters) is the complementary check.
+- Survival, per dataset, on worst-node(VG-ind) − worst-node(SJ): mean ≥ +2 and lower CI > 0 → "advantage over Jaccard survives without test-edge memory"; upper CI < +1 → "no material advantage over Jaccard (< +1)"; otherwise unresolved.
+- Features, per arm (VGs, VGs-only), on worst-node(arm) − worst-node(VG-re): **GO** to a new adaptive amendment if the mean is ≥ 0 on at least 2 of 3 datasets and the clean-accuracy mean difference is ≥ −1 on all 3; otherwise NO-GO. This is a permissive screening gate on point estimates; it only prioritises an adaptive test.
+
+**Known biases.** The pool was attacked against models with the VG-re recipe (SAGE-VG) and Jaccard (SAGE-SJ), so transfer is likely strongest against VG-re and SJ and weakest against VG-ind, VGs and VGs-only: the screen favours the new scorers. A GO therefore only licenses an adaptive test; it is not evidence of a gain. VG-ind's test nodes are isolated during VGAE fitting, so its test-node embeddings are trained only by negative samples and the KL term. Neighbours' embeddings still encode non-test structure.
+
+All differences are in points (the shared `paired` helper multiplies by 100).
+
+**Feasibility gate.** One Pubmed cell (split 0, seed 0) runs first; its wall time and peak RSS are recorded. The grid is submitted only if that cell fits within 6 h and 28 GB on 4 CPUs; otherwise the pool or features are reduced in a new, reviewed amendment.
+
+**Code.** `STEM-GNN/scripts/vgae_weighting/scorer_screen.py` (wrapper; no hashed file is edited).
+
+**Review log (before any screen run).**
+- Codex review: NO-GO.
+  - **Unit mismatch: rejected.** `capped/analyze.py:30` scales the differences to points, as in family D.
+  - **Pubmed cost: accepted.** This motivates the feasibility gate above and a feature cache shared across the two feature arms.
+  - **VG-ind wording and the "lost" label: accepted** and reworded.
+  - **Permissive gate: accepted**, and labelled as such.
+- Cluster selfcheck: the bit-exact determinism check failed.
+  - The plain `train_vgae` shows the same ~1e-6 run-to-run noise with 4 threads, and both are bit-exact with 1 thread.
+  - The check now uses a tolerance of 1e-4.

@@ -81,3 +81,17 @@ design choices are AI-proposed, not learner decisions.
 - Family M: 0/15 supported. M1 shrinkage 0.13-1.40 points; M2 between -0.27 and +0.64. C-M1 and C-M2 NOT MET: the "weak evaluation inflates comparisons" hypothesis was not supported at the +2 bar. Absolute worst-node drops a lot (e.g. Pubmed S0 42.3 -> 32.9), but gaps between arms are stable.
 - Codex results review: verdicts, Holm values and gap arithmetic verified. Its NO-GO on a hash mismatch was a prompt error (I gave the script hash, not the output file hash). Caveats to keep: SAGE's gain is specific to adaptive attacks (family P vs SAGE-SJ was AGAINST on random deletion and degree shift); Wiki-CS 1/9; RUNG CIs wide; attack convergence not recorded; effort not matched.
 - Slides updated (v1796820882-393a): new "jaccard" slide (H120-H128 table); "attacks" rewritten for family M; answer/cover/effects/next revised; "status" removed. Codex fact-check: NO-GO with 11 items, all numbers verified; 9 scope/label fixes applied (items 9 and 11 needed no change).
+
+## 2026-12-09: Mechanism diagnostic, prior-art check, Amendment 8 screen
+- Amendment 7 (family D) ran on cluster jobs 35078708 and 35078709. Result: 6/6 SUPPORTED, so the pre-registered reading is "detection" on Cora, Pubmed and Citeseer. Output: experiments/vgae-followup/mechanism_analysis.txt.
+- Prior-art brief: reports/structure-only-edge-weighting.md; notes in research_notes/structure-only-edge-weighting/. Both rigor reviewers were run, and the verified fixes were applied; raw reviews are in reports/reviews/.
+  - Key additions: GPR-GAE (adaptive, inductive, uses features), SVD-GCN, Geisler 2020 temperature result, and Gosch 2023's memorisation result for transductive evasion. The latter two were added in review and not read in full.
+  - Rejected: the reviewer's "ICML 2025" venue for GPR-GAE.
+- Learner decision: try structural node features in the VGAE. They exclude text, chosen over text features and over "both".
+- Learner decision: run the memorisation check and the feature screen side by side.
+  - This is Amendment 8, a descriptive transfer-only screen with five arms: VG-re, VG-ind, VGs, VGs-only, SJ.
+  - Code: STEM-GNN/scripts/vgae_weighting/scorer_screen.py.
+  - Codex review was NO-GO. The units finding was rejected (an.paired already scales by 100); the Pubmed cost, wording and gate points were accepted.
+  - Selfcheck determinism failure: 4-thread float noise, also present in the original train_vgae; the check now uses a tolerance.
+  - Selfcheck job 35079099, then Pubmed feasibility gate 35079100.
+  - Pending: Codex fix-check and the grid after the gate.
