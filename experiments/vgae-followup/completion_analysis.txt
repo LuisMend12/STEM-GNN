@@ -1,0 +1,171 @@
+## Family C (Amendment 9): 24 tests, one Holm adjustment; completion K=3 minus none (points)
+support = mean >= +2, Holm p < .05 and guardrail met; against = upper CI < +1; guardrail = completion on the unperturbed graph: mean >= -1 and lower CI > -2
+E1 cora      S0       -5.56 [-7.31, -3.81] p=0.0001 wins 0/10 holm=0.0004 -> AGAINST   [guard -1.21, lo -1.83: NOT MET]
+E1 cora      S-VG     -5.70 [-6.59, -4.80] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -0.50, lo -0.99: MET]
+E1 cora      SAGE     -10.26 [-10.97, -9.54] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -2.30, lo -2.79: NOT MET]
+E1 cora      SAGE-VG  -9.25 [-10.01, -8.48] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -1.22, lo -1.72: NOT MET]
+E1 pubmed    S0       -2.69 [-4.52, -0.87] p=0.0086 wins 2/10 holm=0.0275 -> AGAINST   [guard -0.10, lo -0.90: MET]
+E1 pubmed    S-VG     -2.04 [-3.30, -0.77] p=0.0054 wins 2/10 holm=0.0270 -> AGAINST   [guard +0.21, lo -0.24: MET]
+E1 pubmed    SAGE     -6.51 [-7.65, -5.36] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -0.47, lo -1.01: MET]
+E1 pubmed    SAGE-VG  -6.42 [-7.02, -5.82] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -0.23, lo -0.61: MET]
+E1 citeseer  S0       -8.17 [-10.18, -6.17] p=0.0000 wins 0/10 holm=0.0001 -> AGAINST   [guard -3.97, lo -4.75: NOT MET]
+E1 citeseer  S-VG     -8.50 [-10.34, -6.65] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -2.65, lo -3.02: NOT MET]
+E1 citeseer  SAGE     -14.56 [-15.96, -13.16] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -6.20, lo -6.62: NOT MET]
+E1 citeseer  SAGE-VG  -13.37 [-15.01, -11.74] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -4.30, lo -5.10: NOT MET]
+E2 cora      S0       -6.50 [-7.91, -5.09] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -1.46, lo -2.38: NOT MET]
+E2 cora      S-VG     -4.70 [-6.03, -3.38] p=0.0000 wins 0/10 holm=0.0002 -> AGAINST   [guard -0.94, lo -1.69: MET]
+E2 cora      SAGE     -8.89 [-10.69, -7.10] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -2.38, lo -3.75: NOT MET]
+E2 cora      SAGE-VG  -6.48 [-7.93, -5.02] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -1.82, lo -2.73: NOT MET]
+E2 pubmed    S0       -0.61 [-0.93, -0.28] p=0.0022 wins 1/10 holm=0.0134 -> AGAINST   [guard -0.30, lo -0.67: MET]
+E2 pubmed    S-VG     -0.25 [-0.62, +0.13] p=0.1716 wins 4/10 holm=0.3433 -> AGAINST   [guard -0.14, lo -0.42: MET]
+E2 pubmed    SAGE     -0.43 [-0.70, -0.15] p=0.0069 wins 0/10 holm=0.0275 -> AGAINST   [guard -0.51, lo -0.75: MET]
+E2 pubmed    SAGE-VG  -0.19 [-0.47, +0.10] p=0.1779 wins 4/10 holm=0.3433 -> AGAINST   [guard -0.40, lo -0.69: MET]
+E2 citeseer  S0       -8.28 [-10.39, -6.17] p=0.0000 wins 0/10 holm=0.0001 -> AGAINST   [guard -3.15, lo -4.10: NOT MET]
+E2 citeseer  S-VG     -7.00 [-8.60, -5.40] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -1.74, lo -2.57: NOT MET]
+E2 citeseer  SAGE     -11.05 [-13.15, -8.95] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -3.40, lo -4.82: NOT MET]
+E2 citeseer  SAGE-VG  -9.77 [-11.86, -7.68] p=0.0000 wins 0/10 holm=0.0000 -> AGAINST   [guard -1.81, lo -2.57: NOT MET]
+
+## Descriptive: accuracy by K (mean over seeds, %)
+cora      std    clean     S0       K0 79.45  K1 78.89  K3 78.24  K5 77.94
+cora      std    clean     S-VG     K0 78.90  K1 79.05  K3 78.39  K5 77.50
+cora      std    clean     SAGE     K0 82.14  K1 80.89  K3 79.84  K5 79.58
+cora      std    clean     SAGE-VG  K0 82.00  K1 82.03  K3 80.78  K5 80.12
+cora      std    edge@0.4  S0       K0 76.35  K1 71.95  K3 71.65  K5 71.81
+cora      std    edge@0.4  S-VG     K0 76.16  K1 72.02  K3 71.95  K5 71.82
+cora      std    edge@0.4  SAGE     K0 80.10  K1 72.46  K3 72.81  K5 72.70
+cora      std    edge@0.4  SAGE-VG  K0 80.04  K1 74.05  K3 73.53  K5 73.08
+cora      std    edge@0.5  S0       K0 74.97  K1 68.68  K3 69.41  K5 69.34
+cora      std    edge@0.5  S-VG     K0 75.09  K1 68.70  K3 69.40  K5 69.13
+cora      std    edge@0.5  SAGE     K0 79.60  K1 68.77  K3 69.35  K5 69.57
+cora      std    edge@0.5  SAGE-VG  K0 79.37  K1 70.26  K3 70.12  K5 69.84
+cora      std    edge@0.6  S0       K0 73.23  K1 65.17  K3 65.92  K5 65.92
+cora      std    edge@0.6  S-VG     K0 73.85  K1 65.28  K3 66.29  K5 66.26
+cora      std    edge@0.6  SAGE     K0 78.81  K1 64.35  K3 65.76  K5 66.22
+cora      std    edge@0.6  SAGE-VG  K0 78.56  K1 65.98  K3 66.96  K5 66.79
+cora      degree id        S0       K0 86.74  K1 86.18  K3 85.28  K5 84.49
+cora      degree id        S-VG     K0 86.41  K1 86.12  K3 85.47  K5 84.57
+cora      degree id        SAGE     K0 88.46  K1 87.16  K3 86.08  K5 85.53
+cora      degree id        SAGE-VG  K0 87.83  K1 87.14  K3 86.01  K5 85.99
+cora      degree OOD-low   S0       K0 83.13  K1 78.89  K3 76.63  K5 75.54
+cora      degree OOD-low   S-VG     K0 82.98  K1 81.67  K3 78.28  K5 76.60
+cora      degree OOD-low   SAGE     K0 83.97  K1 78.57  K3 75.07  K5 74.53
+cora      degree OOD-low   SAGE-VG  K0 83.45  K1 81.97  K3 76.97  K5 74.41
+cora      degree OOD-high  S0       K0 86.18  K1 86.08  K3 85.89  K5 85.52
+cora      degree OOD-high  S-VG     K0 86.28  K1 86.31  K3 86.43  K5 86.40
+cora      degree OOD-high  SAGE     K0 86.95  K1 87.24  K3 86.85  K5 86.87
+cora      degree OOD-high  SAGE-VG  K0 86.70  K1 86.77  K3 86.90  K5 87.02
+cora      degree ood_worst S0       K0 83.13  K1 78.89  K3 76.63  K5 75.54
+cora      degree ood_worst S-VG     K0 82.98  K1 81.67  K3 78.28  K5 76.60
+cora      degree ood_worst SAGE     K0 83.97  K1 78.57  K3 75.07  K5 74.53
+cora      degree ood_worst SAGE-VG  K0 83.45  K1 81.97  K3 76.97  K5 74.41
+pubmed    std    clean     S0       K0 75.83  K1 76.02  K3 75.74  K5 75.58
+pubmed    std    clean     S-VG     K0 76.70  K1 77.19  K3 76.92  K5 76.68
+pubmed    std    clean     SAGE     K0 77.24  K1 77.29  K3 76.76  K5 76.54
+pubmed    std    clean     SAGE-VG  K0 77.59  K1 78.11  K3 77.36  K5 76.85
+pubmed    std    edge@0.4  S0       K0 73.21  K1 69.95  K3 71.10  K5 71.33
+pubmed    std    edge@0.4  S-VG     K0 74.17  K1 71.54  K3 72.55  K5 72.69
+pubmed    std    edge@0.4  SAGE     K0 76.59  K1 69.98  K3 71.50  K5 71.92
+pubmed    std    edge@0.4  SAGE-VG  K0 76.91  K1 70.52  K3 71.88  K5 72.03
+pubmed    std    edge@0.5  S0       K0 72.42  K1 67.98  K3 69.72  K5 70.21
+pubmed    std    edge@0.5  S-VG     K0 73.38  K1 69.75  K3 71.34  K5 71.63
+pubmed    std    edge@0.5  SAGE     K0 76.40  K1 67.68  K3 69.89  K5 70.60
+pubmed    std    edge@0.5  SAGE-VG  K0 76.70  K1 68.24  K3 70.28  K5 70.75
+pubmed    std    edge@0.6  S0       K0 71.49  K1 66.23  K3 68.46  K5 69.17
+pubmed    std    edge@0.6  S-VG     K0 72.50  K1 68.05  K3 70.11  K5 70.77
+pubmed    std    edge@0.6  SAGE     K0 76.21  K1 65.73  K3 68.53  K5 69.50
+pubmed    std    edge@0.6  SAGE-VG  K0 76.52  K1 66.07  K3 69.02  K5 69.75
+pubmed    degree id        S0       K0 88.96  K1 88.73  K3 88.66  K5 88.63
+pubmed    degree id        S-VG     K0 88.92  K1 89.01  K3 88.77  K5 88.69
+pubmed    degree id        SAGE     K0 89.50  K1 89.26  K3 88.99  K5 88.87
+pubmed    degree id        SAGE-VG  K0 89.62  K1 89.59  K3 89.22  K5 89.12
+pubmed    degree OOD-low   S0       K0 87.98  K1 87.55  K3 87.34  K5 87.55
+pubmed    degree OOD-low   S-VG     K0 87.93  K1 88.13  K3 87.69  K5 87.54
+pubmed    degree OOD-low   SAGE     K0 88.43  K1 88.02  K3 88.00  K5 87.97
+pubmed    degree OOD-low   SAGE-VG  K0 88.39  K1 88.43  K3 88.21  K5 88.10
+pubmed    degree OOD-high  S0       K0 88.71  K1 88.69  K3 88.74  K5 88.70
+pubmed    degree OOD-high  S-VG     K0 88.45  K1 88.59  K3 88.64  K5 88.73
+pubmed    degree OOD-high  SAGE     K0 89.32  K1 89.36  K3 89.36  K5 89.35
+pubmed    degree OOD-high  SAGE-VG  K0 89.24  K1 89.24  K3 89.37  K5 89.33
+pubmed    degree ood_worst S0       K0 87.94  K1 87.55  K3 87.34  K5 87.55
+pubmed    degree ood_worst S-VG     K0 87.88  K1 88.05  K3 87.63  K5 87.54
+pubmed    degree ood_worst SAGE     K0 88.43  K1 88.02  K3 88.00  K5 87.97
+pubmed    degree ood_worst SAGE-VG  K0 88.39  K1 88.43  K3 88.21  K5 88.10
+citeseer  std    clean     S0       K0 73.87  K1 71.13  K3 69.91  K5 69.28
+citeseer  std    clean     S-VG     K0 73.82  K1 72.31  K3 71.17  K5 69.99
+citeseer  std    clean     SAGE     K0 74.61  K1 70.29  K3 68.41  K5 67.25
+citeseer  std    clean     SAGE-VG  K0 74.54  K1 72.30  K3 70.24  K5 68.66
+citeseer  std    edge@0.4  S0       K0 71.08  K1 62.82  K3 64.36  K5 64.75
+citeseer  std    edge@0.4  S-VG     K0 71.23  K1 63.93  K3 64.95  K5 64.65
+citeseer  std    edge@0.4  SAGE     K0 72.30  K1 60.92  K3 60.51  K5 59.92
+citeseer  std    edge@0.4  SAGE-VG  K0 72.00  K1 62.56  K3 61.42  K5 60.62
+citeseer  std    edge@0.5  S0       K0 70.22  K1 59.52  K3 62.05  K5 63.08
+citeseer  std    edge@0.5  S-VG     K0 70.52  K1 60.55  K3 62.02  K5 62.60
+citeseer  std    edge@0.5  SAGE     K0 71.56  K1 56.90  K3 57.00  K5 57.04
+citeseer  std    edge@0.5  SAGE-VG  K0 71.22  K1 58.55  K3 57.84  K5 57.36
+citeseer  std    edge@0.6  S0       K0 69.04  K1 56.04  K3 59.85  K5 61.58
+citeseer  std    edge@0.6  S-VG     K0 69.36  K1 57.09  K3 59.57  K5 60.92
+citeseer  std    edge@0.6  SAGE     K0 70.62  K1 52.79  K3 54.03  K5 54.86
+citeseer  std    edge@0.6  SAGE-VG  K0 70.18  K1 54.06  K3 54.68  K5 54.36
+citeseer  degree id        S0       K0 76.25  K1 74.80  K3 73.10  K5 72.69
+citeseer  degree id        S-VG     K0 76.48  K1 76.12  K3 74.73  K5 74.07
+citeseer  degree id        SAGE     K0 77.14  K1 75.78  K3 73.74  K5 73.35
+citeseer  degree id        SAGE-VG  K0 76.64  K1 76.62  K3 74.82  K5 73.40
+citeseer  degree OOD-low   S0       K0 70.94  K1 62.96  K3 62.66  K5 62.45
+citeseer  degree OOD-low   S-VG     K0 70.57  K1 64.23  K3 63.56  K5 62.91
+citeseer  degree OOD-low   SAGE     K0 72.31  K1 61.19  K3 61.26  K5 60.86
+citeseer  degree OOD-low   SAGE-VG  K0 72.41  K1 63.61  K3 62.64  K5 61.30
+citeseer  degree OOD-high  S0       K0 86.62  K1 86.44  K3 85.81  K5 85.66
+citeseer  degree OOD-high  S-VG     K0 86.14  K1 86.16  K3 85.91  K5 85.89
+citeseer  degree OOD-high  SAGE     K0 87.36  K1 87.09  K3 86.71  K5 86.50
+citeseer  degree OOD-high  SAGE-VG  K0 87.09  K1 86.96  K3 86.65  K5 86.60
+citeseer  degree ood_worst S0       K0 70.94  K1 62.96  K3 62.66  K5 62.45
+citeseer  degree ood_worst S-VG     K0 70.57  K1 64.23  K3 63.56  K5 62.91
+citeseer  degree ood_worst SAGE     K0 72.31  K1 61.19  K3 61.26  K5 60.86
+citeseer  degree ood_worst SAGE-VG  K0 72.41  K1 63.61  K3 62.64  K5 61.30
+
+## Descriptive: added edges (mean over seeds): count, same-label share, share restoring a deleted edge
+cora      std    clean     K1 added 4034  same-label 68.4%  restored 0.0%
+cora      std    clean     K3 added 11800  same-label 65.9%  restored 0.0%
+cora      std    clean     K5 added 19329  same-label 64.3%  restored 0.0%
+cora      std    edge@0.4  K1 added 4001  same-label 57.5%  restored 9.4%
+cora      std    edge@0.4  K3 added 11680  same-label 54.1%  restored 6.3%
+cora      std    edge@0.4  K5 added 19117  same-label 51.8%  restored 4.8%
+cora      std    edge@0.5  K1 added 3983  same-label 53.1%  restored 10.0%
+cora      std    edge@0.5  K3 added 11636  same-label 49.4%  restored 6.5%
+cora      std    edge@0.5  K5 added 19098  same-label 46.8%  restored 4.9%
+cora      std    edge@0.6  K1 added 3971  same-label 47.8%  restored 9.2%
+cora      std    edge@0.6  K3 added 11616  same-label 43.2%  restored 6.0%
+cora      std    edge@0.6  K5 added 19101  same-label 40.4%  restored 4.5%
+cora      degree observed  K1 added 2494  same-label 66.6%
+cora      degree observed  K3 added 7290  same-label 63.9%
+cora      degree observed  K5 added 11958  same-label 62.5%
+pubmed    std    clean     K1 added 38211  same-label 67.0%  restored 0.0%
+pubmed    std    clean     K3 added 114299  same-label 66.0%  restored 0.0%
+pubmed    std    clean     K5 added 190053  same-label 65.6%  restored 0.0%
+pubmed    std    edge@0.4  K1 added 38170  same-label 56.0%  restored 2.7%
+pubmed    std    edge@0.4  K3 added 114098  same-label 55.4%  restored 2.0%
+pubmed    std    edge@0.4  K5 added 189640  same-label 55.0%  restored 1.7%
+pubmed    std    edge@0.5  K1 added 38161  same-label 52.3%  restored 2.7%
+pubmed    std    edge@0.5  K3 added 114017  same-label 51.9%  restored 2.1%
+pubmed    std    edge@0.5  K5 added 189399  same-label 51.7%  restored 1.8%
+pubmed    std    edge@0.6  K1 added 38135  same-label 49.7%  restored 2.6%
+pubmed    std    edge@0.6  K3 added 113811  same-label 48.8%  restored 2.0%
+pubmed    std    edge@0.6  K5 added 188947  same-label 48.4%  restored 1.7%
+pubmed    degree observed  K1 added 18619  same-label 67.0%
+pubmed    degree observed  K3 added 55499  same-label 66.4%
+pubmed    degree observed  K5 added 92058  same-label 66.2%
+citeseer  std    clean     K1 added 4835  same-label 55.1%  restored 0.0%
+citeseer  std    clean     K3 added 14114  same-label 51.0%  restored 0.0%
+citeseer  std    clean     K5 added 23186  same-label 48.4%  restored 0.0%
+citeseer  std    edge@0.4  K1 added 4833  same-label 45.2%  restored 5.4%
+citeseer  std    edge@0.4  K3 added 14151  same-label 41.0%  restored 3.8%
+citeseer  std    edge@0.4  K5 added 23316  same-label 38.3%  restored 2.8%
+citeseer  std    edge@0.5  K1 added 4846  same-label 40.5%  restored 5.6%
+citeseer  std    edge@0.5  K3 added 14259  same-label 36.6%  restored 3.7%
+citeseer  std    edge@0.5  K5 added 23542  same-label 34.4%  restored 2.8%
+citeseer  std    edge@0.6  K1 added 4856  same-label 37.1%  restored 5.1%
+citeseer  std    edge@0.6  K3 added 14351  same-label 33.5%  restored 3.3%
+citeseer  std    edge@0.6  K5 added 23713  same-label 31.4%  restored 2.6%
+citeseer  degree observed  K1 added 2883  same-label 57.4%
+citeseer  degree observed  K3 added 8456  same-label 53.1%
+citeseer  degree observed  K5 added 13924  same-label 50.6%

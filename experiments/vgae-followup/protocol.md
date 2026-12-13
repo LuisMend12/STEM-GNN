@@ -518,3 +518,61 @@ All differences are in points (the shared `paired` helper multiplies by 100).
 - Cluster selfcheck: the bit-exact determinism check failed.
   - The plain `train_vgae` shows the same ~1e-6 run-to-run noise with 4 threads, and both are bit-exact with 1 thread.
   - The check now uses a tolerance of 1e-4.
+
+## Amendment 9: edge completion with a structure-only VGAE (family C)
+
+Written 2026-12-11, before any completion run. The learner decided to test edge completion as the first VGAE use beyond reweighting. Self-path and embedding-input tests were deferred.
+
+**Why.** Family P ruled out reweighting gains of +1 point or more under two conditions:
+- inference-time 50% edge deletion;
+- degree shift (worst OOD bucket).
+
+Reweighting can only redistribute weight among a node's remaining edges. Completion adds likely missing edges instead.
+
+**Design.** Datasets are Cora, Pubmed and Citeseer, with 10 seeds each. Family P's protocols, splits, buckets, seeds and training recipes are reused unchanged (`paper_rqs.base_seed`, `followup.train_ext`).
+
+Four arms are trained on the clean graph, exactly as in family P:
+- S0 and S-VG (STEM-lite);
+- SAGE and SAGE-VG.
+
+Each arm is evaluated on the observed graph (K = 0) and on its K-completion:
+- **Completion scorer.** A plain StructVGAE (unchanged recipe), fitted on the observed graph: after deletion for `std`, the clean graph for `degree`. Seed: base + 960.
+- **No leakage.** The completion scorer is refitted, never the arms' clean-fitted VGAE. That VGAE saw the deleted edges and could recall them.
+- **Candidates.** For each evaluated node (test nodes for `std`; ID-test plus both OOD buckets for `degree`), the top-K non-neighbours by the inner product of posterior means. Edges are added in both directions with weight 1.
+- **No text.** No scorer reads text. Labels are used only in a descriptive same-label share of added edges.
+
+**Family C (one Holm adjustment, 24 tests; two-sided paired t over seeds; points).** Each test is completion at K = 3 minus no completion, for each arm × dataset × endpoint:
+- E1 = `std` test accuracy at edge@0.5;
+- E2 = `degree` ood_worst.
+
+Verdicts:
+- **Support:** mean ≥ +2, Holm p < .05, and the guardrail met.
+- **Against:** upper CI < +1.
+- **Guardrail:** completion applied to the unperturbed graph (`std`: clean test accuracy; `degree`: ID test accuracy) must have mean ≥ −1 and lower CI > −2.
+
+**Reading.** Support for SAGE-VG and S-VG would mean that a structural VGAE can help under deletion or shift by adding edges, where reweighting could not. Support for SAGE and S0 alone would mean that completion helps regardless of the weights.
+
+**Descriptive (no tests):**
+- K = 1 and K = 5;
+- edge@0.4 and edge@0.6;
+- OOD-low and OOD-high;
+- the number of added edges;
+- the same-label share of added edges;
+- under deletion, the share of added edges that restore a deleted edge.
+
+The no-completion numbers should reproduce family P's arms up to thread-level noise. They are reported only as a consistency check.
+
+**Known limits.**
+- The arms' own VG scorers are still the clean-fitted ones from family P, so S-VG and SAGE-VG may carry information about deleted edges. Within-arm K = 3 vs K = 0 comparisons stay valid, but a gain in those arms is not attributed to the completion scorer alone.
+- K = 3 and weight 1 are fixed now without tuning.
+- Wiki-CS and Arxiv are not included.
+- Only evaluated nodes select candidates. Added edges are symmetric, so a candidate (possibly a training node) also gains the edge.
+
+**Code.** `STEM-GNN/scripts/vgae_weighting/edge_completion.py` (a wrapper; no hashed file is edited). It gets a selfcheck on the cluster and a Codex review before the grid runs.
+
+**Review log (before any completion run).** Codex: NO-GO on wording, not logic. Applied:
+- the training-node scope wording;
+- the memorisation caveat for the VG arms;
+- a selfcheck that verifies the completion scorer's signature takes no node features.
+
+Runtime and peak memory are recorded per job.

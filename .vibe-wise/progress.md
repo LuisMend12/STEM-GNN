@@ -95,3 +95,26 @@ design choices are AI-proposed, not learner decisions.
   - Selfcheck determinism failure: 4-thread float noise, also present in the original train_vgae; the check now uses a tolerance.
   - Selfcheck job 35079099, then Pubmed feasibility gate 35079100.
   - Pending: Codex fix-check and the grid after the gate.
+
+## 2026-12-11: Screen, completion and Bayesian dev results
+- Learner decisions:
+  - test edge completion (Amendment 9);
+  - build a Bayesian noisy-graph model to avoid memorisation, with an inductive split and expected-graph inference;
+  - set rho with a sensitivity grid (0, .2, .4, .6), since it cannot be learned from one graph.
+- **Amendment 8 screen** (transfer-only, Codex-checked):
+  - VG-ind − VG-re worst-node: −2.87 / −5.73 / −3.62.
+  - VG-ind − SJ: +0.09 / −1.92 / −0.49, i.e. no material advantage (< +1) on all 3 datasets.
+  - VGs-only is at Jaccard level; VGs is NO-GO.
+  - Reading: consistent with a substantial contribution from test-node edge information. This is not causal proof and does not refute the adaptive H120-H128 results.
+- **Amendment 9 completion:**
+  - 24/24 tests AGAINST; every point estimate is negative (−0.19 to −14.56).
+  - The unperturbed-graph guardrail is NOT MET in 11/24.
+  - Only 2–7% of added edges restore deleted ones.
+- **Bayesian model, synthetic-SBM dev checks.** Both versions fail the pre-stated criteria.
+  - v1: rates stuck near rho .7 and s .015.
+  - v2 (EM):
+    - learned s collapses to 0;
+    - ranking AUC 0.62–0.71, against Jaccard 0.60–0.68 and the same-block benchmark 0.78–0.82;
+    - completion AUC: Jaccard 0.91–0.98 vs the model's 0.68–0.75;
+    - no sampled pair reaches q > .5.
+  - Codex: the s collapse is not proof of non-identifiability (EM boundary, no prior used). The "oracle" is a benchmark, not a ceiling.
