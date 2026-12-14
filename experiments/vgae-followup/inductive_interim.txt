@@ -1,0 +1,35 @@
+Amendment 10 (family I), INTERIM descriptive output, 2026-12-14. Code hash 312184fbfb0f6847.
+Cora 15/15 cells, Citeseer 15/15 cells, Pubmed 1/9 cells (remaining 8 running). Unadjusted paired t over cells,
+points; no Holm yet. worst = worst-node accuracy at the 20% budget over clean + all 61 attacked graphs of the cell.
+Interpretation checked by Codex (wording revisions applied in .vibe-wise/progress.md and the slides).
+
+### cora: 15 cells
+SAGE      clean  77.39  worst  39.13  std  42.00  own  43.33
+SAGE-SJ   clean  77.31  worst  39.04  std  41.98  own  43.32
+SAGE-VGi  clean  77.13  worst  37.95  std  41.17  own  41.68
+SAGE-VGt  clean  77.53  worst  41.28  std  45.00  own  47.89
+MLP       clean  69.95  worst  69.95  std  69.95  own    nan
+I1 SAGE-VGi -SAGE-SJ   worst -1.09 [-1.97, -0.20] p=0.0196 wins 2/15   clean -0.18 [-0.69,+0.34]
+I2 SAGE-VGi -SAGE      worst -1.18 [-1.90, -0.47] p=0.0033 wins 1/15   clean -0.26 [-0.59,+0.08]
+I3 SAGE-VGt -SAGE-VGi  worst +3.33 [+2.59, +4.06] p=0.0000 wins 15/15   clean +0.40 [-0.06,+0.86]
+d  SAGE-VGt -SAGE-SJ   worst +2.24 [+1.64, +2.84] p=0.0000 wins 15/15   clean +0.22 [-0.26,+0.71]
+d  SAGE-SJ  -SAGE      worst -0.10 [-0.54, +0.35] p=0.6500 wins 7/15   clean -0.08 [-0.45,+0.29]
+
+### citeseer: 15 cells
+SAGE      clean  71.78  worst  39.07  std  40.78  own  44.18
+SAGE-SJ   clean  71.94  worst  39.24  std  41.00  own  44.54
+SAGE-VGi  clean  71.60  worst  37.97  std  39.89  own  42.02
+SAGE-VGt  clean  71.71  worst  41.53  std  43.52  own  47.28
+MLP       clean  68.57  worst  68.57  std  68.57  own    nan
+I1 SAGE-VGi -SAGE-SJ   worst -1.27 [-1.66, -0.89] p=0.0000 wins 1/15   clean -0.34 [-0.71,+0.03]
+I2 SAGE-VGi -SAGE      worst -1.10 [-1.53, -0.67] p=0.0001 wins 2/15   clean -0.18 [-0.34,-0.03]
+I3 SAGE-VGt -SAGE-VGi  worst +3.56 [+3.26, +3.87] p=0.0000 wins 15/15   clean +0.11 [-0.09,+0.32]
+d  SAGE-VGt -SAGE-SJ   worst +2.29 [+2.08, +2.51] p=0.0000 wins 15/15   clean -0.23 [-0.62,+0.17]
+d  SAGE-SJ  -SAGE      worst +0.17 [-0.03, +0.37] p=0.0916 wins 10/15   clean +0.16 [-0.16,+0.47]
+
+### pubmed: 1 cell (s0 e0), worst-node
+SAGE .5216  SAGE-SJ .5219  SAGE-VGi .5211  SAGE-VGt .5289  MLP .7409   (wall 40760 s)
+
+Reading so far: I1 is AGAINST on Cora and Citeseer (upper CI < +1; the against rule does not use Holm), so the
+pre-registered decision is fixed at "analysis paper" whatever Pubmed shows. Pubmed will be completed and the
+pre-registered nine-test Holm analysis run.

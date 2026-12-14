@@ -118,3 +118,20 @@ design choices are AI-proposed, not learner decisions.
     - completion AUC: Jaccard 0.91–0.98 vs the model's 0.68–0.75;
     - no sampled pair reaches q > .5.
   - Codex: the s collapse is not proof of non-identifiability (EM boundary, no prior used). The "oracle" is a benchmark, not a ceiling.
+
+## 2026-12-13: Amendment 10, inductive adaptive test (family I)
+- Learner decision ("continue working on this and getting some results"): follow the recommended next step, an inductive adaptive test.
+- Design (pre-registered in protocol.md, Amendment 10, before any run):
+  - classifiers are trained on the graph without test-node edges; the attacker perturbs the full clean graph (20% budget, the Part A suite of 61 graphs per cell);
+  - arms: SAGE, SAGE-SJ, SAGE-VGi (VGAE without test edges), SAGE-VGt (VGAE with test edges = the memorising reference), MLP;
+  - 9 Holm tests: I1 VGi − SJ, I2 VGi − SAGE, I3 VGt − VGi on Cora, Pubmed and Citeseer;
+  - decision rule: I1 supported on at least 2/3 datasets → method paper; against on at least 2/3 → analysis paper.
+- Code: STEM-GNN/scripts/vgae_weighting/inductive.py (a wrapper; no hashed file edited).
+- Cluster: selfcheck job 35267815, then Pubmed timing gate 35267816. Codex review running.
+- Codex review NO-GO (guardrail not gating verdicts, stray-file resume, attack-gradient wording, weak selfcheck); all fixed, fix-check GO.
+- Selfcheck 35267881 passed (all checks). Pubmed gate 35267882 running; Cora + Citeseer grid array 35267998 (30 cells) submitted under hash 312184fbfb0f6847. Pubmed remaining 8 cells wait for gate timing.
+- 2026-12-14 interim (Cora 15/15, Citeseer 15/15; Pubmed 1/9; Pubmed grid 35291375 + resume 35291376 running). Codex interpretation check applied.
+  - I1 VGi - SJ worst-node: Cora -1.09 [-1.97,-0.20], Citeseer -1.27 [-1.66,-0.89] -> AGAINST on 2/3 -> pre-registered decision fixed: analysis paper.
+  - I3 VGt - VGi: +3.33 / +3.56 (15/15 wins each). VGt - SJ: +2.24 / +2.29 (descriptive). Consistent with test-edge access explaining the earlier transductive advantage.
+  - SJ - SAGE: -0.10 / +0.17 (descriptive, CIs include 0).
+  - Graph arms ~38-41% worst-node vs edge-invariant MLP ~69-70% at the 20% budget.

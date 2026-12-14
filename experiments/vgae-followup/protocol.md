@@ -576,3 +576,62 @@ The no-completion numbers should reproduce family P's arms up to thread-level no
 - a selfcheck that verifies the completion scorer's signature takes no node features.
 
 Runtime and peak memory are recorded per job.
+
+## Amendment 10: inductive adaptive test (family I)
+
+Written 2026-12-13, before any inductive run. The learner asked for gains that do not come from memorisation (2026-12-11). The recommended next step was this test.
+
+**Why.** Every adaptive result so far (H120–H128, Part A) is transductive: the VGAE was fitted on the clean graph, test-node edges included, and the attacker then perturbs that same graph. Gosch et al. (2023) show that in this setting memorising the clean graph gives trivial robustness. The Amendment 8 screen (transfer attacks only) found that refitting without test-node edges cost 3–6 worst-node points and left no material gap to Jaccard. Family I asks the question under adaptive attack, with nothing in the defence having seen a test node's clean edges.
+
+**Setting.**
+- G_tr = the clean graph minus every edge with a test-node endpoint. Test nodes are isolated in G_tr.
+- Every classifier is trained on G_tr (fit seed base + 700, unchanged SAGE recipe). Validation and training nodes keep their edges among themselves.
+- At test time the classifier sees the full graph. The attacker perturbs the full clean graph with budget int(0.2 × undirected edges), the same budget as Part A.
+
+**Arms** (τ = 0.3, ε = 0.2; VGAE recipe unchanged, seed base + 900, frozen after fitting):
+- SAGE: no weights.
+- SAGE-SJ: structural Jaccard weights (`SparseJaccard`; no parameters, differentiable in edge weights).
+- SAGE-VGi: VGAE fitted on G_tr. Test nodes' free embeddings get no positive-edge signal during the fit (only the KL term and negative samples), so their posterior means are formed at test time from their (possibly attacked) neighbourhood.
+- SAGE-VGt: VGAE fitted on the full clean graph (the memorising reference); its classifier is still trained on G_tr.
+- MLP: features only; reference, not attacked. It keeps Part A's MLP-M recipe and seed (base), the one exception to the base + 700 classifier seed.
+
+No scorer reads text. The selfcheck verifies that edge weights do not change when node features are replaced.
+
+**Attacks.** Each attacked arm gets the Part A suite, reused unchanged: 5 standard + 8 strong PRBCD/GRBCD attacks, plus the 3 weight-aware attacks (bpda_flat, detach, twin) on the weighted arms. That is 61 graphs per cell. The scorer is fixed at test time, so the true-gradient attacks (standard and strong) differentiate through the exact frozen scorer. bpda_flat, detach and twin are the specified gradient and transfer controls from Part A.
+
+**Endpoint.** Worst-node accuracy at the 20% budget: the share of test nodes correct on the clean graph and on all 61 attacked graphs of the cell (the full union, so every arm faces every other arm's attacks too).
+
+**Cells.** Cora 3 splits × 5 seeds, Pubmed 3 × 3, Citeseer 3 × 5 (Part A cells; seed base = 1000·seed + split).
+
+**Family I (one Holm adjustment, 9 tests; two-sided paired t over cells; points).**
+- I1 = SAGE-VGi − SAGE-SJ (does the learned scorer beat Jaccard without test-edge memory?);
+- I2 = SAGE-VGi − SAGE;
+- I3 = SAGE-VGt − SAGE-VGi (how much does test-edge memory add?);
+
+each on Cora, Pubmed and Citeseer. Verdicts as before:
+- **Support:** mean ≥ +2 and Holm p < .05; for I1 and I2 the clean-accuracy guardrail must also hold (mean ≥ −1, lower CI > −2).
+- **Against:** upper CI < +1.
+- Otherwise inconclusive.
+
+**Decision rule (fixed now).** If I1 is supported on at least two of the three datasets, the project pursues a method paper on inductive structure-only weighting. If I1 is against on at least two, the project pursues an analysis paper (memorisation explains the transductive gain). Mixed results are reported as such, with no further rescue arms.
+
+**Descriptive (no tests):** per-arm clean, worst-node, worst-node over standard attacks only, worst-node over own attacks; SAGE-VGt − SAGE-SJ, SAGE-SJ − SAGE, SAGE-VGt − SAGE; attack runtimes.
+
+**Known limits.**
+- The inductive regime here isolates test nodes during training but keeps them in the node set (their free VGAE embeddings exist but are untrained). Fully new nodes arriving at test time are not tested.
+- A test-time refit of the VGAE on the observed graph is not tested: it would have to be inside the attack loop to be adaptive.
+- τ, ε and the budget are fixed from earlier families, without tuning on this setting.
+- Wiki-CS and Arxiv are not included.
+
+**Code.** `STEM-GNN/scripts/vgae_weighting/inductive.py` (a wrapper; no hashed file is edited). It gets a selfcheck on the cluster, a Pubmed timing gate (one cell) and a Codex review before the grid runs.
+
+**Review log (before any inductive run).** Codex: NO-GO. Applied:
+- the clean guardrail now gates I1/I2 support inside the verdict, and the decision rule counts the guarded I1 verdicts (the first draft only printed the guardrail);
+- resume rejects graph files that are not in the planned attack set;
+- attack-gradient wording narrowed (above);
+- the selfcheck tests the union scoring on hand-built inputs with a known answer, runs one standard attack through `run_one`, and unit-tests the verdict, guardrail and decision rule;
+- the MLP seed exception is stated.
+
+Kept: the VGAE reproducibility check with tolerance 1e-4, which passed on the cluster with the same recipe in the Amendment 8 selfcheck after the 4-thread noise fix. The check that the inductive and transductive VGAEs differ, together with this refit on G_tr, ties SAGE-VGi to G_tr.
+
+Codex fix-check: GO (six fixed, one kept with justification; no new findings). It verified the hand-computed union answers.
