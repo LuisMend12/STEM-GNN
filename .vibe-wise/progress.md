@@ -219,3 +219,17 @@ design choices are AI-proposed, not learner decisions.
 - Design: 4 arms, joint tuned like the others, 30 new graphs, random and degree-matched fakes, 18 tests.
 - Status: chain submitted (selfcheck, 9 studies, 630 confirmation tasks, analysis). Results pending.
 - Public slides updated 2026-12-17 with the Amendment 14 result (new 'joint' slide after 'tuned') after a Codex fact-check.
+
+## Repo organised, timeline written, improvement options (2026-12-17)
+- Learner request: think about improving the Bayesian model, organise the repo, and write a progress timeline.
+- Added TIMELINE.md and experiments/README.md; README layout updated; research_report.md moved to reports/; 63 compiled cache files untracked (still on disk). Two cache files (lipschitz, splitter) stay tracked because no source file for them exists. No experiment folder moved.
+- Codex fact-check: NO-GO with 3 wording fixes, all applied after checking the source (Jaccard attribution, memorisation caveat, small Cora structure-only gain).
+- Improvement options, AI recommendation, not approved:
+  1. Change the target: estimate whether an edge is useful (endpoints likely the same class), not only whether it is real. First a reference check with true labels: GraphSAGE with cross-class edges removed against fake edges removed, at matched edge counts. Stop if the ceiling is not clearly higher.
+  2. Noise rate by degree. Cheap, but may only exploit uniform random fakes; degree-matched fakes are the test.
+  3. Train on graphs sampled from the posterior, against the posterior mean and DropEdge at the same keep rate.
+  4. Cosine density per structural bin, for calibration. May not change accuracy.
+  5. VGAE clue from the noisy graph. Leakage risk even with held-out edges; lowest priority.
+- Why option 1: the two current clues are near their ranking ceiling, and perfect fake-edge removal is only 2.01 / 0.94 / 1.32 points above the Bayesian text weight.
+- Codex agreed with waiting for Amendment 15 and then doing option 1's check; it would put 2 before 3 (accepted).
+- Stage: awaiting the learner's view. Option 1 would need a new text-use approval if class predictions come from text features.

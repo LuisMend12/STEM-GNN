@@ -18,6 +18,16 @@ conda activate STEM-GNN
 - `STEM-GNN/data/`: datasets (organized per script expectations)
 - `STEM-GNN/ckpts/`: checkpoints output
 - `config/`: config templates (`pretrain.yaml`, `finetune.yaml`)
+- `experiments/`: one folder per study, listed in [experiments/README.md](experiments/README.md)
+- `scripts/trust_gate/`: the July 2026 trust-gate sweeps
+- `bash/`: cluster job scripts for the routing and out-of-distribution runs
+- `results/`: outputs of the June to September 2026 runs
+- `reports/`: written reports and literature briefs; `research_notes/` holds the notes behind them
+- `slides/`, `figures/`: earlier slide decks and figures
+
+**Research Progress**
+- [TIMELINE.md](TIMELINE.md): what was tried, when, and what came out of it
+- [experiments/README.md](experiments/README.md): index of studies, with outcomes and scripts
 
 **Pretrain**
 Run from the repo root:
