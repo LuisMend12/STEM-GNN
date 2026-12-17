@@ -1,0 +1,125 @@
+## Family B (Amendment 11): 12 tests, one Holm adjustment; test accuracy at the top noise level (points)
+support = mean >= +2, Holm p < .05, guardrail met; against = upper CI < +1; guardrail = same difference with no fake edges: mean >= -1 and lower CI > -2
+B1 cora      SAGE-Bsj - SAGE       -2.07 [-2.99, -1.15] p=0.0007 wins 0/10 holm=0.0067 -> AGAINST   [clean -5.51, lo -6.81: NOT MET]
+B1 pubmed    SAGE-Bsj - SAGE       -0.53 [-1.33, +0.28] p=0.1734 wins 4/10 holm=0.3467 -> AGAINST   [clean -2.28, lo -2.72: NOT MET]
+B1 citeseer  SAGE-Bsj - SAGE       +1.52 [+0.72, +2.32] p=0.0020 wins 9/10 holm=0.0143 -> INCONCLUSIVE   [clean -2.99, lo -3.62: NOT MET]
+B2 cora      SAGE-Bsj - SAGE-sj    +1.80 [+1.07, +2.53] p=0.0003 wins 9/10 holm=0.0037 -> INCONCLUSIVE   [clean +3.21, lo +2.17: MET]
+B2 pubmed    SAGE-Bsj - SAGE-sj    -0.82 [-1.63, -0.02] p=0.0467 wins 2/10 holm=0.2333 -> AGAINST   [clean -0.23, lo -1.08: MET]
+B2 citeseer  SAGE-Bsj - SAGE-sj    -0.10 [-0.76, +0.55] p=0.7343 wins 7/10 holm=0.7343 -> AGAINST   [clean +0.25, lo -0.11: MET]
+B3 cora      SAGE-Bcos - SAGE      +1.14 [+0.59, +1.69] p=0.0012 wins 10/10 holm=0.0104 -> INCONCLUSIVE   [clean -0.28, lo -0.60: MET]
+B3 pubmed    SAGE-Bcos - SAGE      +0.88 [-0.08, +1.85] p=0.0685 wins 7/10 holm=0.2399 -> INCONCLUSIVE   [clean -0.03, lo -0.25: MET]
+B3 citeseer  SAGE-Bcos - SAGE      +2.58 [+2.27, +2.89] p=0.0000 wins 10/10 holm=0.0000 -> SUPPORTED   [clean -0.56, lo -0.87: MET]
+B4 cora      SAGE-Bcos - SAGE-cos  +1.05 [+0.51, +1.60] p=0.0018 wins 9/10 holm=0.0141 -> INCONCLUSIVE   [clean +1.01, lo +0.31: MET]
+B4 pubmed    SAGE-Bcos - SAGE-cos  -0.73 [-1.35, -0.10] p=0.0274 wins 2/10 holm=0.1641 -> AGAINST   [clean -0.67, lo -0.89: MET]
+B4 citeseer  SAGE-Bcos - SAGE-cos  -0.45 [-0.93, +0.02] p=0.0600 wins 1/10 holm=0.2399 -> AGAINST   [clean -0.03, lo -0.45: MET]
+
+## Descriptive: mean test accuracy (%) by level
+cora      +0      SAGE 81.33  Bsj 75.82  sj 72.61  Bcos 81.05  cos 80.05  BcosN 81.49  orc 81.33  MLP 70.03
+cora      +500    SAGE 80.15  Bsj 75.89  sj 72.56  Bcos 80.56  cos 79.11  BcosN 80.89  orc 81.10  MLP 69.92
+cora      +1000   SAGE 79.68  Bsj 75.89  sj 72.25  Bcos 80.46  cos 78.64  BcosN 80.72  orc 81.45  MLP 69.20
+cora      +2000   SAGE 78.40  Bsj 75.13  sj 72.02  Bcos 79.26  cos 77.90  BcosN 79.56  orc 80.83  MLP 69.64
+cora      +5000   SAGE 76.66  Bsj 74.59  sj 72.79  Bcos 77.80  cos 76.75  BcosN 78.62  orc 79.60  MLP 69.90
+pubmed    +0      SAGE 77.62  Bsj 75.34  sj 75.57  Bcos 77.59  cos 78.27  BcosN 76.85  orc 77.62  MLP 74.22
+pubmed    +4199   SAGE 76.35  Bsj 75.30  sj 75.96  Bcos 77.65  cos 78.07  BcosN 76.94  orc 78.30  MLP 74.56
+pubmed    +8398   SAGE 76.28  Bsj 75.21  sj 76.13  Bcos 77.90  cos 78.13  BcosN 77.31  orc 77.59  MLP 74.35
+pubmed    +16796  SAGE 75.95  Bsj 75.18  sj 75.90  Bcos 77.77  cos 78.11  BcosN 77.21  orc 78.39  MLP 74.36
+pubmed    +41989  SAGE 76.01  Bsj 75.49  sj 76.31  Bcos 76.90  cos 77.62  BcosN 76.88  orc 78.60  MLP 74.40
+citeseer  +0      SAGE 75.63  Bsj 72.64  sj 72.39  Bcos 75.07  cos 75.09  BcosN 75.32  orc 75.63  MLP 68.39
+citeseer  +400    SAGE 74.44  Bsj 72.43  sj 72.65  Bcos 74.40  cos 75.27  BcosN 74.83  orc 75.18  MLP 68.05
+citeseer  +800    SAGE 73.94  Bsj 72.29  sj 72.26  Bcos 74.38  cos 74.75  BcosN 74.37  orc 75.32  MLP 69.28
+citeseer  +1601   SAGE 71.99  Bsj 72.16  sj 72.14  Bcos 73.97  cos 74.68  BcosN 73.69  orc 75.16  MLP 68.67
+citeseer  +4002   SAGE 70.70  Bsj 72.21  sj 72.31  Bcos 73.28  cos 73.73  BcosN 73.07  orc 74.67  MLP 68.38
+
+## Descriptive: difference by level (points, unadjusted)
+SAGE-Bsj - SAGE       cora      L0 -5.51 [-6.81, -4.21] p=0.0000 wins 0/10
+SAGE-Bsj - SAGE       cora      L1 -4.26 [-5.41, -3.11] p=0.0000 wins 0/10
+SAGE-Bsj - SAGE       cora      L2 -3.79 [-4.62, -2.95] p=0.0000 wins 0/10
+SAGE-Bsj - SAGE       cora      L3 -3.27 [-4.35, -2.19] p=0.0001 wins 0/10
+SAGE-Bsj - SAGE       cora      L4 -2.07 [-2.99, -1.15] p=0.0007 wins 0/10
+SAGE-Bsj - SAGE       pubmed    L0 -2.28 [-2.72, -1.85] p=0.0000 wins 0/10
+SAGE-Bsj - SAGE       pubmed    L1 -1.05 [-1.70, -0.40] p=0.0054 wins 1/10
+SAGE-Bsj - SAGE       pubmed    L2 -1.07 [-2.13, -0.00] p=0.0497 wins 2/10
+SAGE-Bsj - SAGE       pubmed    L3 -0.77 [-2.00, +0.46] p=0.1910 wins 3/10
+SAGE-Bsj - SAGE       pubmed    L4 -0.53 [-1.33, +0.28] p=0.1734 wins 4/10
+SAGE-Bsj - SAGE       citeseer  L0 -2.99 [-3.62, -2.35] p=0.0000 wins 0/10
+SAGE-Bsj - SAGE       citeseer  L1 -2.01 [-2.85, -1.17] p=0.0004 wins 1/10
+SAGE-Bsj - SAGE       citeseer  L2 -1.65 [-2.48, -0.82] p=0.0015 wins 0/10
+SAGE-Bsj - SAGE       citeseer  L3 +0.17 [-1.02, +1.36] p=0.7515 wins 6/10
+SAGE-Bsj - SAGE       citeseer  L4 +1.52 [+0.72, +2.32] p=0.0020 wins 9/10
+SAGE-Bsj - SAGE-sj    cora      L0 +3.21 [+2.17, +4.26] p=0.0001 wins 10/10
+SAGE-Bsj - SAGE-sj    cora      L1 +3.33 [+2.41, +4.25] p=0.0000 wins 10/10
+SAGE-Bsj - SAGE-sj    cora      L2 +3.65 [+2.49, +4.80] p=0.0001 wins 10/10
+SAGE-Bsj - SAGE-sj    cora      L3 +3.11 [+2.33, +3.89] p=0.0000 wins 10/10
+SAGE-Bsj - SAGE-sj    cora      L4 +1.80 [+1.07, +2.53] p=0.0003 wins 9/10
+SAGE-Bsj - SAGE-sj    pubmed    L0 -0.23 [-1.08, +0.62] p=0.5493 wins 5/10
+SAGE-Bsj - SAGE-sj    pubmed    L1 -0.65 [-1.24, -0.07] p=0.0327 wins 2/10
+SAGE-Bsj - SAGE-sj    pubmed    L2 -0.92 [-1.68, -0.15] p=0.0237 wins 2/10
+SAGE-Bsj - SAGE-sj    pubmed    L3 -0.72 [-1.53, +0.09] p=0.0742 wins 2/10
+SAGE-Bsj - SAGE-sj    pubmed    L4 -0.82 [-1.63, -0.02] p=0.0467 wins 2/10
+SAGE-Bsj - SAGE-sj    citeseer  L0 +0.25 [-0.11, +0.62] p=0.1520 wins 6/10
+SAGE-Bsj - SAGE-sj    citeseer  L1 -0.21 [-0.55, +0.12] p=0.1785 wins 2/10
+SAGE-Bsj - SAGE-sj    citeseer  L2 +0.03 [-0.39, +0.44] p=0.8852 wins 5/10
+SAGE-Bsj - SAGE-sj    citeseer  L3 +0.02 [-0.60, +0.63] p=0.9444 wins 6/10
+SAGE-Bsj - SAGE-sj    citeseer  L4 -0.10 [-0.76, +0.55] p=0.7343 wins 7/10
+SAGE-Bcos - SAGE      cora      L0 -0.28 [-0.60, +0.05] p=0.0899 wins 3/10
+SAGE-Bcos - SAGE      cora      L1 +0.41 [+0.02, +0.81] p=0.0427 wins 7/10
+SAGE-Bcos - SAGE      cora      L2 +0.78 [+0.36, +1.20] p=0.0023 wins 8/10
+SAGE-Bcos - SAGE      cora      L3 +0.86 [+0.28, +1.43] p=0.0084 wins 8/10
+SAGE-Bcos - SAGE      cora      L4 +1.14 [+0.59, +1.69] p=0.0012 wins 10/10
+SAGE-Bcos - SAGE      pubmed    L0 -0.03 [-0.25, +0.18] p=0.7492 wins 6/10
+SAGE-Bcos - SAGE      pubmed    L1 +1.30 [+0.90, +1.70] p=0.0000 wins 10/10
+SAGE-Bcos - SAGE      pubmed    L2 +1.62 [+0.71, +2.53] p=0.0029 wins 10/10
+SAGE-Bcos - SAGE      pubmed    L3 +1.81 [+0.60, +3.02] p=0.0080 wins 8/10
+SAGE-Bcos - SAGE      pubmed    L4 +0.88 [-0.08, +1.85] p=0.0685 wins 7/10
+SAGE-Bcos - SAGE      citeseer  L0 -0.56 [-0.87, -0.25] p=0.0027 wins 0/10
+SAGE-Bcos - SAGE      citeseer  L1 -0.04 [-0.65, +0.58] p=0.8891 wins 5/10
+SAGE-Bcos - SAGE      citeseer  L2 +0.44 [-0.22, +1.10] p=0.1659 wins 6/10
+SAGE-Bcos - SAGE      citeseer  L3 +1.98 [+1.03, +2.94] p=0.0011 wins 10/10
+SAGE-Bcos - SAGE      citeseer  L4 +2.58 [+2.27, +2.89] p=0.0000 wins 10/10
+SAGE-Bcos - SAGE-cos  cora      L0 +1.01 [+0.31, +1.70] p=0.0099 wins 7/10
+SAGE-Bcos - SAGE-cos  cora      L1 +1.46 [+0.88, +2.04] p=0.0003 wins 10/10
+SAGE-Bcos - SAGE-cos  cora      L2 +1.82 [+0.60, +3.04] p=0.0084 wins 10/10
+SAGE-Bcos - SAGE-cos  cora      L3 +1.36 [+0.60, +2.11] p=0.0028 wins 9/10
+SAGE-Bcos - SAGE-cos  cora      L4 +1.05 [+0.51, +1.60] p=0.0018 wins 9/10
+SAGE-Bcos - SAGE-cos  pubmed    L0 -0.67 [-0.89, -0.46] p=0.0001 wins 1/10
+SAGE-Bcos - SAGE-cos  pubmed    L1 -0.42 [-0.90, +0.06] p=0.0774 wins 2/10
+SAGE-Bcos - SAGE-cos  pubmed    L2 -0.23 [-0.76, +0.30] p=0.3477 wins 1/10
+SAGE-Bcos - SAGE-cos  pubmed    L3 -0.34 [-1.01, +0.32] p=0.2765 wins 3/10
+SAGE-Bcos - SAGE-cos  pubmed    L4 -0.73 [-1.35, -0.10] p=0.0274 wins 2/10
+SAGE-Bcos - SAGE-cos  citeseer  L0 -0.03 [-0.45, +0.39] p=0.8862 wins 4/10
+SAGE-Bcos - SAGE-cos  citeseer  L1 -0.86 [-1.67, -0.06] p=0.0386 wins 2/10
+SAGE-Bcos - SAGE-cos  citeseer  L2 -0.37 [-1.29, +0.55] p=0.3819 wins 3/10
+SAGE-Bcos - SAGE-cos  citeseer  L3 -0.71 [-1.26, -0.16] p=0.0176 wins 1/10
+SAGE-Bcos - SAGE-cos  citeseer  L4 -0.45 [-0.93, +0.02] p=0.0600 wins 1/10
+
+## Descriptive: edge weights (real / fake), ranking AUC, sampler
+cora      L0 SAGE-Bsj  w 0.51 / nan  AUC nan  pi 0.56 (true 1.00)  m1 0.157 m0 0.001  swaps 0  worst half-gap 0.12 sd
+cora      L0 SAGE-Bcos w 0.82 / nan  AUC nan  pi 0.82 (true 1.00)  m1 0.502 m0 0.424  swaps 196  worst half-gap 1.03 sd
+cora      L1 SAGE-Bsj  w 0.51 / 0.05  AUC 0.760  pi 0.53 (true 0.91)  m1 0.144 m0 0.001  swaps 0  worst half-gap 0.17 sd
+cora      L1 SAGE-Bcos w 0.88 / 0.40  AUC 0.933  pi 0.84 (true 0.91)  m1 0.504 m0 0.245  swaps 0  worst half-gap 0.36 sd
+cora      L2 SAGE-Bsj  w 0.52 / 0.05  AUC 0.760  pi 0.50 (true 0.84)  m1 0.133 m0 0.001  swaps 0  worst half-gap 0.11 sd
+cora      L2 SAGE-Bcos w 0.93 / 0.43  AUC 0.932  pi 0.85 (true 0.84)  m1 0.490 m0 0.171  swaps 0  worst half-gap 0.67 sd
+cora      L3 SAGE-Bsj  w 0.52 / 0.04  AUC 0.763  pi 0.44 (true 0.73)  m1 0.115 m0 0.001  swaps 0  worst half-gap 0.10 sd
+cora      L3 SAGE-Bcos w 0.95 / 0.50  AUC 0.930  pi 0.83 (true 0.73)  m1 0.464 m0 0.134  swaps 0  worst half-gap 0.51 sd
+cora      L4 SAGE-Bsj  w 0.53 / 0.04  AUC 0.762  pi 0.34 (true 0.51)  m1 0.083 m0 0.000  swaps 0  worst half-gap 0.12 sd
+cora      L4 SAGE-Bcos w 0.96 / 0.56  AUC 0.927  pi 0.77 (true 0.51)  m1 0.411 m0 0.127  swaps 0  worst half-gap 0.44 sd
+pubmed    L0 SAGE-Bsj  w 0.35 / nan  AUC nan  pi 0.36 (true 1.00)  m1 0.070 m0 0.000  swaps 0  worst half-gap 0.16 sd
+pubmed    L0 SAGE-Bcos w 0.75 / nan  AUC nan  pi 0.76 (true 1.00)  m1 0.677 m0 0.506  swaps 0  worst half-gap 1.00 sd
+pubmed    L1 SAGE-Bsj  w 0.35 / 0.01  AUC 0.670  pi 0.33 (true 0.91)  m1 0.068 m0 0.000  swaps 0  worst half-gap 0.12 sd
+pubmed    L1 SAGE-Bcos w 0.79 / 0.13  AUC 0.949  pi 0.73 (true 0.91)  m1 0.668 m0 0.456  swaps 0  worst half-gap 0.90 sd
+pubmed    L2 SAGE-Bsj  w 0.35 / 0.01  AUC 0.670  pi 0.30 (true 0.84)  m1 0.065 m0 0.000  swaps 0  worst half-gap 0.14 sd
+pubmed    L2 SAGE-Bcos w 0.80 / 0.12  AUC 0.949  pi 0.70 (true 0.84)  m1 0.666 m0 0.419  swaps 0  worst half-gap 1.06 sd
+pubmed    L3 SAGE-Bsj  w 0.35 / 0.01  AUC 0.671  pi 0.26 (true 0.73)  m1 0.061 m0 0.000  swaps 0  worst half-gap 0.13 sd
+pubmed    L3 SAGE-Bcos w 0.81 / 0.12  AUC 0.949  pi 0.63 (true 0.73)  m1 0.663 m0 0.386  swaps 0  worst half-gap 0.93 sd
+pubmed    L4 SAGE-Bsj  w 0.35 / 0.01  AUC 0.671  pi 0.19 (true 0.51)  m1 0.052 m0 0.000  swaps 0  worst half-gap 0.11 sd
+pubmed    L4 SAGE-Bcos w 0.80 / 0.11  AUC 0.949  pi 0.47 (true 0.51)  m1 0.658 m0 0.362  swaps 0  worst half-gap 0.51 sd
+citeseer  L0 SAGE-Bsj  w 0.41 / nan  AUC nan  pi 0.49 (true 1.00)  m1 0.167 m0 0.000  swaps 0  worst half-gap 0.14 sd
+citeseer  L0 SAGE-Bcos w 0.84 / nan  AUC nan  pi 0.84 (true 1.00)  m1 0.602 m0 0.496  swaps 0  worst half-gap 0.48 sd
+citeseer  L1 SAGE-Bsj  w 0.41 / 0.03  AUC 0.702  pi 0.46 (true 0.91)  m1 0.158 m0 0.000  swaps 0  worst half-gap 0.15 sd
+citeseer  L1 SAGE-Bcos w 0.93 / 0.22  AUC 0.964  pi 0.86 (true 0.91)  m1 0.599 m0 0.257  swaps 0  worst half-gap 0.48 sd
+citeseer  L2 SAGE-Bsj  w 0.41 / 0.03  AUC 0.695  pi 0.43 (true 0.84)  m1 0.148 m0 0.000  swaps 0  worst half-gap 0.14 sd
+citeseer  L2 SAGE-Bcos w 0.96 / 0.27  AUC 0.963  pi 0.85 (true 0.84)  m1 0.586 m0 0.189  swaps 0  worst half-gap 0.36 sd
+citeseer  L3 SAGE-Bsj  w 0.41 / 0.02  AUC 0.700  pi 0.38 (true 0.73)  m1 0.134 m0 0.000  swaps 0  worst half-gap 0.12 sd
+citeseer  L3 SAGE-Bcos w 0.96 / 0.28  AUC 0.960  pi 0.79 (true 0.73)  m1 0.573 m0 0.174  swaps 0  worst half-gap 0.34 sd
+citeseer  L4 SAGE-Bsj  w 0.41 / 0.02  AUC 0.700  pi 0.29 (true 0.51)  m1 0.103 m0 0.000  swaps 0  worst half-gap 0.13 sd
+citeseer  L4 SAGE-Bcos w 0.97 / 0.34  AUC 0.959  pi 0.68 (true 0.51)  m1 0.531 m0 0.159  swaps 0  worst half-gap 0.66 sd

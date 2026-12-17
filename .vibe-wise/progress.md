@@ -151,3 +151,20 @@ design choices are AI-proposed, not learner decisions.
 - Codex on Amendment 11: NO-GO, then GO after one wording fix and an added check (two findings rejected; reasons in the protocol). Selfcheck passed on hash d8219c9cc13f8155.
 - Grid submitted: array 35450584 (30 jobs). Slides updated with the final Amendment 10 numbers (version 1797515382-4100).
 - Codex on the Amendment 10 reading: verdicts and the analysis-paper outcome agreed.
+- Learner decision: build the anchored (empirical null) version with the hurdle model. Code: bayes_anchor.py (development; share-recovery diagnostic only, one fake-edge draw per level, no GNN trained). Selfcheck passed; Codex found no sampler error.
+  - pi and q1 are not identified from zero counts alone, so the prior decides. Variant A (Beta(840,160)) stays near .84 at every level.
+  - Variant B (q1 prior from the other two clean datasets): Cora .92 .89 .86 .78 .49 and Citeseer .83 .79 .75 .66 .42 against true 1.00 .91 .84 .73 .51; clean Pubmed fails (.45 vs 1.00).
+  - The first Gaussian version gives weights of .00-.04 to all zero-Jaccard edges, 46-66% of the real ones.
+  - Codex agrees: no GraphSAGE grid on this version yet. Pending learner decision: a wider structural score (scored edge removed).
+- Wider structural score (learner decision: "build the wider score and run the check"). Code: path_scores.py (development; 2- and 3-step paths, scored edge removed, no text, no GNN trained, 3 fake-edge draws).
+  - AUC real vs fake at top noise, Jaccard then wide: Cora .764/.837, Citeseer .700/.778, Pubmed .670/.826.
+  - Real edges scoring 0 on clean graphs, Jaccard then wide: Cora .46/.28, Citeseer .60/.43, Pubmed .66/.34.
+  - Codex: NO-GO on the 3-step edge removal. Rejected: the endpoint factor is already inside `star`, and the code equals direct path counting on every pair of 3 graphs (gap 1.8e-15). Wording fixes accepted.
+  - Pending learner decision: use this score in the anchored hurdle model and rerun the share-recovery test. A GraphSAGE test needs new fake-edge draws and a new amendment.
+- **Amendment 11 final** (30/30 jobs; bayes_analysis.txt). 12 tests: 1 supported, 5 inconclusive, 6 against. Codex agreed with the numbers and the reading.
+  - B1 structure-only − SAGE at top noise (Cora / Pubmed / Citeseer): −2.07 against, −0.53 against, +1.52 inconclusive. Clean graph: −5.51 / −2.28 / −2.99, guardrail not met on any.
+  - B2 structure mixture − raw Jaccard: +1.80 inconclusive, −0.82 against, −0.10 against.
+  - B3 text − SAGE: +1.14 inconclusive, +0.88 inconclusive, +2.58 SUPPORTED. Clean graph: −0.28 / −0.03 / −0.56.
+  - B4 text mixture − raw cosine: +1.05 inconclusive, −0.73 against, −0.45 against.
+  - Oracle − SAGE: +2.94 / +2.59 / +3.97 (descriptive).
+  - Extra check on graph index 0: on Cora at top noise the lowest 1% of cosines get weight .43 with 2% real (lowest 10%: .28). Plausible cause: the wider real component. Zero-Jaccard real edges get .00-.04.
