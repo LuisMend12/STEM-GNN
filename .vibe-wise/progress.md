@@ -233,3 +233,4 @@ design choices are AI-proposed, not learner decisions.
 - Why option 1: the two current clues are near their ranking ceiling, and perfect fake-edge removal is only 2.01 / 0.94 / 1.32 points above the Bayesian text weight.
 - Codex agreed with waiting for Amendment 15 and then doing option 1's check; it would put 2 before 3 (accepted).
 - Stage: awaiting the learner's view. Option 1 would need a new text-use approval if class predictions come from text features.
+- 2026-12-17 15:48, learner decision before any Amendment 15 result was seen: the joint weight must gain at least 1 point over raw cosine to be worth keeping. Recorded as an addendum in protocol.md; the registered rule is unchanged and reported first.
