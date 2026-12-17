@@ -1,0 +1,136 @@
+## Family W (Amendment 12): 6 tests, one Holm adjustment; test accuracy at the top noise level (points)
+support = mean >= +2, Holm p < .05, guardrail met; against = upper CI < +1; guardrail = same difference with no fake edges: mean >= -1 and lower CI > -2
+W1 cora      SAGE-wide - SAGE     -1.40 [-1.89, -0.90] p=0.0001 wins 0/10 holm=0.0008 -> AGAINST   [clean -5.86, lo -6.32: NOT MET]
+W1 pubmed    SAGE-wide - SAGE     -0.59 [-1.69, +0.51] p=0.2578 wins 3/10 holm=0.2957 -> AGAINST   [clean -2.68, lo -4.16: NOT MET]
+W1 citeseer  SAGE-wide - SAGE     -0.78 [-1.90, +0.34] p=0.1478 wins 4/10 holm=0.2957 -> AGAINST   [clean -3.76, lo -4.56: NOT MET]
+W2 cora      SAGE-wide - SAGE-sj  +1.20 [-0.17, +2.58] p=0.0784 wins 8/10 holm=0.2351 -> INCONCLUSIVE   [clean +1.04, lo -0.34: MET]
+W2 pubmed    SAGE-wide - SAGE-sj  +1.15 [+0.19, +2.10] p=0.0235 wins 8/10 holm=0.1174 -> INCONCLUSIVE   [clean +1.16, lo -0.30: MET]
+W2 citeseer  SAGE-wide - SAGE-sj  -0.91 [-1.81, -0.01] p=0.0485 wins 2/10 holm=0.1941 -> AGAINST   [clean -0.48, lo -0.95: MET]
+DECISION RULE (W1 supported on >= 2 of 3): CLOSE
+
+## Descriptive: mean test accuracy (%) by level
+cora      +0      SAGE 81.30  wide 75.44  sj 74.40  wideU 72.86  wideN 75.79  orc 81.30  MLP 70.55
+cora      +500    SAGE 80.10  wide 75.64  sj 74.26  wideU 73.15  wideN 76.17  orc 81.05  MLP 69.86
+cora      +1000   SAGE 79.05  wide 75.51  sj 74.12  wideU 72.95  wideN 76.07  orc 81.14  MLP 69.93
+cora      +2000   SAGE 78.38  wide 76.01  sj 74.49  wideU 73.00  wideN 76.08  orc 80.72  MLP 69.24
+cora      +5000   SAGE 76.68  wide 75.28  sj 74.08  wideU 72.15  wideN 74.97  orc 79.85  MLP 70.44
+pubmed    +0      SAGE 77.61  wide 74.93  sj 73.78  wideU 75.67  wideN 75.72  orc 77.61  MLP 74.74
+pubmed    +4199   SAGE 76.50  wide 74.56  sj 73.41  wideU 75.99  wideN 75.37  orc 78.03  MLP 74.23
+pubmed    +8398   SAGE 76.19  wide 74.88  sj 73.36  wideU 76.04  wideN 75.04  orc 78.10  MLP 74.21
+pubmed    +16796  SAGE 76.81  wide 75.09  sj 73.00  wideU 75.73  wideN 75.44  orc 78.64  MLP 74.25
+pubmed    +41989  SAGE 75.42  wide 74.83  sj 73.68  wideU 75.75  wideN 75.49  orc 78.32  MLP 73.70
+citeseer  +0      SAGE 75.25  wide 71.49  sj 71.98  wideU 72.43  wideN 71.73  orc 75.25  MLP 68.48
+citeseer  +400    SAGE 74.52  wide 71.41  sj 71.93  wideU 72.80  wideN 71.59  orc 75.35  MLP 68.13
+citeseer  +800    SAGE 73.16  wide 71.58  sj 71.79  wideU 72.48  wideN 71.80  orc 75.11  MLP 68.74
+citeseer  +1601   SAGE 72.42  wide 71.55  sj 72.01  wideU 72.41  wideN 71.72  orc 75.54  MLP 68.56
+citeseer  +4002   SAGE 71.72  wide 70.94  sj 71.84  wideU 72.66  wideN 71.42  orc 74.95  MLP 68.41
+
+## Descriptive: difference by level (points, unadjusted)
+SAGE-wide - SAGE      cora      L0 -5.86 [-6.32, -5.39] p=0.0000 wins 0/10
+SAGE-wide - SAGE      cora      L1 -4.46 [-5.19, -3.73] p=0.0000 wins 0/10
+SAGE-wide - SAGE      cora      L2 -3.54 [-4.38, -2.70] p=0.0000 wins 0/10
+SAGE-wide - SAGE      cora      L3 -2.37 [-2.85, -1.89] p=0.0000 wins 0/10
+SAGE-wide - SAGE      cora      L4 -1.40 [-1.89, -0.90] p=0.0001 wins 0/10
+SAGE-wide - SAGE      pubmed    L0 -2.68 [-4.16, -1.21] p=0.0026 wins 0/10
+SAGE-wide - SAGE      pubmed    L1 -1.95 [-3.12, -0.77] p=0.0045 wins 2/10
+SAGE-wide - SAGE      pubmed    L2 -1.31 [-2.97, +0.35] p=0.1070 wins 3/10
+SAGE-wide - SAGE      pubmed    L3 -1.73 [-2.93, -0.52] p=0.0102 wins 1/10
+SAGE-wide - SAGE      pubmed    L4 -0.59 [-1.69, +0.51] p=0.2578 wins 3/10
+SAGE-wide - SAGE      citeseer  L0 -3.76 [-4.56, -2.96] p=0.0000 wins 0/10
+SAGE-wide - SAGE      citeseer  L1 -3.11 [-3.95, -2.27] p=0.0000 wins 0/10
+SAGE-wide - SAGE      citeseer  L2 -1.58 [-2.75, -0.41] p=0.0139 wins 1/10
+SAGE-wide - SAGE      citeseer  L3 -0.87 [-1.55, -0.20] p=0.0171 wins 1/10
+SAGE-wide - SAGE      citeseer  L4 -0.78 [-1.90, +0.34] p=0.1478 wins 4/10
+SAGE-wide - SAGE-sj   cora      L0 +1.04 [-0.34, +2.42] p=0.1220 wins 6/10
+SAGE-wide - SAGE-sj   cora      L1 +1.38 [+0.07, +2.70] p=0.0410 wins 6/10
+SAGE-wide - SAGE-sj   cora      L2 +1.39 [+0.56, +2.22] p=0.0043 wins 10/10
+SAGE-wide - SAGE-sj   cora      L3 +1.52 [+0.67, +2.37] p=0.0029 wins 9/10
+SAGE-wide - SAGE-sj   cora      L4 +1.20 [-0.17, +2.58] p=0.0784 wins 8/10
+SAGE-wide - SAGE-sj   pubmed    L0 +1.16 [-0.30, +2.62] p=0.1066 wins 7/10
+SAGE-wide - SAGE-sj   pubmed    L1 +1.15 [-0.60, +2.90] p=0.1726 wins 6/10
+SAGE-wide - SAGE-sj   pubmed    L2 +1.52 [+0.34, +2.69] p=0.0170 wins 7/10
+SAGE-wide - SAGE-sj   pubmed    L3 +2.09 [+1.05, +3.12] p=0.0014 wins 9/10
+SAGE-wide - SAGE-sj   pubmed    L4 +1.15 [+0.19, +2.10] p=0.0235 wins 8/10
+SAGE-wide - SAGE-sj   citeseer  L0 -0.48 [-0.95, -0.01] p=0.0447 wins 2/10
+SAGE-wide - SAGE-sj   citeseer  L1 -0.52 [-1.09, +0.05] p=0.0711 wins 2/10
+SAGE-wide - SAGE-sj   citeseer  L2 -0.21 [-0.79, +0.37] p=0.4355 wins 3/10
+SAGE-wide - SAGE-sj   citeseer  L3 -0.46 [-1.06, +0.13] p=0.1124 wins 2/10
+SAGE-wide - SAGE-sj   citeseer  L4 -0.91 [-1.81, -0.01] p=0.0485 wins 2/10
+SAGE-wideU - SAGE     cora      L0 -8.43 [-9.66, -7.21] p=0.0000 wins 0/10
+SAGE-wideU - SAGE     cora      L1 -6.94 [-8.08, -5.81] p=0.0000 wins 0/10
+SAGE-wideU - SAGE     cora      L2 -6.09 [-7.42, -4.76] p=0.0000 wins 0/10
+SAGE-wideU - SAGE     cora      L3 -5.37 [-6.49, -4.25] p=0.0000 wins 0/10
+SAGE-wideU - SAGE     cora      L4 -4.53 [-5.62, -3.43] p=0.0000 wins 0/10
+SAGE-wideU - SAGE     pubmed    L0 -1.94 [-2.37, -1.52] p=0.0000 wins 0/10
+SAGE-wideU - SAGE     pubmed    L1 -0.51 [-1.38, +0.36] p=0.2172 wins 4/10
+SAGE-wideU - SAGE     pubmed    L2 -0.15 [-1.69, +1.40] p=0.8331 wins 3/10
+SAGE-wideU - SAGE     pubmed    L3 -1.09 [-2.40, +0.22] p=0.0936 wins 4/10
+SAGE-wideU - SAGE     pubmed    L4 +0.33 [-0.59, +1.26] p=0.4352 wins 6/10
+SAGE-wideU - SAGE     citeseer  L0 -2.82 [-3.63, -2.01] p=0.0000 wins 0/10
+SAGE-wideU - SAGE     citeseer  L1 -1.72 [-2.21, -1.23] p=0.0000 wins 0/10
+SAGE-wideU - SAGE     citeseer  L2 -0.68 [-1.36, +0.01] p=0.0517 wins 3/10
+SAGE-wideU - SAGE     citeseer  L3 -0.02 [-0.54, +0.51] p=0.9483 wins 5/10
+SAGE-wideU - SAGE     citeseer  L4 +0.94 [+0.29, +1.60] p=0.0099 wins 8/10
+SAGE-wideN - SAGE     cora      L0 -5.51 [-6.37, -4.65] p=0.0000 wins 0/10
+SAGE-wideN - SAGE     cora      L1 -3.93 [-4.82, -3.03] p=0.0000 wins 0/10
+SAGE-wideN - SAGE     cora      L2 -2.98 [-4.29, -1.67] p=0.0006 wins 1/10
+SAGE-wideN - SAGE     cora      L3 -2.30 [-3.16, -1.44] p=0.0002 wins 0/10
+SAGE-wideN - SAGE     cora      L4 -1.71 [-2.52, -0.91] p=0.0010 wins 1/10
+SAGE-wideN - SAGE     pubmed    L0 -1.90 [-3.06, -0.74] p=0.0049 wins 1/10
+SAGE-wideN - SAGE     pubmed    L1 -1.13 [-2.09, -0.17] p=0.0255 wins 2/10
+SAGE-wideN - SAGE     pubmed    L2 -1.15 [-3.00, +0.70] p=0.1921 wins 4/10
+SAGE-wideN - SAGE     pubmed    L3 -1.38 [-2.69, -0.06] p=0.0425 wins 1/10
+SAGE-wideN - SAGE     pubmed    L4 +0.07 [-1.05, +1.20] p=0.8887 wins 5/10
+SAGE-wideN - SAGE     citeseer  L0 -3.52 [-4.47, -2.58] p=0.0000 wins 0/10
+SAGE-wideN - SAGE     citeseer  L1 -2.93 [-3.60, -2.25] p=0.0000 wins 0/10
+SAGE-wideN - SAGE     citeseer  L2 -1.36 [-2.61, -0.11] p=0.0356 wins 3/10
+SAGE-wideN - SAGE     citeseer  L3 -0.71 [-1.34, -0.07] p=0.0325 wins 3/10
+SAGE-wideN - SAGE     citeseer  L4 -0.30 [-1.25, +0.65] p=0.4985 wins 4/10
+SAGE-orc - SAGE       cora      L0 +0.00 [+0.00, +0.00] p=1.0000 wins 0/10
+SAGE-orc - SAGE       cora      L1 +0.96 [+0.10, +1.81] p=0.0320 wins 9/10
+SAGE-orc - SAGE       cora      L2 +2.09 [+1.54, +2.64] p=0.0000 wins 10/10
+SAGE-orc - SAGE       cora      L3 +2.34 [+1.58, +3.10] p=0.0001 wins 10/10
+SAGE-orc - SAGE       cora      L4 +3.17 [+2.41, +3.93] p=0.0000 wins 10/10
+SAGE-orc - SAGE       pubmed    L0 +0.00 [+0.00, +0.00] p=1.0000 wins 0/10
+SAGE-orc - SAGE       pubmed    L1 +1.53 [+0.96, +2.10] p=0.0002 wins 10/10
+SAGE-orc - SAGE       pubmed    L2 +1.92 [+0.65, +3.18] p=0.0076 wins 10/10
+SAGE-orc - SAGE       pubmed    L3 +1.83 [+0.66, +3.00] p=0.0063 wins 9/10
+SAGE-orc - SAGE       pubmed    L4 +2.90 [+1.85, +3.95] p=0.0002 wins 10/10
+SAGE-orc - SAGE       citeseer  L0 +0.00 [+0.00, +0.00] p=1.0000 wins 0/10
+SAGE-orc - SAGE       citeseer  L1 +0.84 [+0.17, +1.51] p=0.0196 wins 8/10
+SAGE-orc - SAGE       citeseer  L2 +1.95 [+1.52, +2.38] p=0.0000 wins 10/10
+SAGE-orc - SAGE       citeseer  L3 +3.11 [+2.44, +3.78] p=0.0000 wins 10/10
+SAGE-orc - SAGE       citeseer  L4 +3.23 [+2.60, +3.86] p=0.0000 wins 10/10
+
+## Descriptive: scaled weights (real / fake), largest weight, real edges at weight 0, ranking AUC
+cora      L0 SAGE-wide w 1.00 / nan  max 6.0  zero 0.28  AUC nan
+cora      L0 SAGE-sj   w 1.00 / nan  max 8.2  zero 0.46  AUC nan
+cora      L1 SAGE-wide w 1.09 / 0.02  max 7.0  zero 0.27  AUC 0.851
+cora      L1 SAGE-sj   w 1.09 / 0.02  max 9.3  zero 0.46  AUC 0.764
+cora      L2 SAGE-wide w 1.18 / 0.02  max 8.0  zero 0.27  AUC 0.849
+cora      L2 SAGE-sj   w 1.19 / 0.02  max 10.8  zero 0.46  AUC 0.764
+cora      L3 SAGE-wide w 1.36 / 0.04  max 10.0  zero 0.26  AUC 0.847
+cora      L3 SAGE-sj   w 1.37 / 0.03  max 13.4  zero 0.46  AUC 0.763
+cora      L4 SAGE-wide w 1.82 / 0.13  max 12.7  zero 0.23  AUC 0.839
+cora      L4 SAGE-sj   w 1.88 / 0.07  max 18.8  zero 0.45  AUC 0.763
+pubmed    L0 SAGE-wide w 1.00 / nan  max 11.1  zero 0.34  AUC nan
+pubmed    L0 SAGE-sj   w 1.00 / nan  max 30.4  zero 0.66  AUC nan
+pubmed    L1 SAGE-wide w 1.09 / 0.01  max 12.3  zero 0.33  AUC 0.827
+pubmed    L1 SAGE-sj   w 1.09 / 0.01  max 33.8  zero 0.66  AUC 0.670
+pubmed    L2 SAGE-wide w 1.19 / 0.01  max 12.3  zero 0.33  AUC 0.827
+pubmed    L2 SAGE-sj   w 1.19 / 0.01  max 37.2  zero 0.66  AUC 0.670
+pubmed    L3 SAGE-wide w 1.37 / 0.01  max 13.4  zero 0.33  AUC 0.827
+pubmed    L3 SAGE-sj   w 1.37 / 0.02  max 43.2  zero 0.66  AUC 0.670
+pubmed    L4 SAGE-wide w 1.91 / 0.04  max 19.5  zero 0.32  AUC 0.826
+pubmed    L4 SAGE-sj   w 1.92 / 0.03  max 59.3  zero 0.65  AUC 0.671
+citeseer  L0 SAGE-wide w 1.00 / nan  max 5.7  zero 0.43  AUC nan
+citeseer  L0 SAGE-sj   w 1.00 / nan  max 9.7  zero 0.60  AUC nan
+citeseer  L1 SAGE-wide w 1.09 / 0.01  max 6.3  zero 0.43  AUC 0.781
+citeseer  L1 SAGE-sj   w 1.09 / 0.01  max 11.3  zero 0.59  AUC 0.700
+citeseer  L2 SAGE-wide w 1.19 / 0.01  max 7.3  zero 0.43  AUC 0.780
+citeseer  L2 SAGE-sj   w 1.19 / 0.01  max 12.8  zero 0.59  AUC 0.700
+citeseer  L3 SAGE-wide w 1.37 / 0.02  max 8.4  zero 0.43  AUC 0.780
+citeseer  L3 SAGE-sj   w 1.37 / 0.01  max 15.7  zero 0.59  AUC 0.701
+citeseer  L4 SAGE-wide w 1.89 / 0.06  max 14.3  zero 0.41  AUC 0.777
+citeseer  L4 SAGE-sj   w 1.92 / 0.03  max 24.6  zero 0.59  AUC 0.701
+slowest task 405.3 s; hash e3a2766860cc5225

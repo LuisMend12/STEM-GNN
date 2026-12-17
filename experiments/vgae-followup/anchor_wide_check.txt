@@ -1,0 +1,88 @@
+## cora: mean over draws (3, 4, 5)
+L0 true share 1.00 | dead ends: real 0.08 fake   -- pairs 0.00 | wide null q0 0.95 (injected   --)
+   jaccard_B share 0.92 (draws 0.92-0.92; width 0.23) ok   q1 0.41/0.46 (prior 0.63) w0 0.82/1.00 w real 0.92 fake   -- AUC w   -- s   -- Rhat 1.012
+   wide_A    share 0.84 (draws 0.84-0.84; width 0.05) MISS q1 0.15/0.28 (prior 0.50) w0 0.44/1.00 w real 0.84 fake   -- AUC w   -- s   -- Rhat 1.007
+   wide_B    share 0.91 (draws 0.91-0.91; width 0.19) ok   q1 0.21/0.28 (prior 0.38) w0 0.68/1.00 w real 0.91 fake   -- AUC w   -- s   -- Rhat 1.009
+             score fifths, weight/real share: 0.97/1.00  1.00/1.00  1.00/1.00  1.00/1.00  1.00/1.00
+L1 true share 0.91 | dead ends: real 0.06 fake 0.00 pairs 0.00 | wide null q0 0.94 (injected 0.93)
+   jaccard_B share 0.89 (draws 0.89-0.90; width 0.28) ok   q1 0.44/0.46 (prior 0.63) w0 0.79/0.83 w real 0.90 fake 0.79 AUC w 0.76 s 0.76 Rhat 1.005
+   wide_A    share 0.84 (draws 0.84-0.84; width 0.05) ok   q1 0.21/0.27 (prior 0.50) w0 0.54/0.76 w real 0.86 fake 0.56 AUC w 0.85 s 0.85 Rhat 1.010
+   wide_B    share 0.86 (draws 0.86-0.87; width 0.25) ok   q1 0.23/0.27 (prior 0.38) w0 0.61/0.76 w real 0.88 fake 0.63 AUC w 0.85 s 0.85 Rhat 1.007
+             score fifths, weight/real share: 0.95/0.97  0.99/0.99  1.00/1.00  1.00/1.00  1.00/1.00
+L2 true share 0.84 | dead ends: real 0.04 fake 0.00 pairs 0.00 | wide null q0 0.93 (injected 0.94)
+   jaccard_B share 0.86 (draws 0.86-0.86; width 0.32) ok   q1 0.47/0.46 (prior 0.63) w0 0.75/0.71 w real 0.88 fake 0.76 AUC w 0.76 s 0.76 Rhat 1.004
+   wide_A    share 0.84 (draws 0.84-0.84; width 0.05) ok   q1 0.27/0.27 (prior 0.50) w0 0.60/0.61 w real 0.88 fake 0.62 AUC w 0.85 s 0.85 Rhat 1.007
+   wide_B    share 0.80 (draws 0.79-0.80; width 0.29) ok   q1 0.23/0.27 (prior 0.38) w0 0.50/0.61 w real 0.85 fake 0.52 AUC w 0.85 s 0.85 Rhat 1.015
+             score fifths, weight/real share: 0.91/0.93  0.98/0.99  1.00/1.00  1.00/1.00  1.00/1.00
+L3 true share 0.73 | dead ends: real 0.02 fake 0.00 pairs 0.00 | wide null q0 0.90 (injected 0.91)
+   jaccard_B share 0.78 (draws 0.77-0.79; width 0.40) ok   q1 0.49/0.46 (prior 0.63) w0 0.64/0.55 w real 0.83 fake 0.65 AUC w 0.76 s 0.76 Rhat 1.005
+   wide_A    share 0.84 (draws 0.84-0.84; width 0.05) MISS q1 0.35/0.26 (prior 0.50) w0 0.67/0.43 w real 0.89 fake 0.69 AUC w 0.85 s 0.85 Rhat 1.006
+   wide_B    share 0.70 (draws 0.70-0.70; width 0.27) ok   q1 0.24/0.26 (prior 0.38) w0 0.38/0.43 w real 0.80 fake 0.43 AUC w 0.85 s 0.85 Rhat 1.026
+             score fifths, weight/real share: 0.81/0.83  0.94/0.96  0.99/0.99  1.00/1.00  1.00/1.00
+L4 true share 0.51 | dead ends: real 0.00 fake 0.00 pairs 0.00 | wide null q0 0.79 (injected 0.80)
+   jaccard_B share 0.49 (draws 0.48-0.49; width 0.27) ok   q1 0.41/0.45 (prior 0.63) w0 0.29/0.33 w real 0.65 fake 0.31 AUC w 0.77 s 0.76 Rhat 1.004
+   wide_A    share 0.81 (draws 0.81-0.82; width 0.05) MISS q1 0.44/0.23 (prior 0.50) w0 0.71/0.23 w real 0.89 fake 0.73 AUC w 0.84 s 0.84 Rhat 1.005
+   wide_B    share 0.45 (draws 0.44-0.45; width 0.11) ok   q1 0.16/0.23 (prior 0.38) w0 0.14/0.23 w real 0.66 fake 0.22 AUC w 0.84 s 0.84 Rhat 1.029
+             score fifths, weight/real share: 0.40/0.47  0.59/0.68  0.84/0.88  0.98/0.97  1.00/1.00
+
+## pubmed: mean over draws (3, 4, 5)
+L0 true share 1.00 | dead ends: real 0.21 fake   -- pairs 0.00 | wide null q0 0.98 (injected   --)
+   jaccard_B share 0.45 (draws 0.45-0.46; width 0.14) MISS q1 0.25/0.66 (prior 0.53) w0 0.17/1.00 w real 0.45 fake   -- AUC w   -- s   -- Rhat 1.035
+   wide_A    share 0.84 (draws 0.84-0.84; width 0.05) MISS q1 0.21/0.34 (prior 0.50) w0 0.53/1.00 w real 0.84 fake   -- AUC w   -- s   -- Rhat 1.054
+   wide_B    share 0.90 (draws 0.89-0.92; width 0.22) MISS q1 0.26/0.34 (prior 0.35) w0 0.72/1.00 w real 0.90 fake   -- AUC w   -- s   -- Rhat 1.051
+             score fifths, weight/real share: 0.99/1.00  1.00/1.00  1.00/1.00  1.00/1.00  1.00/1.00
+L1 true share 0.91 | dead ends: real 0.13 fake 0.00 pairs 0.00 | wide null q0 0.98 (injected 0.98)
+   jaccard_B share 0.48 (draws 0.47-0.48; width 0.22) MISS q1 0.34/0.66 (prior 0.53) w0 0.24/0.87 w real 0.50 fake 0.24 AUC w 0.67 s 0.67 Rhat 1.038
+   wide_A    share 0.84 (draws 0.84-0.84; width 0.04) MISS q1 0.28/0.33 (prior 0.50) w0 0.60/0.78 w real 0.86 fake 0.61 AUC w 0.83 s 0.83 Rhat 1.051
+   wide_B    share 0.88 (draws 0.83-0.90; width 0.26) MISS q1 0.30/0.33 (prior 0.35) w0 0.69/0.78 w real 0.89 fake 0.70 AUC w 0.83 s 0.83 Rhat 1.124
+             score fifths, weight/real share: 0.98/0.99  1.00/1.00  1.00/1.00  1.00/1.00  1.00/1.00
+L2 true share 0.84 | dead ends: real 0.09 fake 0.00 pairs 0.00 | wide null q0 0.97 (injected 0.97)
+   jaccard_B share 0.50 (draws 0.47-0.57; width 0.31) MISS q1 0.41/0.66 (prior 0.53) w0 0.30/0.78 w real 0.54 fake 0.30 AUC w 0.67 s 0.67 Rhat 1.027
+   wide_A    share 0.84 (draws 0.84-0.84; width 0.05) MISS q1 0.33/0.33 (prior 0.50) w0 0.64/0.64 w real 0.87 fake 0.65 AUC w 0.83 s 0.83 Rhat 1.076
+   wide_B    share 0.74 (draws 0.71-0.77; width 0.27) MISS q1 0.24/0.33 (prior 0.35) w0 0.42/0.64 w real 0.80 fake 0.43 AUC w 0.83 s 0.83 Rhat 1.062
+             score fifths, weight/real share: 0.95/0.97  0.99/0.99  1.00/1.00  1.00/1.00  1.00/1.00
+L3 true share 0.73 | dead ends: real 0.04 fake 0.00 pairs 0.00 | wide null q0 0.97 (injected 0.97)
+   jaccard_B share 0.57 (draws 0.55-0.59; width 0.53) MISS q1 0.54/0.66 (prior 0.53) w0 0.43/0.63 w real 0.62 fake 0.43 AUC w 0.67 s 0.67 Rhat 1.030
+   wide_A    share 0.83 (draws 0.83-0.83; width 0.05) MISS q1 0.41/0.33 (prior 0.50) w0 0.68/0.47 w real 0.89 fake 0.69 AUC w 0.83 s 0.83 Rhat 1.074
+   wide_B    share 0.58 (draws 0.57-0.59; width 0.14) MISS q1 0.16/0.33 (prior 0.35) w0 0.19/0.47 w real 0.71 fake 0.21 AUC w 0.83 s 0.83 Rhat 1.055
+             score fifths, weight/real share: 0.89/0.93  0.97/0.98  0.99/0.99  1.00/1.00  1.00/1.00
+L4 true share 0.51 | dead ends: real 0.00 fake 0.00 pairs 0.00 | wide null q0 0.94 (injected 0.94)
+   jaccard_B share 0.32 (draws 0.31-0.32; width 0.21) MISS q1 0.43/0.65 (prior 0.53) w0 0.17/0.41 w real 0.45 fake 0.18 AUC w 0.67 s 0.67 Rhat 1.032
+   wide_A    share 0.74 (draws 0.73-0.74; width 0.06) MISS q1 0.51/0.32 (prior 0.50) w0 0.60/0.26 w real 0.85 fake 0.62 AUC w 0.83 s 0.83 Rhat 1.082
+   wide_B    share 0.36 (draws 0.35-0.36; width 0.03) MISS q1 0.05/0.32 (prior 0.35) w0 0.03/0.26 w real 0.63 fake 0.07 AUC w 0.83 s 0.83 Rhat 1.089
+             score fifths, weight/real share: 0.65/0.74  0.82/0.89  0.97/0.97  1.00/1.00  1.00/1.00
+
+## citeseer: mean over draws (3, 4, 5)
+L0 true share 1.00 | dead ends: real 0.25 fake   -- pairs 0.05 | wide null q0 0.99 (injected   --)
+   jaccard_B share 0.82 (draws 0.82-0.83; width 0.38) MISS q1 0.50/0.60 (prior 0.56) w0 0.70/1.00 w real 0.82 fake   -- AUC w   -- s   -- Rhat 1.002
+   wide_A    share 0.84 (draws 0.84-0.84; width 0.05) MISS q1 0.32/0.43 (prior 0.50) w0 0.63/1.00 w real 0.84 fake   -- AUC w   -- s   -- Rhat 1.005
+   wide_B    share 0.74 (draws 0.74-0.75; width 0.30) MISS q1 0.23/0.43 (prior 0.31) w0 0.41/1.00 w real 0.74 fake   -- AUC w   -- s   -- Rhat 1.008
+             score fifths, weight/real share: 0.97/1.00  1.00/1.00  1.00/1.00  1.00/1.00  1.00/1.00
+L1 true share 0.91 | dead ends: real 0.20 fake 0.04 pairs 0.04 | wide null q0 0.99 (injected 0.98)
+   jaccard_B share 0.79 (draws 0.78-0.79; width 0.43) MISS q1 0.52/0.60 (prior 0.56) w0 0.66/0.86 w real 0.80 fake 0.66 AUC w 0.70 s 0.70 Rhat 1.004
+   wide_A    share 0.84 (draws 0.84-0.84; width 0.05) ok   q1 0.38/0.43 (prior 0.50) w0 0.67/0.82 w real 0.85 fake 0.67 AUC w 0.78 s 0.78 Rhat 1.009
+   wide_B    share 0.69 (draws 0.68-0.69; width 0.30) MISS q1 0.24/0.43 (prior 0.31) w0 0.35/0.82 w real 0.72 fake 0.36 AUC w 0.78 s 0.78 Rhat 1.005
+             score fifths, weight/real share: 0.96/0.99  0.99/1.00  1.00/1.00  1.00/1.00  1.00/1.00
+L2 true share 0.84 | dead ends: real 0.17 fake 0.03 pairs 0.03 | wide null q0 0.98 (injected 0.98)
+   jaccard_B share 0.75 (draws 0.75-0.75; width 0.46) ok   q1 0.53/0.59 (prior 0.56) w0 0.62/0.76 w real 0.78 fake 0.63 AUC w 0.70 s 0.70 Rhat 1.007
+   wide_A    share 0.84 (draws 0.84-0.84; width 0.05) ok   q1 0.43/0.43 (prior 0.50) w0 0.69/0.70 w real 0.86 fake 0.70 AUC w 0.78 s 0.78 Rhat 1.008
+   wide_B    share 0.64 (draws 0.63-0.65; width 0.29) MISS q1 0.24/0.43 (prior 0.31) w0 0.31/0.70 w real 0.70 fake 0.33 AUC w 0.78 s 0.78 Rhat 1.008
+             score fifths, weight/real share: 0.94/0.97  0.99/1.00  1.00/1.00  1.00/1.00  1.00/1.00
+L3 true share 0.73 | dead ends: real 0.10 fake 0.02 pairs 0.02 | wide null q0 0.98 (injected 0.98)
+   jaccard_B share 0.67 (draws 0.66-0.67; width 0.51) ok   q1 0.54/0.59 (prior 0.56) w0 0.53/0.61 w real 0.72 fake 0.53 AUC w 0.70 s 0.70 Rhat 1.003
+   wide_A    share 0.84 (draws 0.84-0.84; width 0.05) MISS q1 0.50/0.43 (prior 0.50) w0 0.73/0.53 w real 0.88 fake 0.73 AUC w 0.78 s 0.78 Rhat 1.004
+   wide_B    share 0.56 (draws 0.54-0.59; width 0.28) MISS q1 0.26/0.43 (prior 0.31) w0 0.26/0.53 w real 0.67 fake 0.28 AUC w 0.78 s 0.78 Rhat 1.006
+             score fifths, weight/real share: 0.89/0.94  0.98/0.99  0.99/1.00  1.00/1.00  1.00/1.00
+L4 true share 0.51 | dead ends: real 0.02 fake 0.01 pairs 0.00 | wide null q0 0.94 (injected 0.95)
+   jaccard_B share 0.44 (draws 0.44-0.45; width 0.38) ok   q1 0.51/0.59 (prior 0.56) w0 0.30/0.39 w real 0.58 fake 0.31 AUC w 0.70 s 0.70 Rhat 1.004
+   wide_A    share 0.84 (draws 0.84-0.84; width 0.05) MISS q1 0.62/0.41 (prior 0.50) w0 0.77/0.32 w real 0.89 fake 0.78 AUC w 0.78 s 0.78 Rhat 1.005
+   wide_B    share 0.42 (draws 0.42-0.42; width 0.24) ok   q1 0.29/0.41 (prior 0.31) w0 0.19/0.32 w real 0.61 fake 0.22 AUC w 0.78 s 0.78 Rhat 1.007
+             score fifths, weight/real share: 0.67/0.75  0.86/0.90  0.96/0.97  0.99/0.99  1.00/1.00
+
+PASS RULE (within 0.1 at every level, Rhat < 1.05):
+   jaccard_B: FAIL
+   wide_A: FAIL
+   wide_B: FAIL  <- the rule applies to this one
+slowest task 35.1 s; hash a964ea4d8a049e70
+EXIT=0
+57ed9e4644a5ef6c

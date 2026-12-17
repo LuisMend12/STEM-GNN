@@ -168,3 +168,24 @@ design choices are AI-proposed, not learner decisions.
   - B4 text mixture − raw cosine: +1.05 inconclusive, −0.73 against, −0.45 against.
   - Oracle − SAGE: +2.94 / +2.59 / +3.97 (descriptive).
   - Extra check on graph index 0: on Cora at top noise the lowest 1% of cosines get weight .43 with 2% real (lowest 10%: .28). Plausible cause: the wider real component. Zero-Jaccard real edges get .00-.04.
+- Learner decision: "put the wider score into the anchored model and run it". Code: anchor_wide.py (development wrapper, sampler unchanged; output in anchor_wide_check.txt; fake-edge draws 3-5; no GNN trained).
+  - Pass rule fixed before the run: inferred real share within .10 of the truth at all five levels on all three datasets, every R-hat < 1.05.
+  - **FAILED.** Levels passed by the wider version: Cora 5/5, Pubmed 0/5, Citeseer 1/5. Anchored Jaccard on the same draws: 5/5, 0/5, 3/5.
+  - Mean absolute share error, Jaccard then wider: Cora .04/.05, Pubmed .33/.11, Citeseer .10/.19.
+  - Pubmed clean share rose from .45 to .90, but at top noise it is .36 vs .51 with an interval only .03 wide, and chains did not mix well (R-hat up to 1.12).
+  - Positive-score edges are graded within .09; the error sits in the score-0 edges. Weights rank edges no better than the raw score.
+  - Plausible, untested causes: the Beta shapes do not fit Pubmed; the borrowed q1 prior is too low for Citeseer (.31 vs .43).
+  - Codex: no flaw that changes the results; one selfcheck assertion added and everything rerun with identical numbers (hash a964ea4d8a049e70). Two of its corrections were arithmetic slips and were not used.
+  - By the rule: no GraphSAGE test of this model. Pending learner decision: stop the Bayesian share model and write the analysis paper (recommended), or first pre-register one GraphSAGE test of the raw wider score.
+- Learner decision: "run the last GraphSAGE test with the wider score". **Amendment 12** (family W, 6 tests) written and Codex-reviewed (GO) before the run. Code: wide_sage.py; new fake edges (graph indices 10-19, own seed range); 150/150 tasks under hash e3a2766860cc5225; output in wide_sage_analysis.txt.
+  - W1 wider − plain SAGE at top noise (Cora / Pubmed / Citeseer): −1.40 / −0.59 / −0.78, AGAINST on 3/3. Clean graph: −5.86 / −2.68 / −3.76, guardrail not met on any. The mean is negative in all 15 dataset x level cells.
+  - W2 wider − Jaccard (both scaled): +1.20 inconclusive, +1.15 inconclusive, −0.91 against.
+  - Oracle − SAGE: +3.17 / +2.90 / +3.23 (descriptive).
+  - Plausible, untested reason: fake edges get small weights (.13 / .04 / .06 against about 1.9 for real), but 23-41% of real edges also get 0 at top noise (28-43% on clean graphs). Very uneven weights could also contribute.
+  - Pre-registered decision: **CLOSE**. The project stops testing structure-only edge weights (a stopping rule, not proof that none can work). Codex agreed with the reading.
+  - Next: the analysis paper. Public slides updated with this result on 2026-12-17 (learner request), after a Codex fact-check.
+- Learner decisions: "use optuna to optimize the hyperparameters and try to find any advantage"; tune both a structure-only and a text version, kept separate. This extends the text exception to this one study and reopens structure-only weights as exploratory work after the stopping rule.
+- **Amendment 13** (family O, 12 tests) written before the run. Code: tune_weights.py. Arms: tuned plain SAGE, raw cosine, anchored Bayesian cosine (monotone), wider structural score. 60 Optuna trials per dataset, split and arm on validation accuracy only (tuning graphs 20-25); one confirmation on graphs 30-39.
+  - Codex: NO-GO on wording (the monotone step is post-processing, not the posterior); accepted and fixed, computation unchanged. Selfcheck passed on hash e836b6464d9e3aba.
+  - Anchored text model on one Cora graph at top noise: inferred real share .50, truth .51 (the earlier Gaussian version gave .77).
+  - Submitted: 36 studies (35457555), 150 confirmation tasks (35457556), analysis (35457557). No results yet.

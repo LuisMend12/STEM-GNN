@@ -686,3 +686,82 @@ Verdicts:
 - Accepted: "normalised to sum to 1" was ambiguous for SAGE-BcosN. It means per node. The wording is fixed and the selfcheck now tests it; the computation is unchanged.
 - Rejected: that the selfcheck compares the last draw of π. `gibbs` returns the mean over the kept draws.
 - Rejected: that the message-rule check divides by the weight total. It divides by the node's degree, as stated above.
+
+## Amendment 12: the wider path score as a GraphSAGE edge weight (family W)
+
+Written 2026-12-17, before any run. This is the last planned test of structure-only edge weights. The learner chose it after the anchored Bayesian model failed its share-recovery rule.
+
+**Question.** The wider score ranks real edges above random fake ones better than Jaccard (development check: AUC .78-.84 against .67-.76 at the top noise level). Does using it directly as the edge weight make GraphSAGE more accurate under random fake edges?
+
+**Weight.** For an edge u-v, with that edge removed: (sum over 2-step paths of 1/d(a) + sum over 3-step paths of 1/sqrt(d(a)d(b))) / sqrt(d'(u)d'(v)), and 0 if either end has no other neighbour. It is then divided by its mean over all edges of the observed graph, so the average weight is 1. Edges only: no text, class labels or injected-edge flags.
+
+**Design.** As Amendment 11: the same layer (W_nb · Σ_j w_ij x_j / degree_i), training recipe, datasets, splits and five noise levels, with fake edges present in training and at test time. The fake edges are new: graph indices 10-19, seed 7,000,000 + 100,000 · graph + level. The score was chosen on other draws.
+
+**Arms.**
+- SAGE: weight 1.
+- SAGE-wide: the wider score, scaled to mean 1.
+- SAGE-sj: structural Jaccard, scaled to mean 1. Amendment 11 used it unscaled, so the two SAGE-sj arms are not the same.
+- Descriptive only: SAGE-wideU (unscaled), SAGE-wideN (each node's weights normalised to sum to 1), SAGE-orc (oracle: fake edges get weight 0), MLP.
+
+**Family W (6 tests, one Holm adjustment; two-sided paired t over the 10 graph indices; test accuracy at the top noise level, points).** Each on Cora, Pubmed and Citeseer:
+- W1 = SAGE-wide − SAGE: does it help?
+- W2 = SAGE-wide − SAGE-sj: is it better than Jaccard?
+
+Verdicts are those of Amendment 11: support needs a mean ≥ +2, Holm p < .05 and the guardrail (the same difference with no fake edges has mean ≥ −1 and lower CI > −2); against means upper CI < +1; otherwise inconclusive.
+
+**Decision rule.**
+- W1 supported on at least 2 of 3 datasets: the score is worth a follow-up under adaptive attack.
+- Otherwise: this project stops testing structure-only edge weights, and the result goes into the analysis paper as it stands. This is a stopping rule, not evidence that no structural weight can work. The descriptive arms cannot change it.
+
+**Known limits.**
+- Fake edges are random. No adaptive attack is run, so no claim about attackers follows.
+- The 10 graph indices reuse 3 splits, so the intervals understate split-to-split variation.
+- On clean graphs 28-43% of real edges score 0 and lose all weight, so a clean-graph cost is expected. The guardrail tests it.
+
+**Code.** `STEM-GNN/scripts/vgae_weighting/wide_sage.py` (a wrapper; no hashed file is edited).
+
+**Review log (before the grid).** The cluster selfcheck passed. Codex: GO, with two minor points, both accepted: the stopping rule was worded too broadly, and the code now stops if a score's mean is zero or not finite.
+
+## Amendment 13: Optuna search for any advantage (family O, exploratory)
+
+Written 2026-12-17, before any run. The learner asked to tune the hyperparameters with Optuna and look for any advantage.
+
+**Status.** Exploratory. The stopping rule of Amendment 12 had already fired for structure-only weights, and the learner chose to reopen them for this one study. The learner also extended the text exception to this study: the text arms are labelled references, and no structure-only claim may rest on them.
+
+**Arms.** Each is tuned separately, with the same number of trials.
+- plain: GraphSAGE with weight 1. Tuned plain SAGE is the baseline.
+- cos: the text cosine, clipped at 0 (text reference).
+- cosB: an anchored Bayesian weight from the text cosine (text reference). P(real | cosine) by Gibbs sampling. The fake component is fixed from the cosines of random unconnected pairs; the real component is Normal with the Amendment 11 priors; the real share has a flat Beta(1, 1) prior; the probability is then forced to rise with the cosine (isotonic regression). That last step is post-processing, so the weight is a monotone version of the posterior, not the posterior itself.
+- wide: the wider path score of Amendment 12 (structure only), divided by its 95th percentile and capped at 1.
+
+**Search.** 60 Optuna trials (TPE) per dataset, split and arm, starting from the current default settings.
+- All arms: hidden size 32, 64 or 128; learning rate .001 to .05; weight decay 1e-6 to 1e-2; dropout 0 to .8.
+- Weighted arms also: w = floor + (1 − floor) · score^power, with floor 0 to 1 and power .25 to 4, and division by the degree or by the node's own weight total. A floor of 1 is plain SAGE, so the search can choose no weighting.
+- Objective: mean validation accuracy over two tuning graphs and noise levels 0, 2 and 4. Test labels are blanked out in the tuning data. One setting per dataset, split and arm is used at every noise level.
+
+**Confirmation.** Graph indices 30-39 (new fake edges), five noise levels, once, with the settings frozen. Tuning uses indices 20-25.
+
+**Family O (12 tests, one Holm adjustment; two-sided paired t over the 10 graph indices; test accuracy at the top noise level, points).** Each on Cora, Pubmed and Citeseer:
+- O1 = cosB − plain, O2 = cosB − cos, O3 = cos − plain (text reference)
+- O4 = wide − plain (structure only)
+
+Verdicts:
+- **Small advantage:** mean > 0, Holm p < .05 and the guardrail met (the same difference with no fake edges has mean ≥ −1 and lower CI > −2).
+- **Supported:** the same with mean ≥ +2.
+- **Against:** upper CI < +1. Otherwise inconclusive.
+
+Reading rules:
+- The Bayesian step is worth keeping only if O2 shows an advantage. O1 and O2 test the whole recipe (anchored mixture plus monotone step), not the posterior alone.
+- Only O4 can speak for structure-only weights.
+- There is one search and one confirmation. Settings are not changed after the confirmation results are seen.
+
+**Descriptive:** all levels, untuned plain SAGE, an oracle with fake edges removed, the tuned settings, average weights, and cosB's inferred share of real edges.
+
+**Known limits.**
+- The confirmation graphs are new, but the 3 splits are the same as in the search, so their validation nodes were used for tuning. Test nodes of a split were never used to tune that split.
+- Weighted arms tune three more settings than plain SAGE with the same number of trials.
+- Fake edges are random, which is exactly what cosB's fake component assumes. No adaptive attack is run, so no claim about attackers follows.
+
+**Code.** `STEM-GNN/scripts/vgae_weighting/tune_weights.py` (a wrapper; no hashed file is edited). Optuna runs from a separate layer on top of the project environment.
+
+**Review log (before the run).** The cluster selfcheck passed. Codex: NO-GO on one point, accepted: the monotone step means cosB is not the plain posterior. The wording above now says so; the computation is unchanged. Its two minor points need no change: cosines cannot leave the density grid, and the missing fake-edge weight on clean graphs is only printed as nan.

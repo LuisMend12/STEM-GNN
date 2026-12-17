@@ -1,0 +1,179 @@
+## Family O (Amendment 13): 12 tests, one Holm adjustment; test accuracy at the top noise level (points)
+small advantage = mean > 0, Holm p < .05, guardrail met; supported = the same with mean >= +2; against = upper CI < +1; guardrail = same difference with no fake edges: mean >= -1 and lower CI > -2
+O1 cora      cosB - plain +2.79 [+1.80, +3.78] p=0.0001 wins 10/10 holm=0.0012 -> SUPPORTED   [clean -0.41, lo -1.05: MET]
+O1 pubmed    cosB - plain +0.71 [-0.38, +1.79] p=0.1757 wins 7/10 holm=1.0000 -> INCONCLUSIVE   [clean +0.59, lo -0.27: MET]
+O1 citeseer  cosB - plain +2.47 [+1.94, +2.99] p=0.0000 wins 10/10 holm=0.0000 -> SUPPORTED   [clean +0.08, lo -0.76: MET]
+O2 cora      cosB - cos   +0.76 [-0.60, +2.12] p=0.2353 wins 7/10 holm=1.0000 -> INCONCLUSIVE   [clean -0.50, lo -1.01: MET]
+O2 pubmed    cosB - cos   +0.51 [-0.77, +1.78] p=0.3929 wins 5/10 holm=1.0000 -> INCONCLUSIVE   [clean -0.33, lo -0.86: MET]
+O2 citeseer  cosB - cos   +0.22 [-0.51, +0.95] p=0.5081 wins 6/10 holm=1.0000 -> AGAINST   [clean +0.60, lo -0.14: MET]
+O3 cora      cos - plain  +2.03 [+1.32, +2.73] p=0.0001 wins 10/10 holm=0.0012 -> SUPPORTED   [clean +0.09, lo -0.24: MET]
+O3 pubmed    cos - plain  +0.20 [-0.68, +1.08] p=0.6215 wins 6/10 holm=1.0000 -> INCONCLUSIVE   [clean +0.92, lo +0.16: MET]
+O3 citeseer  cos - plain  +2.24 [+1.46, +3.03] p=0.0001 wins 10/10 holm=0.0012 -> SUPPORTED   [clean -0.52, lo -1.32: MET]
+O4 cora      wide - plain +1.17 [+0.44, +1.90] p=0.0055 wins 10/10 holm=0.0439 -> SMALL ADVANTAGE   [clean -0.56, lo -0.96: MET]
+O4 pubmed    wide - plain +0.51 [-0.00, +1.03] p=0.0503 wins 8/10 holm=0.3522 -> INCONCLUSIVE   [clean +1.31, lo +0.59: MET]
+O4 citeseer  wide - plain +0.05 [-0.69, +0.78] p=0.8885 wins 6/10 holm=1.0000 -> AGAINST   [clean -0.10, lo -1.05: MET]
+
+## Descriptive: mean test accuracy (%) by level
+cora      +0      plain 82.05  cos 82.14  cosB 81.64  wide 81.49  untuned 81.23  oracle 82.05
+cora      +500    plain 81.16  cos 82.02  cosB 80.78  wide 80.86  untuned 80.47  oracle 81.64
+cora      +1000   plain 79.90  cos 81.16  cosB 80.89  wide 80.32  untuned 79.23  oracle 82.02
+cora      +2000   plain 78.93  cos 80.54  cosB 80.71  wide 79.49  untuned 78.04  oracle 82.06
+cora      +5000   plain 76.93  cos 78.96  cosB 79.72  wide 78.10  untuned 76.70  oracle 81.73
+pubmed    +0      plain 77.70  cos 78.61  cosB 78.28  wide 79.01  untuned 77.39  oracle 77.70
+pubmed    +4199   plain 77.30  cos 78.02  cosB 77.99  wide 78.27  untuned 76.76  oracle 78.14
+pubmed    +8398   plain 76.97  cos 77.68  cosB 77.71  wide 78.31  untuned 76.09  oracle 77.99
+pubmed    +16796  plain 77.23  cos 77.65  cosB 78.16  wide 77.95  untuned 76.31  oracle 78.66
+pubmed    +41989  plain 76.40  cos 76.60  cosB 77.11  wide 76.92  untuned 75.70  oracle 78.05
+citeseer  +0      plain 75.49  cos 74.97  cosB 75.57  wide 75.39  untuned 75.08  oracle 75.49
+citeseer  +400    plain 74.18  cos 74.79  cosB 75.47  wide 74.31  untuned 74.10  oracle 75.59
+citeseer  +800    plain 73.60  cos 74.61  cosB 74.77  wide 73.70  untuned 73.55  oracle 75.76
+citeseer  +1601   plain 72.88  cos 74.35  cosB 74.52  wide 72.37  untuned 72.13  oracle 75.88
+citeseer  +4002   plain 71.70  cos 73.94  cosB 74.17  wide 71.75  untuned 71.17  oracle 75.49
+
+## Descriptive: difference by level (points, unadjusted)
+cosB - plain     cora      L0 -0.41 [-1.05, +0.22] p=0.1768 wins 2/10
+cosB - plain     cora      L1 -0.38 [-1.14, +0.37] p=0.2820 wins 4/10
+cosB - plain     cora      L2 +0.99 [-0.23, +2.21] p=0.0989 wins 7/10
+cosB - plain     cora      L3 +1.78 [+1.14, +2.42] p=0.0001 wins 10/10
+cosB - plain     cora      L4 +2.79 [+1.80, +3.78] p=0.0001 wins 10/10
+cosB - plain     pubmed    L0 +0.59 [-0.27, +1.44] p=0.1568 wins 7/10
+cosB - plain     pubmed    L1 +0.68 [-0.35, +1.72] p=0.1703 wins 7/10
+cosB - plain     pubmed    L2 +0.74 [-0.06, +1.54] p=0.0649 wins 7/10
+cosB - plain     pubmed    L3 +0.92 [+0.38, +1.47] p=0.0041 wins 9/10
+cosB - plain     pubmed    L4 +0.71 [-0.38, +1.79] p=0.1757 wins 7/10
+cosB - plain     citeseer  L0 +0.08 [-0.76, +0.92] p=0.8310 wins 5/10
+cosB - plain     citeseer  L1 +1.29 [+0.64, +1.94] p=0.0015 wins 9/10
+cosB - plain     citeseer  L2 +1.18 [+0.29, +2.06] p=0.0146 wins 9/10
+cosB - plain     citeseer  L3 +1.64 [+0.63, +2.64] p=0.0050 wins 9/10
+cosB - plain     citeseer  L4 +2.47 [+1.94, +2.99] p=0.0000 wins 10/10
+cosB - cos       cora      L0 -0.50 [-1.01, +0.02] p=0.0568 wins 3/10
+cosB - cos       cora      L1 -1.24 [-2.01, -0.47] p=0.0054 wins 2/10
+cosB - cos       cora      L2 -0.27 [-0.80, +0.26] p=0.2850 wins 5/10
+cosB - cos       cora      L3 +0.17 [-0.75, +1.08] p=0.6853 wins 5/10
+cosB - cos       cora      L4 +0.76 [-0.60, +2.12] p=0.2353 wins 7/10
+cosB - cos       pubmed    L0 -0.33 [-0.86, +0.21] p=0.1974 wins 4/10
+cosB - cos       pubmed    L1 -0.04 [-0.80, +0.73] p=0.9139 wins 3/10
+cosB - cos       pubmed    L2 +0.03 [-0.73, +0.78] p=0.9369 wins 6/10
+cosB - cos       pubmed    L3 +0.51 [-0.14, +1.15] p=0.1084 wins 7/10
+cosB - cos       pubmed    L4 +0.51 [-0.77, +1.78] p=0.3929 wins 5/10
+cosB - cos       citeseer  L0 +0.60 [-0.14, +1.35] p=0.0995 wins 7/10
+cosB - cos       citeseer  L1 +0.68 [+0.10, +1.26] p=0.0265 wins 8/10
+cosB - cos       citeseer  L2 +0.16 [-0.48, +0.81] p=0.5805 wins 7/10
+cosB - cos       citeseer  L3 +0.17 [-0.59, +0.93] p=0.6228 wins 6/10
+cosB - cos       citeseer  L4 +0.22 [-0.51, +0.95] p=0.5081 wins 6/10
+cos - plain      cora      L0 +0.09 [-0.24, +0.41] p=0.5627 wins 5/10
+cos - plain      cora      L1 +0.86 [+0.30, +1.42] p=0.0073 wins 8/10
+cos - plain      cora      L2 +1.26 [+0.36, +2.15] p=0.0114 wins 7/10
+cos - plain      cora      L3 +1.61 [+1.03, +2.19] p=0.0001 wins 10/10
+cos - plain      cora      L4 +2.03 [+1.32, +2.73] p=0.0001 wins 10/10
+cos - plain      pubmed    L0 +0.92 [+0.16, +1.67] p=0.0224 wins 9/10
+cos - plain      pubmed    L1 +0.72 [-0.37, +1.81] p=0.1694 wins 7/10
+cos - plain      pubmed    L2 +0.71 [-0.18, +1.61] p=0.1045 wins 8/10
+cos - plain      pubmed    L3 +0.41 [-0.34, +1.17] p=0.2423 wins 6/10
+cos - plain      pubmed    L4 +0.20 [-0.68, +1.08] p=0.6215 wins 6/10
+cos - plain      citeseer  L0 -0.52 [-1.32, +0.27] p=0.1723 wins 3/10
+cos - plain      citeseer  L1 +0.61 [-0.13, +1.35] p=0.0952 wins 8/10
+cos - plain      citeseer  L2 +1.01 [+0.22, +1.81] p=0.0184 wins 9/10
+cos - plain      citeseer  L3 +1.47 [+0.40, +2.53] p=0.0127 wins 8/10
+cos - plain      citeseer  L4 +2.24 [+1.46, +3.03] p=0.0001 wins 10/10
+wide - plain     cora      L0 -0.56 [-0.96, -0.15] p=0.0125 wins 2/10
+wide - plain     cora      L1 -0.30 [-0.97, +0.37] p=0.3352 wins 5/10
+wide - plain     cora      L2 +0.42 [-0.30, +1.14] p=0.2176 wins 6/10
+wide - plain     cora      L3 +0.57 [-0.25, +1.38] p=0.1500 wins 7/10
+wide - plain     cora      L4 +1.17 [+0.44, +1.90] p=0.0055 wins 10/10
+wide - plain     pubmed    L0 +1.31 [+0.59, +2.03] p=0.0027 wins 9/10
+wide - plain     pubmed    L1 +0.97 [-0.04, +1.98] p=0.0576 wins 8/10
+wide - plain     pubmed    L2 +1.34 [+0.22, +2.47] p=0.0245 wins 7/10
+wide - plain     pubmed    L3 +0.72 [+0.00, +1.43] p=0.0497 wins 8/10
+wide - plain     pubmed    L4 +0.51 [-0.00, +1.03] p=0.0503 wins 8/10
+wide - plain     citeseer  L0 -0.10 [-1.05, +0.86] p=0.8228 wins 5/10
+wide - plain     citeseer  L1 +0.13 [-0.60, +0.85] p=0.6974 wins 6/10
+wide - plain     citeseer  L2 +0.10 [-0.64, +0.85] p=0.7651 wins 6/10
+wide - plain     citeseer  L3 -0.51 [-1.08, +0.05] p=0.0682 wins 4/10
+wide - plain     citeseer  L4 +0.05 [-0.69, +0.78] p=0.8885 wins 6/10
+plain - untuned  cora      L0 +0.82 [+0.39, +1.26] p=0.0021 wins 9/10
+plain - untuned  cora      L1 +0.69 [+0.04, +1.35] p=0.0407 wins 8/10
+plain - untuned  cora      L2 +0.67 [-0.28, +1.62] p=0.1449 wins 6/10
+plain - untuned  cora      L3 +0.89 [+0.03, +1.75] p=0.0431 wins 8/10
+plain - untuned  cora      L4 +0.24 [-0.55, +1.03] p=0.5147 wins 4/10
+plain - untuned  pubmed    L0 +0.31 [-0.43, +1.05] p=0.3706 wins 6/10
+plain - untuned  pubmed    L1 +0.54 [-0.42, +1.51] p=0.2344 wins 7/10
+plain - untuned  pubmed    L2 +0.88 [-0.03, +1.79] p=0.0568 wins 8/10
+plain - untuned  pubmed    L3 +0.92 [+0.32, +1.52] p=0.0069 wins 9/10
+plain - untuned  pubmed    L4 +0.70 [+0.16, +1.24] p=0.0172 wins 7/10
+plain - untuned  citeseer  L0 +0.41 [-0.39, +1.21] p=0.2720 wins 6/10
+plain - untuned  citeseer  L1 +0.09 [-0.55, +0.72] p=0.7676 wins 5/10
+plain - untuned  citeseer  L2 +0.04 [-0.65, +0.73] p=0.8911 wins 6/10
+plain - untuned  citeseer  L3 +0.76 [-0.43, +1.94] p=0.1816 wins 7/10
+plain - untuned  citeseer  L4 +0.53 [-0.07, +1.13] p=0.0753 wins 8/10
+oracle - plain   cora      L0 +0.00 [+0.00, +0.00] p=1.0000 wins 0/10
+oracle - plain   cora      L1 +0.48 [-0.07, +1.04] p=0.0816 wins 7/10
+oracle - plain   cora      L2 +2.11 [+1.31, +2.92] p=0.0002 wins 10/10
+oracle - plain   cora      L3 +3.14 [+2.67, +3.60] p=0.0000 wins 10/10
+oracle - plain   cora      L4 +4.80 [+3.94, +5.66] p=0.0000 wins 10/10
+oracle - plain   pubmed    L0 +0.00 [+0.00, +0.00] p=1.0000 wins 0/10
+oracle - plain   pubmed    L1 +0.84 [-0.21, +1.88] p=0.1036 wins 8/10
+oracle - plain   pubmed    L2 +1.02 [+0.20, +1.84] p=0.0200 wins 9/10
+oracle - plain   pubmed    L3 +1.43 [+0.54, +2.32] p=0.0053 wins 9/10
+oracle - plain   pubmed    L4 +1.65 [+0.68, +2.62] p=0.0040 wins 9/10
+oracle - plain   citeseer  L0 +0.00 [+0.00, +0.00] p=1.0000 wins 0/10
+oracle - plain   citeseer  L1 +1.41 [+1.06, +1.76] p=0.0000 wins 10/10
+oracle - plain   citeseer  L2 +2.16 [+1.72, +2.59] p=0.0000 wins 10/10
+oracle - plain   citeseer  L3 +3.00 [+2.20, +3.81] p=0.0000 wins 10/10
+oracle - plain   citeseer  L4 +3.80 [+2.99, +4.60] p=0.0000 wins 10/10
+
+## Descriptive: tuned weights (real / fake) and cosB's inferred real share
+cora      L0 cos 0.48/nan  cosB 0.98/nan  wide 0.53/nan  share 0.99 (true 1.00)
+cora      L1 cos 0.48/0.24  cosB 0.91/0.42  wide 0.53/0.25  share 0.91 (true 0.91)
+cora      L2 cos 0.48/0.24  cosB 0.87/0.33  wide 0.53/0.26  share 0.83 (true 0.84)
+cora      L3 cos 0.48/0.24  cosB 0.82/0.26  wide 0.54/0.26  share 0.73 (true 0.73)
+cora      L4 cos 0.48/0.24  cosB 0.72/0.19  wide 0.58/0.29  share 0.51 (true 0.51)
+pubmed    L0 cos 0.57/nan  cosB 0.98/nan  wide 0.64/nan  share 0.98 (true 1.00)
+pubmed    L1 cos 0.57/0.38  cosB 0.94/0.46  wide 0.64/0.47  share 0.88 (true 0.91)
+pubmed    L2 cos 0.57/0.39  cosB 0.92/0.42  wide 0.64/0.47  share 0.80 (true 0.84)
+pubmed    L3 cos 0.57/0.38  cosB 0.89/0.38  wide 0.65/0.47  share 0.68 (true 0.73)
+pubmed    L4 cos 0.57/0.38  cosB 0.84/0.34  wide 0.66/0.48  share 0.47 (true 0.51)
+citeseer  L0 cos 0.35/nan  cosB 0.99/nan  wide 0.84/nan  share 0.99 (true 1.00)
+citeseer  L1 cos 0.35/0.10  cosB 0.96/0.40  wide 0.84/0.79  share 0.90 (true 0.91)
+citeseer  L2 cos 0.35/0.10  cosB 0.94/0.34  wide 0.84/0.79  share 0.83 (true 0.84)
+citeseer  L3 cos 0.35/0.10  cosB 0.92/0.29  wide 0.84/0.79  share 0.71 (true 0.73)
+citeseer  L4 cos 0.35/0.10  cosB 0.87/0.23  wide 0.84/0.79  share 0.50 (true 0.51)
+
+## Search: best against default validation accuracy (%), and the chosen settings
+cora      split 0 plain 78.33 -> 80.77 (60 trials, 1104s)  hidden=32 lr=0.0243 wd=0.00779 dropout=0.754
+cora      split 0 cos   79.20 -> 82.27 (60 trials, 464s)  hidden=128 lr=0.0371 wd=0.00967 dropout=0.772 floor=0.0189 power=1.11 norm=node
+cora      split 0 cosB  79.63 -> 81.47 (60 trials, 426s)  hidden=64 lr=0.02 wd=3.14e-05 dropout=0.793 floor=0.0625 power=1.6 norm=node
+cora      split 0 wide  74.17 -> 81.17 (60 trials, 604s)  hidden=128 lr=0.0484 wd=0.0087 dropout=0.799 floor=0.0697 power=1.09 norm=node
+cora      split 1 plain 82.53 -> 82.83 (60 trials, 503s)  hidden=64 lr=0.00702 wd=2.26e-05 dropout=0.204
+cora      split 1 cos   84.30 -> 84.50 (60 trials, 475s)  hidden=64 lr=0.00575 wd=0.000292 dropout=0.696 floor=0.0421 power=1.49 norm=degree
+cora      split 1 cosB  84.37 -> 84.77 (60 trials, 339s)  hidden=64 lr=0.00813 wd=0.000223 dropout=0.722 floor=0.162 power=1.53 norm=degree
+cora      split 1 wide  79.53 -> 83.20 (60 trials, 435s)  hidden=128 lr=0.00265 wd=2.94e-06 dropout=0.165 floor=0.476 power=0.338 norm=degree
+cora      split 2 plain 79.00 -> 81.13 (60 trials, 597s)  hidden=64 lr=0.0436 wd=0.00981 dropout=0.431
+cora      split 2 cos   80.03 -> 83.03 (60 trials, 512s)  hidden=64 lr=0.0465 wd=0.00852 dropout=0.737 floor=0.347 power=1.4 norm=degree
+cora      split 2 cosB  80.03 -> 83.07 (60 trials, 511s)  hidden=64 lr=0.0389 wd=0.00984 dropout=0.74 floor=0.0478 power=3.65 norm=node
+cora      split 2 wide  77.03 -> 81.53 (60 trials, 404s)  hidden=32 lr=0.0441 wd=0.00945 dropout=0.0109 floor=0.247 power=0.483 norm=node
+pubmed    split 0 plain 77.17 -> 77.93 (60 trials, 4041s)  hidden=64 lr=0.0409 wd=0.000476 dropout=0.246
+pubmed    split 0 cos   77.93 -> 78.87 (60 trials, 3945s)  hidden=64 lr=0.0135 wd=0.000265 dropout=0.0169 floor=0.0629 power=3.75 norm=degree
+pubmed    split 0 cosB  78.93 -> 78.93 (60 trials, 3006s)  hidden=64 lr=0.01 wd=0.0005 dropout=0.5 floor=0 power=1 norm=degree
+pubmed    split 0 wide  74.17 -> 78.03 (60 trials, 3973s)  hidden=64 lr=0.0365 wd=0.000414 dropout=0.0604 floor=0.68 power=3.1 norm=degree
+pubmed    split 1 plain 76.60 -> 77.87 (60 trials, 4195s)  hidden=128 lr=0.0394 wd=9.17e-05 dropout=0.223
+pubmed    split 1 cos   76.73 -> 78.13 (60 trials, 4821s)  hidden=128 lr=0.0175 wd=0.00807 dropout=0.522 floor=0.38 power=1.26 norm=degree
+pubmed    split 1 cosB  76.80 -> 78.17 (60 trials, 4594s)  hidden=128 lr=0.0381 wd=0.00496 dropout=0.124 floor=0.71 power=1.39 norm=node
+pubmed    split 1 wide  75.67 -> 78.07 (60 trials, 3105s)  hidden=32 lr=0.0223 wd=0.00187 dropout=0.217 floor=0.405 power=0.633 norm=degree
+pubmed    split 2 plain 77.63 -> 79.87 (60 trials, 3768s)  hidden=128 lr=0.0337 wd=0.00929 dropout=0.319
+pubmed    split 2 cos   78.00 -> 80.00 (60 trials, 4520s)  hidden=128 lr=0.0362 wd=0.00724 dropout=0.137 floor=0.0906 power=0.537 norm=node
+pubmed    split 2 cosB  78.90 -> 80.70 (60 trials, 4877s)  hidden=128 lr=0.0313 wd=0.00537 dropout=0.473 floor=0.173 power=2.12 norm=degree
+pubmed    split 2 wide  75.40 -> 80.70 (60 trials, 4882s)  hidden=64 lr=0.0303 wd=0.00787 dropout=0.69 floor=0.253 power=0.447 norm=degree
+citeseer  split 0 plain 78.30 -> 80.43 (60 trials, 396s)  hidden=128 lr=0.0198 wd=0.00472 dropout=0.693
+citeseer  split 0 cos   80.07 -> 81.80 (60 trials, 337s)  hidden=64 lr=0.0291 wd=0.00351 dropout=0.673 floor=0.0162 power=3.75 norm=degree
+citeseer  split 0 cosB  80.10 -> 81.23 (60 trials, 355s)  hidden=64 lr=0.0205 wd=0.00913 dropout=0.793 floor=0.18 power=1.82 norm=degree
+citeseer  split 0 wide  78.73 -> 80.37 (60 trials, 377s)  hidden=128 lr=0.00378 wd=0.00596 dropout=0.709 floor=0.747 power=1.79 norm=node
+citeseer  split 1 plain 72.37 -> 73.37 (60 trials, 470s)  hidden=128 lr=0.0016 wd=0.00512 dropout=0.647
+citeseer  split 1 cos   73.20 -> 74.40 (60 trials, 275s)  hidden=64 lr=0.00129 wd=4.84e-06 dropout=0.187 floor=0.0891 power=1.84 norm=degree
+citeseer  split 1 cosB  73.50 -> 74.30 (60 trials, 337s)  hidden=64 lr=0.00193 wd=0.000164 dropout=0.636 floor=0.0715 power=0.691 norm=degree
+citeseer  split 1 wide  71.63 -> 73.47 (60 trials, 392s)  hidden=128 lr=0.00443 wd=0.0076 dropout=0.57 floor=0.744 power=2.63 norm=degree
+citeseer  split 2 plain 73.07 -> 74.03 (60 trials, 368s)  hidden=128 lr=0.00154 wd=0.000738 dropout=0.489
+citeseer  split 2 cos   74.70 -> 75.20 (60 trials, 300s)  hidden=64 lr=0.00364 wd=1e-06 dropout=0.639 floor=0.00117 power=1.41 norm=degree
+citeseer  split 2 cosB  74.37 -> 75.17 (60 trials, 318s)  hidden=64 lr=0.00155 wd=2.46e-05 dropout=0.745 floor=0.0166 power=0.561 norm=degree
+citeseer  split 2 wide  70.63 -> 73.93 (60 trials, 335s)  hidden=64 lr=0.00845 wd=0.00118 dropout=0.783 floor=0.899 power=0.333 norm=degree
+hash e836b6464d9e3aba
