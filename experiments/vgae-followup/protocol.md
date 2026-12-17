@@ -659,7 +659,7 @@ Written 2026-12-17, before any run. The learner asked to try their course-paper 
 - SAGE-sj: the Jaccard score itself as the weight (structure only).
 - SAGE-Bcos: posterior from feature cosine (text reference; the paper's method).
 - SAGE-cos: the cosine itself, clipped at 0 (text reference).
-- Descriptive only: SAGE-BcosN (weights normalised to sum to 1), SAGE-orc (oracle: fake edges get weight 0), MLP.
+- Descriptive only: SAGE-BcosN (each node's neighbour weights normalised to sum to 1), SAGE-orc (oracle: fake edges get weight 0), MLP.
 
 **Family B (12 tests, one Holm adjustment; two-sided paired t over the 10 graph indices; test accuracy at the top noise level, points).** Each on Cora, Pubmed and Citeseer:
 - B1 = SAGE-Bsj − SAGE: does the structure-only version help?
@@ -681,3 +681,8 @@ Verdicts:
 - Jaccard is exactly 0 on about half of the clean edges, so a Gaussian is a poor fit there. That is a limit of the structure-only arm, stated before the run.
 
 **Code.** `STEM-GNN/scripts/vgae_weighting/bayes_edges.py` (a wrapper; no hashed file is edited).
+
+**Review log (before the grid).** The cluster selfcheck passed. Codex: NO-GO, on three points.
+- Accepted: "normalised to sum to 1" was ambiguous for SAGE-BcosN. It means per node. The wording is fixed and the selfcheck now tests it; the computation is unchanged.
+- Rejected: that the selfcheck compares the last draw of π. `gibbs` returns the mean over the kept draws.
+- Rejected: that the message-rule check divides by the weight total. It divides by the node's degree, as stated above.

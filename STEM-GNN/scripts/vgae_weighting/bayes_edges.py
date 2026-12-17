@@ -11,7 +11,7 @@ Arms (one SAGE recipe and fit seed; they differ only in the fixed edge weights w
   SAGE-sj    w = structural Jaccard                          (structure only; does the mixture add anything?)
   SAGE-Bcos  w = Gibbs posterior on feature cosine           (TEXT reference; the paper's method)
   SAGE-cos   w = max(feature cosine, 0)                      (TEXT reference; does the mixture add anything?)
-  SAGE-BcosN as SAGE-Bcos, but weights normalised to sum to 1 (TEXT, descriptive)
+  SAGE-BcosN as SAGE-Bcos, but each node's weights are normalised to sum to 1 (TEXT, descriptive)
   SAGE-orc   w = 1 on original and 0 on injected edges       (oracle reference, descriptive)
   MLP        features only (reference)
 Message rule, except BcosN: neighbour term = W_nb * sum_j w_ij x_j / degree_i, i.e. w scales each message in the mean.
@@ -328,6 +328,11 @@ def selfcheck():
     into = noisy[1] == v
     by_hand = m.l1.lin_self(x[v]) + m.l1.lin_nb((w["SAGE-Bcos"][into, None] * x[noisy[0, into]]).sum(0) / into.sum())
     check("layer equals W_self x + W_nb sum(w x_j) / degree", torch.allclose(m.l1(x, noisy, *m._coeff_mass(x, noisy, None))[v], by_hand, atol=1e-5))
+    mn = FixedWeightSAGE(x.size(1), 8, 3, w["SAGE-BcosN"], noisy, n, True).eval()
+    wn = w["SAGE-BcosN"][into]
+    by_hand_n = mn.l1.lin_self(x[v]) + mn.l1.lin_nb(((wn / wn.sum())[:, None] * x[noisy[0, into]]).sum(0))
+    check("normalised arm divides by the node's own weight total", torch.allclose(
+        mn.l1(x, noisy, *mn._coeff_mass(x, noisy, None))[v], by_hand_n, atol=1e-5))
     sup = {"mean": 3.0, "hi": 5.0}
     check("verdict rules", verdict(sup, .01, True) == "SUPPORTED" and verdict(sup, .01, False) == "INCONCLUSIVE"
           and verdict(sup, .2, True) == "INCONCLUSIVE" and verdict({"mean": 0.1, "hi": 0.9}, .5, True) == "AGAINST")

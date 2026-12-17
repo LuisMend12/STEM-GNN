@@ -148,3 +148,6 @@ design choices are AI-proposed, not learner decisions.
   - run both a structure-only version and a text-cosine version. The text arms are labelled references, an approved exception to the no-text rule;
   - submit the 30 jobs once the checks pass.
 - **Amendment 11** (family B, 12 tests): protocol and bayes_edges.py written before any run. Cluster selfcheck, Pubmed timing job and Codex review are running; no results yet.
+- Codex on Amendment 11: NO-GO, then GO after one wording fix and an added check (two findings rejected; reasons in the protocol). Selfcheck passed on hash d8219c9cc13f8155.
+- Grid submitted: array 35450584 (30 jobs). Slides updated with the final Amendment 10 numbers (version 1797515382-4100).
+- Codex on the Amendment 10 reading: verdicts and the analysis-paper outcome agreed.
