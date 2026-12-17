@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1130" role="img" aria-label="Architecture: a noisy graph, a text cosine score per edge, a Bayesian mixture model that gives the probability each edge is real, a weight from that probability, and a weighted GraphSAGE. Below, the mixture model in detail." font-family="Arial, Helvetica, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14202e"/></marker></defs><rect width="1600" height="1130" fill="#fff"/><text x="40" y="50" font-size="32" text-anchor="start" font-weight="700" fill="#14202e">Bayesian edge weighting for GraphSAGE</text>
+<text x="40" y="82" font-size="19" text-anchor="start" font-weight="400" fill="#4c5a69">Estimate how likely each edge is to be real, then let GraphSAGE listen less to edges that look fake. (Text-based reference version)</text>
+<rect x="40" y="112" width="268" height="300" rx="10" fill="#fff" stroke="#9aa6b2" stroke-width="1.5" />
+<text x="58" y="146" font-size="20" text-anchor="start" font-weight="700" fill="#14202e">1  Noisy graph</text>
+<rect x="353" y="112" width="268" height="300" rx="10" fill="#fff" stroke="#9aa6b2" stroke-width="1.5" />
+<text x="371" y="146" font-size="20" text-anchor="start" font-weight="700" fill="#14202e">2  Score each edge</text>
+<rect x="666" y="112" width="268" height="300" rx="10" fill="#eaf2fc" stroke="#1f66c1" stroke-width="2.5" />
+<text x="684" y="146" font-size="20" text-anchor="start" font-weight="700" fill="#14202e">3  Bayesian model</text>
+<rect x="979" y="112" width="268" height="300" rx="10" fill="#fff" stroke="#9aa6b2" stroke-width="1.5" />
+<text x="997" y="146" font-size="20" text-anchor="start" font-weight="700" fill="#14202e">4  Turn it into a weight</text>
+<rect x="1292" y="112" width="268" height="300" rx="10" fill="#fff" stroke="#9aa6b2" stroke-width="1.5" />
+<text x="1310" y="146" font-size="20" text-anchor="start" font-weight="700" fill="#14202e">5  Weighted GraphSAGE</text>
+<line x1="311" y1="262" x2="348" y2="262" stroke="#14202e" stroke-width="2.5" marker-end="url(#ar)"/>
+<line x1="624" y1="262" x2="661" y2="262" stroke="#14202e" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="641.5" y="250" font-size="19" text-anchor="middle" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">s</tspan></text>
+<line x1="937" y1="262" x2="974" y2="262" stroke="#14202e" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="954.5" y="250" font-size="19" text-anchor="middle" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">p</tspan></text>
+<line x1="1250" y1="262" x2="1287" y2="262" stroke="#14202e" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="1267.5" y="250" font-size="19" text-anchor="middle" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">w</tspan></text>
+<line x1="110" y1="192" x2="175" y2="174" stroke="#1f66c1" stroke-width="3"/>
+<line x1="175" y1="174" x2="172" y2="242" stroke="#1f66c1" stroke-width="3"/>
+<line x1="110" y1="192" x2="172" y2="242" stroke="#1f66c1" stroke-width="3"/>
+<line x1="240" y1="200" x2="248" y2="270" stroke="#1f66c1" stroke-width="3"/>
+<line x1="248" y1="270" x2="220" y2="317" stroke="#1f66c1" stroke-width="3"/>
+<line x1="100" y1="262" x2="150" y2="307" stroke="#1f66c1" stroke-width="3"/>
+<line x1="110" y1="192" x2="100" y2="262" stroke="#1f66c1" stroke-width="3"/>
+<line x1="175" y1="174" x2="240" y2="200" stroke="#1f66c1" stroke-width="3"/>
+<line x1="110" y1="192" x2="248" y2="270" stroke="#d9541e" stroke-width="3" stroke-dasharray="7 5"/>
+<line x1="100" y1="262" x2="220" y2="317" stroke="#d9541e" stroke-width="3" stroke-dasharray="7 5"/>
+<line x1="150" y1="307" x2="240" y2="200" stroke="#d9541e" stroke-width="3" stroke-dasharray="7 5"/>
+<circle cx="110" cy="192" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="175" cy="174" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="240" cy="200" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="100" cy="262" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="172" cy="242" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="248" cy="270" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="150" cy="307" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="220" cy="317" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<line x1="58" y1="350" x2="88" y2="350" stroke="#1f66c1" stroke-width="3"/>
+<text x="94" y="356" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">real</text>
+<line x1="148" y1="350" x2="178" y2="350" stroke="#d9541e" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="184" y="356" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">fake (injected)</text>
+<text x="58" y="388" font-size="16" text-anchor="start" font-weight="400" fill="#4c5a69">These labels stay hidden.</text>
+<text x="371" y="201" font-size="19" text-anchor="start" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">x<tspan baseline-shift="-28%" font-size="72%">u</tspan></tspan></text>
+<rect x="405" y="178" width="28" height="32" fill="#14202e" fill-opacity="0.68" stroke="#9aa6b2"/>
+<rect x="435" y="178" width="28" height="32" fill="#14202e" fill-opacity="0.22" stroke="#9aa6b2"/>
+<rect x="465" y="178" width="28" height="32" fill="#14202e" fill-opacity="0.45" stroke="#9aa6b2"/>
+<rect x="495" y="178" width="28" height="32" fill="#14202e" fill-opacity="0.11" stroke="#9aa6b2"/>
+<rect x="525" y="178" width="28" height="32" fill="#14202e" fill-opacity="0.56" stroke="#9aa6b2"/>
+<rect x="555" y="178" width="28" height="32" fill="#14202e" fill-opacity="0.34" stroke="#9aa6b2"/>
+<text x="589" y="200" font-size="18" text-anchor="start" font-weight="400" fill="#14202e">…</text>
+<text x="371" y="253" font-size="19" text-anchor="start" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">x<tspan baseline-shift="-28%" font-size="72%">v</tspan></tspan></text>
+<rect x="405" y="230" width="28" height="32" fill="#14202e" fill-opacity="0.60" stroke="#9aa6b2"/>
+<rect x="435" y="230" width="28" height="32" fill="#14202e" fill-opacity="0.30" stroke="#9aa6b2"/>
+<rect x="465" y="230" width="28" height="32" fill="#14202e" fill-opacity="0.38" stroke="#9aa6b2"/>
+<rect x="495" y="230" width="28" height="32" fill="#14202e" fill-opacity="0.19" stroke="#9aa6b2"/>
+<rect x="525" y="230" width="28" height="32" fill="#14202e" fill-opacity="0.45" stroke="#9aa6b2"/>
+<rect x="555" y="230" width="28" height="32" fill="#14202e" fill-opacity="0.41" stroke="#9aa6b2"/>
+<text x="589" y="252" font-size="18" text-anchor="start" font-weight="400" fill="#14202e">…</text>
+<text x="487.0" y="312" font-size="20" text-anchor="middle" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">s<tspan baseline-shift="-28%" font-size="72%">uv</tspan></tspan> = cos(<tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">x<tspan baseline-shift="-28%" font-size="72%">u</tspan></tspan>, <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">x<tspan baseline-shift="-28%" font-size="72%">v</tspan></tspan>)</text>
+<text x="371" y="364" font-size="16" text-anchor="start" font-weight="400" fill="#4c5a69">How similar are the texts of two</text>
+<text x="371" y="386" font-size="16" text-anchor="start" font-weight="400" fill="#4c5a69">papers? (384-number vectors)</text>
+<polyline points="690.0,302.0 691.8,302.0 693.7,302.0 695.5,301.9 697.3,301.8 699.2,301.7 701.0,301.5 702.8,301.2 704.7,300.9 706.5,300.5 708.3,300.0 710.2,299.2 712.0,298.2 713.8,296.8 715.7,295.4 717.5,293.8 719.3,292.1 721.2,290.1 723.0,287.6 724.8,284.8 726.7,282.0 728.5,279.1 730.3,276.1 732.2,272.8 734.0,269.2 735.8,265.5 737.7,261.9 739.5,258.5 741.3,255.3 743.2,252.5 745.0,250.3 746.8,248.7 748.7,247.4 750.5,246.4 752.3,245.5 754.2,244.6 756.0,243.9 757.8,243.5 759.7,243.5 761.5,243.9 763.3,244.8 765.2,246.2 767.0,247.8 768.8,249.5 770.7,251.2 772.5,253.0 774.3,255.3 776.2,258.1 778.0,261.2 779.8,264.1 781.7,266.7 783.5,268.9 785.3,271.0 787.2,273.3 789.0,275.8 790.8,278.2 792.7,280.4 794.5,282.5 796.3,284.4 798.2,286.2 800.0,287.8 801.8,289.3 803.7,290.6 805.5,291.7 807.3,292.7 809.2,293.5 811.0,294.2 812.8,295.0 814.7,295.9 816.5,296.9 818.3,297.8 820.2,298.5 822.0,299.1 823.8,299.5 825.7,299.9 827.5,300.3 829.3,300.7 831.2,300.9 833.0,301.1 834.8,301.2 836.7,301.3 838.5,301.5 840.3,301.6 842.2,301.7 844.0,301.7 845.8,301.8 847.7,301.8 849.5,301.8 851.3,301.9 853.2,301.8 855.0,301.8 856.8,301.8 858.7,301.8 860.5,301.9 862.3,301.9 864.2,301.9 866.0,301.9 867.8,302.0 869.7,302.0 871.5,302.0 873.3,302.0 875.2,302.0 877.0,302.0 878.8,302.0 880.7,302.0 882.5,302.0 884.3,302.0 886.2,302.0 888.0,302.0 889.8,302.0 891.7,302.0 893.5,302.0 895.3,302.0 897.2,302.0 899.0,302.0 900.8,302.0 902.7,302.0 904.5,302.0 906.3,302.0 908.2,302.0 910.0,302.0" fill="none" stroke="#d9541e" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="690.0,302.0 691.8,302.0 693.7,302.0 695.5,302.0 697.3,302.0 699.2,302.0 701.0,302.0 702.8,302.0 704.7,302.0 706.5,302.0 708.3,302.0 710.2,302.0 712.0,302.0 713.8,301.9 715.7,301.9 717.5,301.9 719.3,301.9 721.2,301.8 723.0,301.8 724.8,301.8 726.7,301.7 728.5,301.6 730.3,301.5 732.2,301.4 734.0,301.3 735.8,301.2 737.7,301.0 739.5,300.8 741.3,300.6 743.2,300.3 745.0,300.0 746.8,299.7 748.7,299.3 750.5,298.8 752.3,298.3 754.2,297.7 756.0,297.1 757.8,296.3 759.7,295.5 761.5,294.6 763.3,293.6 765.2,292.6 767.0,291.4 768.8,290.1 770.7,288.7 772.5,287.3 774.3,285.7 776.2,284.1 778.0,282.4 779.8,280.5 781.7,278.7 783.5,276.8 785.3,274.8 787.2,272.8 789.0,270.8 790.8,268.8 792.7,266.8 794.5,264.9 796.3,263.0 798.2,261.2 800.0,259.5 801.8,257.9 803.7,256.4 805.5,255.1 807.3,254.0 809.2,253.0 811.0,252.3 812.8,251.7 814.7,251.4 816.5,251.3 818.3,251.4 820.2,251.7 822.0,252.2 823.8,252.9 825.7,253.8 827.5,254.9 829.3,256.2 831.2,257.7 833.0,259.2 834.8,260.9 836.7,262.7 838.5,264.6 840.3,266.5 842.2,268.5 844.0,270.5 845.8,272.5 847.7,274.5 849.5,276.5 851.3,278.4 853.2,280.3 855.0,282.1 856.8,283.9 858.7,285.5 860.5,287.1 862.3,288.6 864.2,290.0 866.0,291.2 867.8,292.4 869.7,293.5 871.5,294.5 873.3,295.4 875.2,296.3 877.0,297.0 878.8,297.7 880.7,298.3 882.5,298.8 884.3,299.3 886.2,299.7 888.0,300.0 889.8,300.3 891.7,300.6 893.5,300.8 895.3,301.0 897.2,301.2 899.0,301.3 900.8,301.4 902.7,301.5 904.5,301.6 906.3,301.7 908.2,301.8 910.0,301.8" fill="none" stroke="#1f66c1" stroke-width="3" stroke-linejoin="round"/>
+<line x1="690" y1="302" x2="910" y2="302" stroke="#9aa6b2" stroke-width="1.5"/>
+<text x="728" y="218" font-size="17" text-anchor="middle" font-weight="600" fill="#14202e">fake</text>
+<text x="856" y="230" font-size="17" text-anchor="middle" font-weight="600" fill="#14202e">real</text>
+<text x="800.0" y="334" font-size="19" text-anchor="middle" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">p</tspan> = P(real | all scores)</text>
+<text x="684" y="366" font-size="16" text-anchor="start" font-weight="400" fill="#4c5a69">Which group does each edge</text>
+<text x="684" y="388" font-size="16" text-anchor="start" font-weight="400" fill="#4c5a69">belong to, and how surely?</text>
+<line x1="1031" y1="290" x2="1217" y2="290" stroke="#9aa6b2" stroke-width="1.5"/>
+<line x1="1031" y1="290" x2="1031" y2="178" stroke="#9aa6b2" stroke-width="1.5"/>
+<polyline points="1031.0,283.0 1035.7,282.7 1040.3,282.1 1045.0,281.3 1049.6,280.4 1054.2,279.2 1058.9,277.9 1063.5,276.5 1068.2,275.0 1072.8,273.3 1077.5,271.6 1082.2,269.7 1086.8,267.7 1091.5,265.6 1096.1,263.4 1100.8,261.1 1105.4,258.7 1110.0,256.3 1114.7,253.7 1119.3,251.1 1124.0,248.3 1128.7,245.5 1133.3,242.6 1138.0,239.7 1142.6,236.6 1147.2,233.5 1151.9,230.3 1156.5,227.0 1161.2,223.6 1165.8,220.2 1170.5,216.7 1175.2,213.1 1179.8,209.5 1184.5,205.8 1189.1,202.0 1193.8,198.2 1198.4,194.3 1203.0,190.3 1207.7,186.3 1212.3,182.2 1217.0,178.0" fill="none" stroke="#14202e" stroke-width="3" stroke-linejoin="round"/>
+<text x="1023" y="296" font-size="16" text-anchor="end" font-weight="400" fill="#4c5a69">0</text>
+<text x="1031" y="310" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">0</text>
+<text x="1023" y="184" font-size="16" text-anchor="end" font-weight="400" fill="#4c5a69">1</text>
+<text x="1217" y="310" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">1</text>
+<text x="1124.0" y="310" font-size="18" text-anchor="middle" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">p</tspan></text>
+<text x="1007" y="240.0" font-size="18" text-anchor="middle" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">w</tspan></text>
+<text x="1113.0" y="342" font-size="20" text-anchor="middle" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">w</tspan> = <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">a</tspan> + (1 − <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">a</tspan>) <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">p</tspan><tspan baseline-shift="32%" font-size="78%" font-style="italic" font-family="Cambria, serif">b</tspan></text>
+<text x="997" y="370" font-size="16" text-anchor="start" font-weight="400" fill="#4c5a69">Optuna picks <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">a</tspan>, <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">b</tspan> and training</text>
+<text x="997" y="391" font-size="16" text-anchor="start" font-weight="400" fill="#4c5a69">settings on validation nodes.</text>
+<line x1="1344.9162560463565" y1="192.98350819507576" x2="1407.8062399227392" y2="221.69415300820708" stroke="#1f66c1" stroke-width="7"/>
+<circle cx="1334" cy="188" r="11" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<line x1="1339.3370793430115" y1="260.06672757487354" x2="1407.1048677616475" y2="236.55545404187745" stroke="#1f66c1" stroke-width="6"/>
+<circle cx="1328" cy="264" r="11" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<line x1="1509.04389547261" y1="192.8952807462806" x2="1444.2601742123165" y2="221.841198756199" stroke="#1f66c1" stroke-width="5"/>
+<circle cx="1520" cy="188" r="11" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<line x1="1512.5927345221082" y1="258.27517861946393" x2="1445.0121091298197" y2="236.2080356342268" stroke="#d9541e" stroke-width="1.6" stroke-dasharray="6 5"/>
+<circle cx="1524" cy="262" r="11" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="1426" cy="230" r="18" fill="#14202e" stroke="#14202e" stroke-width="2"/>
+<text x="1426" y="236" font-size="18" text-anchor="middle" font-weight="400" fill="#fff" font-family="Cambria, 'Times New Roman', serif" font-style="italic">i</text>
+<text x="1306" y="321" font-size="18" text-anchor="start" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">h<tspan baseline-shift="-28%" font-size="72%">i</tspan></tspan> = <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">W<tspan baseline-shift="-28%" font-size="72%">1</tspan></tspan><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">x<tspan baseline-shift="-28%" font-size="72%">i</tspan></tspan> + <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">W<tspan baseline-shift="-28%" font-size="72%">2</tspan></tspan></text>
+<text x="1482" y="307" font-size="17" text-anchor="middle" font-weight="400" fill="#14202e">Σ <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">w<tspan baseline-shift="-28%" font-size="72%">ij</tspan></tspan><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">x<tspan baseline-shift="-28%" font-size="72%">j</tspan></tspan></text>
+<line x1="1442" y1="316" x2="1524" y2="316" stroke="#14202e" stroke-width="1.5"/>
+<text x="1482" y="339" font-size="17" text-anchor="middle" font-weight="400" fill="#14202e">Σ <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">w<tspan baseline-shift="-28%" font-size="72%">ij</tspan></tspan></text>
+<text x="1310" y="368" font-size="16" text-anchor="start" font-weight="400" fill="#4c5a69">Thick line = large weight. Two</text>
+<text x="1310" y="390" font-size="16" text-anchor="start" font-weight="400" fill="#4c5a69">layers, then one of 7 topics.</text>
+<polygon points="666,412 934,412 1560,462 40,462" fill="#eaf2fc" fill-opacity=".7"/>
+<rect x="40" y="462" width="1520" height="590" rx="12" fill="#f1f5fa" stroke="#1f66c1" stroke-width="2" />
+<text x="64" y="498" font-size="22" text-anchor="start" font-weight="700" fill="#14202e">Inside step 3</text>
+<rect x="64" y="518" width="340" height="510" rx="10" fill="#fff" stroke="#cfd8e2" stroke-width="1.5" />
+<text x="82" y="550" font-size="19" text-anchor="start" font-weight="700" fill="#14202e">a  Learn the fake pattern first</text>
+<rect x="424" y="518" width="362" height="510" rx="10" fill="#fff" stroke="#cfd8e2" stroke-width="1.5" />
+<text x="442" y="550" font-size="19" text-anchor="start" font-weight="700" fill="#14202e">b  The model</text>
+<rect x="806" y="518" width="338" height="510" rx="10" fill="#fff" stroke="#cfd8e2" stroke-width="1.5" />
+<text x="824" y="550" font-size="19" text-anchor="start" font-weight="700" fill="#14202e">c  Fit it (Gibbs sampling)</text>
+<rect x="1164" y="518" width="372" height="510" rx="10" fill="#fff" stroke="#cfd8e2" stroke-width="1.5" />
+<text x="1182" y="550" font-size="19" text-anchor="start" font-weight="700" fill="#14202e">d  What it finds on a Cora graph</text>
+<circle cx="104" cy="596" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="160" cy="630" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<line x1="104" y1="596" x2="160" y2="630" stroke="#9aa6b2" stroke-width="1.5" stroke-dasharray="2 6"/>
+<circle cx="104" cy="596" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="160" cy="630" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="204" cy="626" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="260" cy="594" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<line x1="204" y1="626" x2="260" y2="594" stroke="#9aa6b2" stroke-width="1.5" stroke-dasharray="2 6"/>
+<circle cx="204" cy="626" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="260" cy="594" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="304" cy="598" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="362" cy="628" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<line x1="304" y1="598" x2="362" y2="628" stroke="#9aa6b2" stroke-width="1.5" stroke-dasharray="2 6"/>
+<circle cx="304" cy="598" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<circle cx="362" cy="628" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<text x="82" y="668" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">Take up to 100,000 random node pairs</text>
+<text x="82" y="690" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">that are not linked, and score them.</text>
+<polygon points="88,878 88.0,878.0 90.4,878.0 92.9,877.9 95.3,877.8 97.7,877.5 100.2,877.2 102.6,876.7 105.0,876.1 107.5,875.3 109.9,874.4 112.3,873.1 114.8,871.2 117.2,868.5 119.6,865.2 122.1,861.5 124.5,857.7 126.9,853.5 129.4,848.4 131.8,842.3 134.2,835.4 136.7,828.3 139.1,821.3 141.5,813.8 144.0,805.5 146.4,796.5 148.8,787.5 151.3,778.7 153.7,770.2 156.1,762.2 158.6,755.3 161.0,749.8 163.4,745.7 165.9,742.6 168.3,740.1 170.7,737.8 173.2,735.7 175.6,733.9 178.0,732.8 180.5,732.9 182.9,733.9 185.3,736.2 187.8,739.6 190.2,743.6 192.6,747.8 195.1,751.9 197.5,756.5 199.9,762.1 202.4,769.1 204.8,776.7 207.2,784.0 209.7,790.4 212.1,795.8 214.5,801.2 217.0,806.9 219.4,812.9 221.8,818.9 224.3,824.5 226.7,829.6 229.1,834.4 231.6,838.8 234.0,842.9 236.4,846.4 238.9,849.6 241.3,852.4 243.7,854.9 246.2,856.9 248.6,858.7 251.0,860.7 253.5,863.0 255.9,865.4 258.3,867.7 260.8,869.4 263.2,870.8 265.6,871.8 268.1,872.8 270.5,873.8 272.9,874.7 275.4,875.3 277.8,875.7 280.2,876.1 282.7,876.4 285.1,876.7 287.5,877.0 290.0,877.2 292.4,877.3 294.8,877.4 297.3,877.5 299.7,877.6 302.1,877.6 304.6,877.6 307.0,877.6 309.4,877.6 311.9,877.6 314.3,877.6 316.7,877.7 319.2,877.8 321.6,877.9 324.0,877.9 326.5,877.9 328.9,877.9 331.3,877.9 333.8,878.0 336.2,878.0 338.6,878.0 341.1,878.0 343.5,878.0 345.9,878.0 348.4,878.0 350.8,878.0 353.2,878.0 355.7,878.0 358.1,878.0 360.5,878.0 363.0,878.0 365.4,878.0 367.8,878.0 370.3,878.0 372.7,878.0 375.1,878.0 377.6,878.0 380.0,878.0 380,878" fill="#d9541e" fill-opacity=".14"/>
+<polyline points="88.0,878.0 90.4,878.0 92.9,877.9 95.3,877.8 97.7,877.5 100.2,877.2 102.6,876.7 105.0,876.1 107.5,875.3 109.9,874.4 112.3,873.1 114.8,871.2 117.2,868.5 119.6,865.2 122.1,861.5 124.5,857.7 126.9,853.5 129.4,848.4 131.8,842.3 134.2,835.4 136.7,828.3 139.1,821.3 141.5,813.8 144.0,805.5 146.4,796.5 148.8,787.5 151.3,778.7 153.7,770.2 156.1,762.2 158.6,755.3 161.0,749.8 163.4,745.7 165.9,742.6 168.3,740.1 170.7,737.8 173.2,735.7 175.6,733.9 178.0,732.8 180.5,732.9 182.9,733.9 185.3,736.2 187.8,739.6 190.2,743.6 192.6,747.8 195.1,751.9 197.5,756.5 199.9,762.1 202.4,769.1 204.8,776.7 207.2,784.0 209.7,790.4 212.1,795.8 214.5,801.2 217.0,806.9 219.4,812.9 221.8,818.9 224.3,824.5 226.7,829.6 229.1,834.4 231.6,838.8 234.0,842.9 236.4,846.4 238.9,849.6 241.3,852.4 243.7,854.9 246.2,856.9 248.6,858.7 251.0,860.7 253.5,863.0 255.9,865.4 258.3,867.7 260.8,869.4 263.2,870.8 265.6,871.8 268.1,872.8 270.5,873.8 272.9,874.7 275.4,875.3 277.8,875.7 280.2,876.1 282.7,876.4 285.1,876.7 287.5,877.0 290.0,877.2 292.4,877.3 294.8,877.4 297.3,877.5 299.7,877.6 302.1,877.6 304.6,877.6 307.0,877.6 309.4,877.6 311.9,877.6 314.3,877.6 316.7,877.7 319.2,877.8 321.6,877.9 324.0,877.9 326.5,877.9 328.9,877.9 331.3,877.9 333.8,878.0 336.2,878.0 338.6,878.0 341.1,878.0 343.5,878.0 345.9,878.0 348.4,878.0 350.8,878.0 353.2,878.0 355.7,878.0 358.1,878.0 360.5,878.0 363.0,878.0 365.4,878.0 367.8,878.0 370.3,878.0 372.7,878.0 375.1,878.0 377.6,878.0 380.0,878.0" fill="none" stroke="#d9541e" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<line x1="88" y1="878" x2="380" y2="878" stroke="#9aa6b2" stroke-width="1.5"/>
+<text x="136.66666666666669" y="898" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">0</text>
+<text x="258.33333333333337" y="898" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">0.5</text>
+<text x="380.0" y="898" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">1</text>
+<text x="234.0" y="920" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">cosine</text>
+<text x="260" y="770" font-size="20" text-anchor="start" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">f<tspan baseline-shift="-28%" font-size="72%">fake</tspan></tspan>(<tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">s</tspan>)</text>
+<text x="82" y="952" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">A random fake edge should look like</text>
+<text x="82" y="974" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">this. We estimate the curve once and</text>
+<text x="82" y="996" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">hold it fixed, so “fake” cannot drift.</text>
+<text x="512" y="590" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">share of real edges</text>
+<text x="696" y="590" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">shape of real edges</text>
+<rect x="446" y="700" width="318" height="138" rx="12" fill="#fafcfe" stroke="#4c5a69" stroke-width="1.5" />
+<text x="458" y="826" font-size="16" text-anchor="start" font-weight="400" fill="#4c5a69">for each of 10,278 edges</text>
+<circle cx="512" cy="630" r="29" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<text x="512" y="637" font-size="22" text-anchor="middle" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">π</tspan></text>
+<circle cx="696" cy="630" r="32" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<text x="696" y="636" font-size="18" text-anchor="middle" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">μ, σ²</tspan></text>
+<line x1="512" y1="660" x2="512" y2="721" stroke="#14202e" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="696" y1="663" x2="696" y2="721" stroke="#14202e" stroke-width="2" marker-end="url(#ar)"/>
+<circle cx="512" cy="754" r="29" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<text x="512" y="760" font-size="22" text-anchor="middle" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">r</tspan></text>
+<circle cx="696" cy="754" r="29" fill="#cfd8e2" stroke="#14202e" stroke-width="2"/>
+<text x="696" y="760" font-size="22" text-anchor="middle" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">s</tspan></text>
+<line x1="542" y1="754" x2="662" y2="754" stroke="#14202e" stroke-width="2" marker-end="url(#ar)"/>
+<text x="604.0" y="742" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">real or fake?</text>
+<rect x="662" y="874" width="68" height="44" rx="6" fill="#fbe6dd" stroke="#d9541e" stroke-width="2" />
+<text x="696" y="902" font-size="19" text-anchor="middle" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">f<tspan baseline-shift="-28%" font-size="72%">fake</tspan></tspan></text>
+<line x1="696" y1="872" x2="696" y2="788" stroke="#14202e" stroke-width="2" marker-end="url(#ar)"/>
+<text x="696" y="938" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">fixed, from a</text>
+<text x="446" y="880" font-size="17" text-anchor="start" font-weight="600" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">r</tspan> = 1, real:</text>
+<text x="446" y="904" font-size="17" text-anchor="start" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">s</tspan> ~ Normal(<tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">μ, σ²</tspan>)</text>
+<text x="446" y="936" font-size="17" text-anchor="start" font-weight="600" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">r</tspan> = 0, fake:</text>
+<text x="446" y="960" font-size="17" text-anchor="start" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">s</tspan> ~ <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">f<tspan baseline-shift="-28%" font-size="72%">fake</tspan></tspan></text>
+<circle cx="456" cy="996" r="9" fill="#cfd8e2" stroke="#14202e" stroke-width="2"/>
+<text x="472" y="1002" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">observed</text>
+<circle cx="562" cy="996" r="9" fill="#fff" stroke="#14202e" stroke-width="2"/>
+<text x="578" y="1002" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">unknown, learned</text>
+<rect x="824" y="574" width="276" height="66" rx="8" fill="#eaf2fc" stroke="#1f66c1" stroke-width="1.5" />
+<text x="836" y="601" font-size="17" text-anchor="start" font-weight="700" fill="#14202e">Flag every edge</text>
+<text x="836" y="625" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">Draw <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">r</tspan> from its current P(real).</text>
+<line x1="962" y1="641" x2="962" y2="658" stroke="#14202e" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="824" y="662" width="276" height="66" rx="8" fill="#eaf2fc" stroke="#1f66c1" stroke-width="1.5" />
+<text x="836" y="689" font-size="17" text-anchor="start" font-weight="700" fill="#14202e">Update the share</text>
+<text x="836" y="713" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">Draw <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">π</tspan> from the real/fake counts.</text>
+<line x1="962" y1="729" x2="962" y2="746" stroke="#14202e" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="824" y="750" width="276" height="66" rx="8" fill="#eaf2fc" stroke="#1f66c1" stroke-width="1.5" />
+<text x="836" y="777" font-size="17" text-anchor="start" font-weight="700" fill="#14202e">Update the real curve</text>
+<text x="836" y="801" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">Draw <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">μ, σ²</tspan> from the real ones.</text>
+<path d="M1101,783 h18 q6,0 6,-6 v-164 q0,-6 -6,-6 h-12" fill="none" stroke="#14202e" stroke-width="2" marker-end="url(#ar)"/>
+<text x="824" y="846" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">1,500 rounds; drop the first 500.</text>
+<line x1="962" y1="858" x2="962" y2="878" stroke="#14202e" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="824" y="884" width="302" height="120" rx="8" fill="#fff" stroke="#14202e" stroke-width="1.5" />
+<text x="836" y="910" font-size="17" text-anchor="start" font-weight="700" fill="#14202e">Average, then smooth</text>
+<text x="836" y="934" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">Average P(real) over 1,000 rounds.</text>
+<text x="836" y="958" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">Final pass: a higher cosine may</text>
+<text x="836" y="980" font-size="16" text-anchor="start" font-weight="400" fill="#14202e">never get a lower <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">p</tspan>.</text>
+<rect x="1220.6" y="743.6" width="4.1" height="0.4" fill="#c3ccd6"/>
+<rect x="1225.7" y="742.5" width="4.1" height="1.5" fill="#c3ccd6"/>
+<rect x="1230.8" y="741.4" width="4.1" height="2.6" fill="#c3ccd6"/>
+<rect x="1235.8" y="738.8" width="4.1" height="5.2" fill="#c3ccd6"/>
+<rect x="1240.9" y="735.9" width="4.1" height="8.1" fill="#c3ccd6"/>
+<rect x="1246.0" y="725.5" width="4.1" height="18.5" fill="#c3ccd6"/>
+<rect x="1251.0" y="721.1" width="4.1" height="22.9" fill="#c3ccd6"/>
+<rect x="1256.1" y="706.3" width="4.1" height="37.7" fill="#c3ccd6"/>
+<rect x="1261.2" y="699.6" width="4.1" height="44.4" fill="#c3ccd6"/>
+<rect x="1266.2" y="680.0" width="4.1" height="64.0" fill="#c3ccd6"/>
+<rect x="1271.3" y="667.5" width="4.1" height="76.5" fill="#c3ccd6"/>
+<rect x="1276.4" y="657.1" width="4.1" height="86.9" fill="#c3ccd6"/>
+<rect x="1281.4" y="648.2" width="4.1" height="95.8" fill="#c3ccd6"/>
+<rect x="1286.5" y="624.6" width="4.1" height="119.4" fill="#c3ccd6"/>
+<rect x="1291.6" y="622.7" width="4.1" height="121.3" fill="#c3ccd6"/>
+<rect x="1296.6" y="625.3" width="4.1" height="118.7" fill="#c3ccd6"/>
+<rect x="1301.7" y="601.7" width="4.1" height="142.3" fill="#c3ccd6"/>
+<rect x="1306.8" y="622.4" width="4.1" height="121.6" fill="#c3ccd6"/>
+<rect x="1311.8" y="613.9" width="4.1" height="130.1" fill="#c3ccd6"/>
+<rect x="1316.9" y="620.1" width="4.1" height="123.9" fill="#c3ccd6"/>
+<rect x="1322.0" y="632.7" width="4.1" height="111.3" fill="#c3ccd6"/>
+<rect x="1327.0" y="619.8" width="4.1" height="124.2" fill="#c3ccd6"/>
+<rect x="1332.1" y="616.8" width="4.1" height="127.2" fill="#c3ccd6"/>
+<rect x="1337.2" y="632.7" width="4.1" height="111.3" fill="#c3ccd6"/>
+<rect x="1342.2" y="624.2" width="4.1" height="119.8" fill="#c3ccd6"/>
+<rect x="1347.3" y="632.3" width="4.1" height="111.7" fill="#c3ccd6"/>
+<rect x="1352.4" y="619.4" width="4.1" height="124.6" fill="#c3ccd6"/>
+<rect x="1357.4" y="622.7" width="4.1" height="121.3" fill="#c3ccd6"/>
+<rect x="1362.5" y="624.2" width="4.1" height="119.8" fill="#c3ccd6"/>
+<rect x="1367.6" y="631.6" width="4.1" height="112.4" fill="#c3ccd6"/>
+<rect x="1372.6" y="630.1" width="4.1" height="113.9" fill="#c3ccd6"/>
+<rect x="1377.7" y="635.7" width="4.1" height="108.3" fill="#c3ccd6"/>
+<rect x="1382.8" y="632.7" width="4.1" height="111.3" fill="#c3ccd6"/>
+<rect x="1387.8" y="646.0" width="4.1" height="98.0" fill="#c3ccd6"/>
+<rect x="1392.9" y="646.0" width="4.1" height="98.0" fill="#c3ccd6"/>
+<rect x="1398.0" y="646.0" width="4.1" height="98.0" fill="#c3ccd6"/>
+<rect x="1403.0" y="653.8" width="4.1" height="90.2" fill="#c3ccd6"/>
+<rect x="1408.1" y="663.4" width="4.1" height="80.6" fill="#c3ccd6"/>
+<rect x="1413.2" y="666.7" width="4.1" height="77.3" fill="#c3ccd6"/>
+<rect x="1418.2" y="678.2" width="4.1" height="65.8" fill="#c3ccd6"/>
+<rect x="1423.3" y="688.2" width="4.1" height="55.8" fill="#c3ccd6"/>
+<rect x="1428.4" y="691.1" width="4.1" height="52.9" fill="#c3ccd6"/>
+<rect x="1433.4" y="689.3" width="4.1" height="54.7" fill="#c3ccd6"/>
+<rect x="1438.5" y="710.0" width="4.1" height="34.0" fill="#c3ccd6"/>
+<rect x="1443.6" y="707.0" width="4.1" height="37.0" fill="#c3ccd6"/>
+<rect x="1448.6" y="716.6" width="4.1" height="27.4" fill="#c3ccd6"/>
+<rect x="1453.7" y="728.1" width="4.1" height="15.9" fill="#c3ccd6"/>
+<rect x="1458.8" y="727.7" width="4.1" height="16.3" fill="#c3ccd6"/>
+<rect x="1463.8" y="727.7" width="4.1" height="16.3" fill="#c3ccd6"/>
+<rect x="1468.9" y="736.6" width="4.1" height="7.4" fill="#c3ccd6"/>
+<rect x="1474.0" y="739.2" width="4.1" height="4.8" fill="#c3ccd6"/>
+<rect x="1479.0" y="740.3" width="4.1" height="3.7" fill="#c3ccd6"/>
+<rect x="1484.1" y="741.8" width="4.1" height="2.2" fill="#c3ccd6"/>
+<rect x="1489.2" y="742.2" width="4.1" height="1.8" fill="#c3ccd6"/>
+<rect x="1494.2" y="742.2" width="4.1" height="1.8" fill="#c3ccd6"/>
+<rect x="1499.3" y="743.3" width="4.1" height="0.7" fill="#c3ccd6"/>
+<rect x="1504.4" y="743.6" width="4.1" height="0.4" fill="#c3ccd6"/>
+<rect x="1509.4" y="743.6" width="4.1" height="0.4" fill="#c3ccd6"/>
+<polyline points="1210.0,744.0 1212.5,744.0 1215.1,743.9 1217.6,743.8 1220.1,743.6 1222.7,743.4 1225.2,743.0 1227.7,742.5 1230.3,741.9 1232.8,741.1 1235.3,740.0 1237.9,738.5 1240.4,736.3 1242.9,733.7 1245.5,730.7 1248.0,727.6 1250.5,724.2 1253.1,720.2 1255.6,715.2 1258.1,709.6 1260.7,704.0 1263.2,698.3 1265.7,692.2 1268.3,685.5 1270.8,678.3 1273.3,671.0 1275.9,663.9 1278.4,657.0 1280.9,650.6 1283.5,645.0 1286.0,640.6 1288.5,637.3 1291.1,634.8 1293.6,632.8 1296.1,631.0 1298.7,629.2 1301.2,627.8 1303.7,626.9 1306.3,626.9 1308.8,627.8 1311.3,629.6 1313.9,632.3 1316.4,635.6 1318.9,639.0 1321.5,642.3 1324.0,646.0 1326.5,650.5 1329.1,656.1 1331.6,662.3 1334.1,668.2 1336.7,673.3 1339.2,677.7 1341.7,682.0 1344.3,686.7 1346.8,691.5 1349.3,696.3 1351.9,700.8 1354.4,705.0 1356.9,708.8 1359.5,712.4 1362.0,715.7 1364.5,718.5 1367.1,721.1 1369.6,723.4 1372.1,725.3 1374.7,727.0 1377.2,728.4 1379.7,730.0 1382.3,731.9 1384.8,733.9 1387.3,735.7 1389.9,737.1 1392.4,738.2 1394.9,739.0 1397.5,739.8 1400.0,740.6 1402.5,741.3 1405.1,741.8 1407.6,742.2 1410.1,742.4 1412.7,742.7 1415.2,743.0 1417.7,743.2 1420.3,743.3 1422.8,743.5 1425.3,743.5 1427.9,743.6 1430.4,743.7 1432.9,743.7 1435.5,743.7 1438.0,743.7 1440.5,743.6 1443.1,743.7 1445.6,743.7 1448.1,743.8 1450.7,743.9 1453.2,743.9 1455.7,743.9 1458.3,743.9 1460.8,743.9 1463.3,744.0 1465.9,744.0 1468.4,744.0 1470.9,744.0 1473.5,744.0 1476.0,744.0 1478.5,744.0 1481.1,744.0 1483.6,744.0 1486.1,744.0 1488.7,744.0 1491.2,744.0 1493.7,744.0 1496.3,744.0 1498.8,744.0 1501.3,744.0 1503.9,744.0 1506.4,744.0 1508.9,744.0 1511.5,744.0 1514.0,744.0" fill="none" stroke="#d9541e" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="1210.0,744.0 1212.5,744.0 1215.1,744.0 1217.6,744.0 1220.1,744.0 1222.7,744.0 1225.2,744.0 1227.7,744.0 1230.3,744.0 1232.8,744.0 1235.3,743.9 1237.9,743.9 1240.4,743.9 1242.9,743.9 1245.5,743.8 1248.0,743.8 1250.5,743.7 1253.1,743.7 1255.6,743.6 1258.1,743.5 1260.7,743.4 1263.2,743.3 1265.7,743.1 1268.3,742.9 1270.8,742.7 1273.3,742.4 1275.9,742.0 1278.4,741.7 1280.9,741.2 1283.5,740.7 1286.0,740.1 1288.5,739.4 1291.1,738.6 1293.6,737.7 1296.1,736.6 1298.7,735.5 1301.2,734.2 1303.7,732.7 1306.3,731.1 1308.8,729.3 1311.3,727.3 1313.9,725.1 1316.4,722.8 1318.9,720.2 1321.5,717.5 1324.0,714.6 1326.5,711.4 1329.1,708.2 1331.6,704.7 1334.1,701.1 1336.7,697.4 1339.2,693.5 1341.7,689.6 1344.3,685.6 1346.8,681.6 1349.3,677.6 1351.9,673.6 1354.4,669.7 1356.9,665.9 1359.5,662.3 1362.0,658.9 1364.5,655.7 1367.1,652.8 1369.6,650.2 1372.1,648.0 1374.7,646.1 1377.2,644.6 1379.7,643.5 1382.3,642.8 1384.8,642.5 1387.3,642.7 1389.9,643.3 1392.4,644.4 1394.9,645.8 1397.5,647.7 1400.0,649.9 1402.5,652.4 1405.1,655.3 1407.6,658.4 1410.1,661.8 1412.7,665.4 1415.2,669.2 1417.7,673.0 1420.3,677.0 1422.8,681.0 1425.3,685.0 1427.9,689.0 1430.4,693.0 1432.9,696.9 1435.5,700.6 1438.0,704.2 1440.5,707.7 1443.1,711.1 1445.6,714.2 1448.1,717.2 1450.7,719.9 1453.2,722.5 1455.7,724.9 1458.3,727.1 1460.8,729.1 1463.3,730.9 1465.9,732.5 1468.4,734.0 1470.9,735.3 1473.5,736.5 1476.0,737.6 1478.5,738.5 1481.1,739.3 1483.6,740.0 1486.1,740.6 1488.7,741.2 1491.2,741.6 1493.7,742.0 1496.3,742.4 1498.8,742.6 1501.3,742.9 1503.9,743.1 1506.4,743.3 1508.9,743.4 1511.5,743.5 1514.0,743.6" fill="none" stroke="#1f66c1" stroke-width="3" stroke-linejoin="round"/>
+<line x1="1210" y1="744" x2="1514" y2="744" stroke="#9aa6b2" stroke-width="1.5"/>
+<text x="1260.6666666666667" y="764" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">0</text>
+<text x="1387.3333333333333" y="764" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">0.5</text>
+<text x="1514.0" y="764" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">1</text>
+<text x="1182" y="576" font-size="16" text-anchor="start" font-weight="400" fill="#4c5a69">All edge scores (grey) split into two groups</text>
+<text x="1218" y="648" font-size="17" text-anchor="start" font-weight="600" fill="#14202e">fake</text>
+<text x="1446" y="666" font-size="17" text-anchor="start" font-weight="600" fill="#14202e">real</text>
+<line x1="1210" y1="914" x2="1514" y2="914" stroke="#9aa6b2" stroke-width="1.5"/>
+<text x="1202" y="920" font-size="16" text-anchor="end" font-weight="400" fill="#4c5a69">0</text>
+<line x1="1210" y1="862.0" x2="1514" y2="862.0" stroke="#e1e7ed" stroke-width="1"/>
+<text x="1202" y="868.0" font-size="16" text-anchor="end" font-weight="400" fill="#4c5a69">0.5</text>
+<line x1="1210" y1="810" x2="1514" y2="810" stroke="#e1e7ed" stroke-width="1"/>
+<text x="1202" y="816" font-size="16" text-anchor="end" font-weight="400" fill="#4c5a69">1</text>
+<polyline points="1210.0,912.6 1212.5,912.6 1215.1,912.6 1217.6,912.6 1220.1,912.6 1222.7,912.6 1225.2,912.6 1227.7,912.6 1230.3,912.6 1232.8,912.6 1235.3,912.6 1237.9,912.6 1240.4,912.6 1242.9,912.6 1245.5,912.6 1248.0,912.6 1250.5,912.6 1253.1,912.6 1255.6,912.6 1258.1,912.5 1260.7,912.4 1263.2,912.3 1265.7,912.2 1268.3,912.1 1270.8,911.9 1273.3,911.7 1275.9,911.5 1278.4,911.3 1280.9,911.0 1283.5,910.6 1286.0,910.2 1288.5,909.7 1291.1,909.1 1293.6,908.4 1296.1,907.6 1298.7,906.8 1301.2,905.9 1303.7,904.8 1306.3,903.6 1308.8,902.3 1311.3,900.7 1313.9,898.9 1316.4,897.0 1318.9,894.8 1321.5,892.5 1324.0,890.0 1326.5,887.1 1329.1,883.9 1331.6,880.2 1334.1,876.4 1336.7,872.7 1339.2,869.0 1341.7,865.4 1344.3,861.5 1346.8,857.5 1349.3,853.5 1351.9,849.6 1354.4,845.8 1356.9,842.3 1359.5,839.0 1362.0,836.0 1364.5,833.3 1367.1,830.9 1369.6,828.8 1372.1,826.9 1374.7,825.4 1377.2,824.1 1379.7,822.7 1382.3,821.1 1384.8,819.4 1387.3,817.9 1389.9,816.7 1392.4,815.8 1394.9,815.0 1397.5,814.3 1400.0,813.6 1402.5,813.0 1405.1,812.5 1407.6,812.2 1410.1,811.9 1412.7,811.7 1415.2,811.4 1417.7,811.2 1420.3,811.0 1422.8,810.9 1425.3,810.8 1427.9,810.8 1430.4,810.8 1432.9,810.8 1435.5,810.8 1438.0,810.8 1440.5,810.8 1443.1,810.8 1445.6,810.8 1448.1,810.8 1450.7,810.6 1453.2,810.5 1455.7,810.5 1458.3,810.5 1460.8,810.5 1463.3,810.3 1465.9,810.2 1468.4,810.1 1470.9,810.0 1473.5,810.0 1476.0,810.0 1478.5,810.0 1481.1,810.0 1483.6,810.0 1486.1,810.0 1488.7,810.0 1491.2,810.0 1493.7,810.0 1496.3,810.0 1498.8,810.0 1501.3,810.0 1503.9,810.0 1506.4,810.0 1508.9,810.0 1511.5,810.0 1514.0,810.0" fill="none" stroke="#14202e" stroke-width="3" stroke-linejoin="round"/>
+<text x="1260.6666666666667" y="934" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">0</text>
+<text x="1387.3333333333333" y="934" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">0.5</text>
+<text x="1514.0" y="934" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">1</text>
+<text x="1226" y="832" font-size="18" text-anchor="start" font-weight="400" fill="#14202e"><tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">p</tspan> = P(real)</text>
+<text x="1362.0" y="956" font-size="16" text-anchor="middle" font-weight="400" fill="#4c5a69">cosine <tspan font-style="italic" font-family="Cambria, 'Times New Roman', serif" font-size="112%">s</tspan></text>
+<text x="1182" y="986" font-size="17" text-anchor="start" font-weight="700" fill="#14202e">Share of real edges</text>
+<text x="1182" y="1010" font-size="17" text-anchor="start" font-weight="400" fill="#14202e">model says 0.51, truth is 0.51</text>
+<text x="40" y="1084" font-size="16" text-anchor="start" font-weight="400" fill="#4c5a69">Panel d and the step 4 curve come from one test graph: Cora, 5,278 real links plus 5,000 random fake ones (share 0.51 means 51% of edges judged real).</text>
+<text x="40" y="1108" font-size="16" text-anchor="start" font-weight="400" fill="#4c5a69">The model is never told which edges are fake, how many there are, or any paper’s topic. Weights are fixed before GraphSAGE is trained. In some tuned runs step 5 divides by the node’s degree, not Σ w.</text></svg>

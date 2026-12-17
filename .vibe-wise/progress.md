@@ -189,3 +189,27 @@ design choices are AI-proposed, not learner decisions.
   - Codex: NO-GO on wording (the monotone step is post-processing, not the posterior); accepted and fixed, computation unchanged. Selfcheck passed on hash e836b6464d9e3aba.
   - Anchored text model on one Cora graph at top noise: inferred real share .50, truth .51 (the earlier Gaussian version gave .77).
   - Submitted: 36 studies (35457555), 150 confirmation tasks (35457556), analysis (35457557). No results yet.
+- **Amendment 13 final** (36 searches, 150/150 confirmation tasks, hash e836b6464d9e3aba; output in tune_analysis.txt). Order below: Cora / Pubmed / Citeseer, top noise. Guardrail met in all 12 tests.
+  - O1 Bayesian text − tuned plain SAGE: +2.79 SUPPORTED / +0.71 inconclusive / +2.47 SUPPORTED. Clean graph −0.41 / +0.59 / +0.08.
+  - O2 Bayesian text − tuned raw cosine: +0.76 inconclusive / +0.51 inconclusive / +0.22 against. By the plan, the Bayesian step has not earned its place.
+  - O3 raw cosine − plain: +2.03 SUPPORTED / +0.20 inconclusive / +2.24 SUPPORTED.
+  - O4 structure only (wider score) − plain: +1.17 SMALL ADVANTAGE (Holm .0439) / +0.51 inconclusive / +0.05 against. Fragile and exploratory.
+  - Split check (descriptive): O1 is positive in every split on Cora (+2.1 to +4.4) and Citeseer (+2.1 to +2.8); O4 on Cora is positive in every split, but uneven (+0.5 / +0.8 / +2.4).
+  - The anchored model recovers the true real-edge share within .05 in all 15 cells (the Gaussian version gave .77 / .47 / .68 against .51 at top noise).
+  - Tuned structural weights keep a minimum weight for every edge (floors .07-.48 Cora, .25-.68 Pubmed, .74-.90 Citeseer). Plausible reason the outcome changed from Amendment 12; not tested separately.
+  - Codex agreed with the reading; one wording caution accepted (O4 is exploratory).
+  - Public slides updated 2026-12-17 (new 'tuned' slide; answer, wider and next revised) after a Codex fact-check. Answer card 3 corrected from '<= +0.3' to '<= +0.2' and limited to the 10 planned SAGE-vs-Jaccard tests.
+
+## Architecture figure for the advisor, and how to improve the Bayesian model (2026-12-17)
+- Figure: experiments/vgae-followup/figures/bayes_architecture.{svg,pdf,png}, arm cosB (text reference). Curves are real, exported on the cluster for Cora graph 30 at top noise; the export reproduced the saved share and weights exactly. Codex fact-check: GO after wording fixes.
+- Room left at top noise (perfect fake-edge removal minus cosB, descriptive): Cora 2.01, Pubmed 0.94, Citeseer 1.32 points.
+- Reading: p is a rising function of one cosine, so the Bayesian step cannot re-rank edges. New evidence per edge looks more promising (hypothesis). Codex agrees on the ranking limit and warns that better calibration is not ruled out.
+- Stage: awaiting reasoning. Proposed first step, not approved: a no-training check of whether text + wider structural score separates real from fake edges better than text alone (held-out log loss, AUC, calibration). Needs a new text-use approval from the learner.
+
+## Amendment 14: text plus structure check (2026-12-17)
+- Learner approved: "yes, run the text plus structure check on the cluster" (a new text use, labelled reference only). No GNN trained. Output: experiments/vgae-followup/joint_check.txt.
+- Planned rule: GO (2 of 3 datasets pass). Joint minus text at top noise: AUC +2.94 / +2.06 / +1.09 points; log loss lower on all three (Holm p < .0001). Cora FAILS only on calibration: error rose 1.93 points (limit 1).
+- Real edges kept when 5% of fakes pass (text, then joint; descriptive): Cora .69 to .82, Pubmed .77 to .86, Citeseer .83 to .89.
+- The joint model ranks edges as well as a logistic model that sees the flags and the same two clues (AUC within .002), so ranking is close to that ceiling; calibration remains a concern. The cause of Cora's calibration miss is not tested.
+- Limits: random fakes only; same real edges in all 10 graphs; better detection need not mean better GraphSAGE accuracy.
+- Pending learner decision: Amendment 15, GraphSAGE with the joint weight (planned comparison against text only and raw cosine), and what to do first about calibration and non-random fakes.

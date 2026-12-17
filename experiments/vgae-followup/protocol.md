@@ -765,3 +765,38 @@ Reading rules:
 **Code.** `STEM-GNN/scripts/vgae_weighting/tune_weights.py` (a wrapper; no hashed file is edited). Optuna runs from a separate layer on top of the project environment.
 
 **Review log (before the run).** The cluster selfcheck passed. Codex: NO-GO on one point, accepted: the monotone step means cosB is not the plain posterior. The wording above now says so; the computation is unchanged. Its two minor points need no change: cosines cannot leave the density grid, and the missing fake-edge weight on clean graphs is only printed as nan.
+
+
+## Amendment 14: does structure add to text for spotting fake edges? (no GNN training)
+
+Written 2026-12-17, before any run. The learner approved this check, including this new use of text.
+
+**Status.** A go/no-go check for a joint Bayesian edge weight. It is a text reference study: no structure-only claim may rest on it.
+
+**Question.** Amendment 13's Bayesian weight is a rising function of one text cosine, so it cannot re-rank edges. Does the wider path score (Amendment 12) add information that the cosine lacks?
+
+**Models, fitted without the injected-edge flags.**
+- text: the probability from the current model (cosB of Amendment 13), after its monotone step but before the tuned floor and power. Those turn it into a weight, which is no longer a probability, and they do not change the ranking.
+- joint: the same two-group mixture on two clues, assumed independent within each group. Clue 1 is the cosine. Clue 2 is the bin of the wider score: bin 0 for a score of exactly 0, then 7 quantile bins of the positive observed scores. The fake densities of both clues are fixed from random unconnected pairs. The real ones are inferred: Normal for the cosine, Dirichlet(1, …, 1) for the bins. The real share has a flat prior. There is no monotone step.
+
+**Data.** Cora, Pubmed, Citeseer; 10 new fake-edge graphs each (indices 40-49); five noise levels. The flags are used only to score the predictions.
+
+**Planned test (top noise level, joint − text, two-sided paired t over the 10 graphs, Holm over the 3 datasets).** A dataset passes if all three hold:
+- log loss is lower, with Holm p < .05 (probabilities clipped to [.001, .999]);
+- AUC rises by at least 1 point;
+- calibration error (10 equal-width bins) rises by at most 1 point.
+
+**Decision.** GO if at least 2 of 3 datasets pass: the joint weight may then be proposed for a GraphSAGE test, under its own amendment. Otherwise STOP and drop the joint model.
+
+**Descriptive.** All noise levels, Brier score, real edges kept when 5% of fakes pass, the inferred real share, structure alone, the correlation of the two clues inside each group, and a ceiling: cross-fitted logistic regression that does see the flags, with and without the structural bins.
+
+**Known limits.**
+- The real edges are the same in all 10 graphs, so intervals cover the random fake edges only.
+- Fake edges are random, which is what the fake densities assume.
+- Better edge detection need not give better GraphSAGE accuracy.
+
+**Code.** `STEM-GNN/scripts/vgae_weighting/joint_check.py` (a wrapper; no hashed file is edited).
+
+**Review log (before the run).** The cluster selfcheck passed. One Pubmed task was run for timing; its accuracy measures were not looked at. Codex: no defect in the sampler, flags or seeds; NO-GO because "text" was described as the full cosB weight. Wording fixed above; the computation is unchanged.
+
+**Result (2026-12-17).** GO: Pubmed and Citeseer pass; Cora fails on calibration only. Output: `joint_check.txt`.

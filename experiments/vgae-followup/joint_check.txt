@@ -1,0 +1,137 @@
+## Amendment 14: joint (text + structure) minus text only, top noise level. All values x100; log loss in nats
+cora      log loss -7.19 [-7.42, -6.96] p=0.0000 wins 0/10 holm=0.0000 -> FAIL
+          auc      +2.94 [+2.86, +3.02] p=0.0000 wins 10/10
+          ece      +1.93 [+1.53, +2.32] p=0.0000 wins 10/10
+          brier    -2.45 [-2.51, -2.38] p=0.0000 wins 0/10
+          kept     +12.90 [+12.44, +13.36] p=0.0000 wins 10/10
+pubmed    log loss -6.57 [-6.93, -6.21] p=0.0000 wins 0/10 holm=0.0000 -> PASS
+          auc      +2.06 [+2.04, +2.07] p=0.0000 wins 10/10
+          ece      +0.16 [-0.27, +0.58] p=0.4303 wins 7/10
+          brier    -2.06 [-2.13, -1.99] p=0.0000 wins 0/10
+          kept     +9.27 [+9.15, +9.39] p=0.0000 wins 10/10
+citeseer  log loss -3.51 [-3.75, -3.27] p=0.0000 wins 0/10 holm=0.0000 -> PASS
+          auc      +1.09 [+1.04, +1.14] p=0.0000 wins 10/10
+          ece      +0.83 [+0.58, +1.07] p=0.0000 wins 10/10
+          brier    -1.14 [-1.20, -1.09] p=0.0000 wins 0/10
+          kept     +5.41 [+5.03, +5.79] p=0.0000 wins 10/10
+DECISION: GO (2 of 3 datasets pass)
+
+## Descriptive: mean by noise level (AUC; log loss; calibration error; share of real edges kept at 5% fakes)
+cora +0 (true share 1.00)
+    text    logloss 0.012  ece 0.010  p_real 0.990  share 0.989
+    joint   logloss 0.013  ece 0.011  p_real 0.989  share 0.989
+    struct  logloss 0.462  ece 0.219  p_real 0.781  share 0.781
+cora +500 (true share 0.91)
+    text    auc 0.931  logloss 0.166  ece 0.009  kept 0.694  p_real 0.943  p_fake 0.534  share 0.908
+    joint   auc 0.967  logloss 0.128  ece 0.022  kept 0.854  p_real 0.946  p_fake 0.314  share 0.891
+    struct  auc 0.849  logloss 0.434  ece 0.169  kept 0.625  p_real 0.785  p_fake 0.310  share 0.744
+    textL   auc 0.930  logloss 0.166  ece 0.007  kept 0.692  p_real 0.946  p_fake 0.567
+    jointL  auc 0.966  logloss 0.122  ece 0.005  kept 0.852  p_real 0.960  p_fake 0.420
+cora +1000 (true share 0.84)
+    text    auc 0.930  logloss 0.233  ece 0.011  kept 0.690  p_real 0.913  p_fake 0.419  share 0.835
+    joint   auc 0.965  logloss 0.178  ece 0.028  kept 0.840  p_real 0.924  p_fake 0.235  share 0.814
+    struct  auc 0.848  logloss 0.491  ece 0.171  kept 0.633  p_real 0.753  p_fake 0.230  share 0.670
+    textL   auc 0.930  logloss 0.233  ece 0.009  kept 0.688  p_real 0.916  p_fake 0.444
+    jointL  auc 0.964  logloss 0.170  ece 0.007  kept 0.840  p_real 0.939  p_fake 0.322
+cora +2000 (true share 0.73)
+    text    auc 0.932  logloss 0.293  ece 0.012  kept 0.702  p_real 0.870  p_fake 0.314  share 0.717
+    joint   auc 0.964  logloss 0.225  ece 0.033  kept 0.838  p_real 0.893  p_fake 0.172  share 0.694
+    struct  auc 0.846  logloss 0.521  ece 0.114  kept 0.649  p_real 0.753  p_fake 0.277  share 0.622
+    textL   auc 0.932  logloss 0.293  ece 0.009  kept 0.702  p_real 0.875  p_fake 0.330
+    jointL  auc 0.964  logloss 0.215  ece 0.008  kept 0.841  p_real 0.910  p_fake 0.238
+cora +5000 (true share 0.51)
+    text    auc 0.931  logloss 0.335  ece 0.013  kept 0.692  p_real 0.793  p_fake 0.202  share 0.506
+    joint   auc 0.961  logloss 0.263  ece 0.032  kept 0.821  p_real 0.836  p_fake 0.116  share 0.486
+    struct  auc 0.836  logloss 0.496  ece 0.081  kept 0.530  p_real 0.709  p_fake 0.307  share 0.513
+    textL   auc 0.931  logloss 0.334  ece 0.010  kept 0.693  p_real 0.798  p_fake 0.213
+    jointL  auc 0.961  logloss 0.253  ece 0.008  kept 0.822  p_real 0.851  p_fake 0.158
+pubmed +0 (true share 1.00)
+    text    logloss 0.029  ece 0.021  p_real 0.979  share 0.979
+    joint   logloss 0.024  ece 0.016  p_real 0.984  share 0.984
+    struct  logloss 0.490  ece 0.251  p_real 0.749  share 0.749
+pubmed +4199 (true share 0.91)
+    text    auc 0.950  logloss 0.163  ece 0.035  kept 0.776  p_real 0.932  p_fake 0.316  share 0.879
+    joint   auc 0.972  logloss 0.130  ece 0.032  kept 0.878  p_real 0.944  p_fake 0.223  share 0.882
+    struct  auc 0.827  logloss 0.530  ece 0.221  kept 0.666  p_real 0.735  p_fake 0.246  share 0.693
+    textL   auc 0.950  logloss 0.142  ece 0.002  kept 0.776  p_real 0.955  p_fake 0.479
+    jointL  auc 0.973  logloss 0.109  ece 0.003  kept 0.882  p_real 0.965  p_fake 0.374
+pubmed +8398 (true share 0.84)
+    text    auc 0.950  logloss 0.221  ece 0.038  kept 0.773  p_real 0.908  p_fake 0.251  share 0.803
+    joint   auc 0.972  logloss 0.174  ece 0.035  kept 0.874  p_real 0.925  p_fake 0.173  share 0.806
+    struct  auc 0.827  logloss 0.532  ece 0.188  kept 0.667  p_real 0.730  p_fake 0.240  share 0.652
+    textL   auc 0.950  logloss 0.198  ece 0.003  kept 0.773  p_real 0.929  p_fake 0.374
+    jointL  auc 0.973  logloss 0.150  ece 0.004  kept 0.877  p_real 0.946  p_fake 0.284
+pubmed +16796 (true share 0.73)
+    text    auc 0.950  logloss 0.277  ece 0.041  kept 0.771  p_real 0.872  p_fake 0.188  share 0.684
+    joint   auc 0.972  logloss 0.216  ece 0.039  kept 0.872  p_real 0.899  p_fake 0.127  share 0.687
+    struct  auc 0.827  logloss 0.426  ece 0.082  kept 0.671  p_real 0.765  p_fake 0.352  share 0.652
+    textL   auc 0.950  logloss 0.252  ece 0.003  kept 0.771  p_real 0.894  p_fake 0.279
+    jointL  auc 0.972  logloss 0.190  ece 0.006  kept 0.874  p_real 0.921  p_fake 0.208
+pubmed +41989 (true share 0.51)
+    text    auc 0.949  logloss 0.311  ece 0.038  kept 0.771  p_real 0.809  p_fake 0.123  share 0.476
+    joint   auc 0.970  logloss 0.245  ece 0.040  kept 0.864  p_real 0.850  p_fake 0.082  share 0.476
+    struct  auc 0.826  logloss 0.472  ece 0.094  kept 0.608  p_real 0.774  p_fake 0.432  share 0.608
+    textL   auc 0.949  logloss 0.287  ece 0.003  kept 0.771  p_real 0.830  p_fake 0.180
+    jointL  auc 0.971  logloss 0.218  ece 0.006  kept 0.865  p_real 0.873  p_fake 0.134
+citeseer +0 (true share 1.00)
+    text    logloss 0.014  ece 0.010  p_real 0.990  share 0.990
+    joint   logloss 0.011  ece 0.008  p_real 0.992  share 0.992
+    struct  logloss 0.782  ece 0.348  p_real 0.652  share 0.652
+citeseer +400 (true share 0.91)
+    text    auc 0.967  logloss 0.122  ece 0.015  kept 0.825  p_real 0.956  p_fake 0.298  share 0.899
+    joint   auc 0.980  logloss 0.103  ece 0.020  kept 0.898  p_real 0.958  p_fake 0.217  share 0.894
+    struct  auc 0.782  logloss 0.747  ece 0.293  kept 0.571  p_real 0.658  p_fake 0.226  share 0.621
+    textL   auc 0.967  logloss 0.116  ece 0.006  kept 0.824  p_real 0.964  p_fake 0.384
+    jointL  auc 0.979  logloss 0.095  ece 0.005  kept 0.898  p_real 0.970  p_fake 0.316
+citeseer +800 (true share 0.84)
+    text    auc 0.966  logloss 0.168  ece 0.016  kept 0.830  p_real 0.938  p_fake 0.236  share 0.826
+    joint   auc 0.978  logloss 0.143  ece 0.022  kept 0.896  p_real 0.942  p_fake 0.168  share 0.819
+    struct  auc 0.780  logloss 0.825  ece 0.287  kept 0.572  p_real 0.627  p_fake 0.165  share 0.554
+    textL   auc 0.965  logloss 0.162  ece 0.006  kept 0.828  p_real 0.944  p_fake 0.295
+    jointL  auc 0.978  logloss 0.133  ece 0.005  kept 0.895  p_real 0.954  p_fake 0.243
+citeseer +1601 (true share 0.73)
+    text    auc 0.965  logloss 0.212  ece 0.016  kept 0.833  p_real 0.910  p_fake 0.183  share 0.710
+    joint   auc 0.977  logloss 0.180  ece 0.026  kept 0.895  p_real 0.919  p_fake 0.126  share 0.701
+    struct  auc 0.781  logloss 0.665  ece 0.210  kept 0.575  p_real 0.636  p_fake 0.197  share 0.516
+    textL   auc 0.965  logloss 0.207  ece 0.006  kept 0.833  p_real 0.916  p_fake 0.221
+    jointL  auc 0.977  logloss 0.169  ece 0.005  kept 0.896  p_real 0.932  p_fake 0.180
+citeseer +4002 (true share 0.51)
+    text    auc 0.965  logloss 0.241  ece 0.014  kept 0.834  p_real 0.863  p_fake 0.132  share 0.507
+    joint   auc 0.976  logloss 0.206  ece 0.022  kept 0.888  p_real 0.878  p_fake 0.090  share 0.495
+    struct  auc 0.777  logloss 0.655  ece 0.156  kept 0.532  p_real 0.617  p_fake 0.224  share 0.426
+    textL   auc 0.965  logloss 0.238  ece 0.007  kept 0.833  p_real 0.862  p_fake 0.146
+    jointL  auc 0.976  logloss 0.197  ece 0.005  kept 0.889  p_real 0.887  p_fake 0.119
+
+## Descriptive: ceiling gain, jointL minus textL (x100)
+cora      L1 auc +3.53 [+3.34, +3.72] p=0.0000 wins 10/10 | log loss -4.39 [-4.48, -4.30] p=0.0000 wins 0/10
+cora      L2 auc +3.47 [+3.31, +3.63] p=0.0000 wins 10/10 | log loss -6.25 [-6.46, -6.05] p=0.0000 wins 0/10
+cora      L3 auc +3.22 [+3.08, +3.37] p=0.0000 wins 10/10 | log loss -7.75 [-8.00, -7.50] p=0.0000 wins 0/10
+cora      L4 auc +2.95 [+2.87, +3.03] p=0.0000 wins 10/10 | log loss -8.14 [-8.35, -7.93] p=0.0000 wins 0/10
+pubmed    L1 auc +2.31 [+2.25, +2.37] p=0.0000 wins 10/10 | log loss -3.30 [-3.37, -3.24] p=0.0000 wins 0/10
+pubmed    L2 auc +2.30 [+2.27, +2.32] p=0.0000 wins 10/10 | log loss -4.79 [-4.85, -4.74] p=0.0000 wins 0/10
+pubmed    L3 auc +2.27 [+2.23, +2.30] p=0.0000 wins 10/10 | log loss -6.26 [-6.32, -6.20] p=0.0000 wins 0/10
+pubmed    L4 auc +2.14 [+2.12, +2.16] p=0.0000 wins 10/10 | log loss -6.93 [-6.99, -6.88] p=0.0000 wins 0/10
+citeseer  L1 auc +1.23 [+1.06, +1.41] p=0.0000 wins 10/10 | log loss -2.15 [-2.31, -1.99] p=0.0000 wins 0/10
+citeseer  L2 auc +1.24 [+1.16, +1.32] p=0.0000 wins 10/10 | log loss -2.99 [-3.09, -2.90] p=0.0000 wins 0/10
+citeseer  L3 auc +1.21 [+1.16, +1.27] p=0.0000 wins 10/10 | log loss -3.84 [-3.95, -3.74] p=0.0000 wins 0/10
+citeseer  L4 auc +1.12 [+1.06, +1.17] p=0.0000 wins 10/10 | log loss -4.17 [-4.36, -3.98] p=0.0000 wins 0/10
+
+## Descriptive: joint minus text by level (x100)
+cora      L1 auc +3.55 [+3.38, +3.71] p=0.0000 wins 10/10 | log loss -3.77 [-3.89, -3.65] p=0.0000 wins 0/10
+cora      L2 auc +3.48 [+3.32, +3.64] p=0.0000 wins 10/10 | log loss -5.47 [-5.71, -5.22] p=0.0000 wins 0/10
+cora      L3 auc +3.22 [+3.08, +3.36] p=0.0000 wins 10/10 | log loss -6.76 [-7.08, -6.44] p=0.0000 wins 0/10
+cora      L4 auc +2.94 [+2.86, +3.02] p=0.0000 wins 10/10 | log loss -7.19 [-7.42, -6.96] p=0.0000 wins 0/10
+pubmed    L1 auc +2.25 [+2.20, +2.30] p=0.0000 wins 10/10 | log loss -3.32 [-3.44, -3.19] p=0.0000 wins 0/10
+pubmed    L2 auc +2.23 [+2.20, +2.26] p=0.0000 wins 10/10 | log loss -4.70 [-4.81, -4.60] p=0.0000 wins 0/10
+pubmed    L3 auc +2.20 [+2.17, +2.23] p=0.0000 wins 10/10 | log loss -6.08 [-6.23, -5.92] p=0.0000 wins 0/10
+pubmed    L4 auc +2.06 [+2.04, +2.07] p=0.0000 wins 10/10 | log loss -6.57 [-6.93, -6.21] p=0.0000 wins 0/10
+citeseer  L1 auc +1.27 [+1.11, +1.44] p=0.0000 wins 10/10 | log loss -1.87 [-2.04, -1.70] p=0.0000 wins 0/10
+citeseer  L2 auc +1.22 [+1.15, +1.29] p=0.0000 wins 10/10 | log loss -2.51 [-2.63, -2.39] p=0.0000 wins 0/10
+citeseer  L3 auc +1.21 [+1.16, +1.26] p=0.0000 wins 10/10 | log loss -3.23 [-3.37, -3.09] p=0.0000 wins 0/10
+citeseer  L4 auc +1.09 [+1.04, +1.14] p=0.0000 wins 10/10 | log loss -3.51 [-3.75, -3.27] p=0.0000 wins 0/10
+
+## Descriptive: rank correlation of the two clues inside each group, top noise level (the model assumes 0)
+cora      real +0.16  fake +0.09
+pubmed    real +0.24  fake +0.06
+citeseer  real +0.13  fake +0.06
+hash 3505ee559f0bdbaf
