@@ -218,3 +218,4 @@ design choices are AI-proposed, not learner decisions.
 - Learner approved: "yes, write Amendment 15 and run it on the cluster". The AI chose the keep rule (J2, joint minus raw cosine, on at least 2 of 3 datasets), because the learner did not answer which result would convince them. Still worth asking.
 - Design: 4 arms, joint tuned like the others, 30 new graphs, random and degree-matched fakes, 18 tests.
 - Status: chain submitted (selfcheck, 9 studies, 630 confirmation tasks, analysis). Results pending.
+- Public slides updated 2026-12-17 with the Amendment 14 result (new 'joint' slide after 'tuned') after a Codex fact-check.
