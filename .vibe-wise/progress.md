@@ -135,3 +135,16 @@ design choices are AI-proposed, not learner decisions.
   - I3 VGt - VGi: +3.33 / +3.56 (15/15 wins each). VGt - SJ: +2.24 / +2.29 (descriptive). Consistent with test-edge access explaining the earlier transductive advantage.
   - SJ - SAGE: -0.10 / +0.17 (descriptive, CIs include 0).
   - Graph arms ~38-41% worst-node vs edge-invariant MLP ~69-70% at the 20% budget.
+- 2026-12-14: committed 73460ed and updated the slides (version 1797241820-5070): new memory and beyond slides; answer, next, mechanism and jaccard revised after a Codex fact-check.
+
+## 2026-12-17: Amendment 10 final, and the course-paper method on GraphSAGE (Amendment 11)
+- **Amendment 10 final** (39/39 cells; inductive_analysis.txt). Codex check of the final reading is pending.
+  - I1 VGi − SJ: −1.09 Cora, −2.74 Pubmed, −1.27 Citeseer. AGAINST on 3/3.
+  - I2 VGi − SAGE: −1.18 / −2.71 / −1.10. AGAINST on 3/3.
+  - I3 VGt − VGi: +3.33 / +5.55 / +3.56. SUPPORTED on 3/3.
+  - Pre-registered outcome: analysis paper.
+- **Learner decisions:**
+  - try the course-paper method (Gaussian mixture + Gibbs edge weights) on GraphSAGE;
+  - run both a structure-only version and a text-cosine version. The text arms are labelled references, an approved exception to the no-text rule;
+  - submit the 30 jobs once the checks pass.
+- **Amendment 11** (family B, 12 tests): protocol and bayes_edges.py written before any run. Cluster selfcheck, Pubmed timing job and Codex review are running; no results yet.

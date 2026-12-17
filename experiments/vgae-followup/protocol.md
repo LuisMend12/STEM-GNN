@@ -635,3 +635,49 @@ each on Cora, Pubmed and Citeseer. Verdicts as before:
 Kept: the VGAE reproducibility check with tolerance 1e-4, which passed on the cluster with the same recipe in the Amendment 8 selfcheck after the 4-thread noise fix. The check that the inductive and transductive VGAEs differ, together with this refit on G_tr, ties SAGE-VGi to G_tr.
 
 Codex fix-check: GO (six fixed, one kept with justification; no new findings). It verified the hand-computed union answers.
+
+## Amendment 11: Bayesian edge weighting on GraphSAGE (family B)
+
+Written 2026-12-17, before any run. The learner asked to try their course-paper method ("Bayesian Edge Weighting for Robust GCNs") here, on GraphSAGE.
+
+**Scope of the no-text rule.** Edge weights stay structure-only in this project. On 2026-12-17 the learner approved one exception: the text-cosine arms below run as labelled references. No structure-only claim may rest on them.
+
+**Method.** Each observed edge has a hidden flag (real or fake) with prior share π. Its score is drawn from one Gaussian if real and another if fake. A Gibbs sampler (2000 iterations, 500 burn-in) gives the posterior probability that each edge is real, and this is its weight. Priors follow the paper: π ~ Beta(840, 160), means ~ N(0, 10), variances ~ Inverse-Gamma(2, 0.1).
+
+**Differences from the paper.**
+- GraphSAGE replaces the GCN. Each weight scales its neighbour's message in the mean: W_nb · Σ_j w_ij x_j / degree_i.
+- The Beta prior is the same at every noise level and on every dataset. The paper's PubMed runs matched it to the true noise level, which a user would not know.
+- When the two components swap labels, the means, variances, share and flags are all relabelled together. The swap remains a heuristic, because the Beta prior is asymmetric; swaps after burn-in are counted.
+- Node features are the repo's 384-dimensional sentence embeddings, not binary word vectors. This is therefore not a replication of the paper's numbers.
+- The paper's code was not available; the sampler is written from its Methods section.
+
+**Design.** Cora, Pubmed and Citeseer; 10 graph indices each (split = index mod 3); five noise levels. Level counts, fake edges and seeds are those of part R (`followup.run_r`): 0, 500, 1000, 2000 and 5000 random edges on Cora, and the same fractions elsewhere (top level about 95% of the clean edge count). Fake edges are present in training and at test time. The sampler sees only the noisy graph's scores.
+
+**Arms.** All SAGE arms share one recipe and one fit seed per cell.
+- SAGE: weight 1.
+- SAGE-Bsj: posterior from structural Jaccard (structure only).
+- SAGE-sj: the Jaccard score itself as the weight (structure only).
+- SAGE-Bcos: posterior from feature cosine (text reference; the paper's method).
+- SAGE-cos: the cosine itself, clipped at 0 (text reference).
+- Descriptive only: SAGE-BcosN (weights normalised to sum to 1), SAGE-orc (oracle: fake edges get weight 0), MLP.
+
+**Family B (12 tests, one Holm adjustment; two-sided paired t over the 10 graph indices; test accuracy at the top noise level, points).** Each on Cora, Pubmed and Citeseer:
+- B1 = SAGE-Bsj − SAGE: does the structure-only version help?
+- B2 = SAGE-Bsj − SAGE-sj: does the mixture add anything over the raw structural score?
+- B3 = SAGE-Bcos − SAGE: does the paper's method help on GraphSAGE?
+- B4 = SAGE-Bcos − SAGE-cos: does the mixture add anything over the raw cosine?
+
+Verdicts:
+- **Support:** mean ≥ +2, Holm p < .05 and the guardrail met.
+- **Guardrail:** the same difference with no fake edges has mean ≥ −1 and lower CI > −2.
+- **Against:** upper CI < +1.
+- Otherwise inconclusive.
+
+**Descriptive:** all levels; mean weight on real and fake edges; ranking AUC; inferred against true share of real edges; sampler drift between the first and second half of the kept samples; label swaps.
+
+**Known limits.**
+- Fake edges are random. No adaptive attack is run, so no claim about attackers follows.
+- The 10 graph indices reuse 3 splits, so the intervals understate split-to-split variation.
+- Jaccard is exactly 0 on about half of the clean edges, so a Gaussian is a poor fit there. That is a limit of the structure-only arm, stated before the run.
+
+**Code.** `STEM-GNN/scripts/vgae_weighting/bayes_edges.py` (a wrapper; no hashed file is edited).
