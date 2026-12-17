@@ -213,3 +213,8 @@ design choices are AI-proposed, not learner decisions.
 - The joint model ranks edges as well as a logistic model that sees the flags and the same two clues (AUC within .002), so ranking is close to that ceiling; calibration remains a concern. The cause of Cora's calibration miss is not tested.
 - Limits: random fakes only; same real edges in all 10 graphs; better detection need not mean better GraphSAGE accuracy.
 - Pending learner decision: Amendment 15, GraphSAGE with the joint weight (planned comparison against text only and raw cosine), and what to do first about calibration and non-random fakes.
+
+## Amendment 15: joint text + structure weight in GraphSAGE (2026-12-17)
+- Learner approved: "yes, write Amendment 15 and run it on the cluster". The AI chose the keep rule (J2, joint minus raw cosine, on at least 2 of 3 datasets), because the learner did not answer which result would convince them. Still worth asking.
+- Design: 4 arms, joint tuned like the others, 30 new graphs, random and degree-matched fakes, 18 tests.
+- Status: chain submitted (selfcheck, 9 studies, 630 confirmation tasks, analysis). Results pending.

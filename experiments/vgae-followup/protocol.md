@@ -800,3 +800,45 @@ Written 2026-12-17, before any run. The learner approved this check, including t
 **Review log (before the run).** The cluster selfcheck passed. One Pubmed task was run for timing; its accuracy measures were not looked at. Codex: no defect in the sampler, flags or seeds; NO-GO because "text" was described as the full cosB weight. Wording fixed above; the computation is unchanged.
 
 **Result (2026-12-17).** GO: Pubmed and Citeseer pass; Cora fails on calibration only. Output: `joint_check.txt`.
+
+## Amendment 15: the joint text + structure weight in GraphSAGE (family J)
+
+Written 2026-12-17, after the Amendment 14 result and before any run of this amendment. Approved by the learner.
+
+**Status.** Text reference study. No structure-only claim may rest on it.
+
+**Question.** Amendment 14 found that the wider path score helps the text cosine separate real from random fake edges. Does that give better GraphSAGE accuracy, and does it hold when fake edges attach to nodes the way real ones do?
+
+**Arms.** plain, cos and cosB are those of Amendment 13. joint = P(real | cosine, bin of the wider score) from Amendment 14, turned into a weight exactly like cosB: w = floor + (1 − floor) · p^power, divided by the degree or by the node's weight total. It has no monotone step.
+
+**Tuning.** plain, cos and cosB keep the settings Amendment 13 chose. joint gets the same search: 60 Optuna trials per dataset and split, the same ranges, sampler settings, tuning graphs (indices 20-25), noise levels and validation objective, with test labels blanked out. Degree-matched fakes are never used for tuning.
+
+**Confirmation.** Graph indices 50-79 (new fake edges, 10 graphs per split), once, with settings frozen.
+- random: both ends uniform, as before; five noise levels.
+- degree: both ends drawn in proportion to their degree in the original graph; levels 2 and 4 (top). The model's fake densities still come from uniform random pairs, so they are knowingly wrong here.
+
+**Family J (18 tests, one Holm adjustment; two-sided paired t over the 30 graph indices; test accuracy at the top noise level, points).** For each dataset and each kind of fake edge:
+- J1 = joint − cosB (does structure help the Bayesian weight?)
+- J2 = joint − cos (does the whole model beat the simplest text weight?)
+- J3 = joint − plain
+
+Verdicts and the clean-graph guardrail are those of Amendment 13: small advantage (mean > 0, Holm p < .05, guardrail met), supported (the same with mean ≥ +2), against (upper CI < +1), otherwise inconclusive.
+
+**Decision, on J2.**
+- KEEP: an advantage on at least 2 of 3 datasets with random fakes, and on at least 2 of 3 with degree-matched fakes.
+- KEEP FOR RANDOM FAKES ONLY: the first holds and the second does not.
+- DROP: the first does not hold.
+
+J1 says whether structure is the reason; it does not change the decision. There is one search and one confirmation. Nothing is changed after the confirmation results are seen.
+
+**Descriptive.** All levels, differences by split, edge-ranking AUC, average weights, the inferred real share, and an oracle with the fake edges removed.
+
+**Known limits.**
+- The 3 splits are the same as in the search, so intervals cover fake edges and training seeds, not new splits. Test labels were never used for tuning.
+- The real edges are the same in every graph.
+- "Small advantage" has no minimum size, and 30 graphs can detect gains well below 1 point. Sizes are reported next to every verdict.
+- No adaptive attack is run, and no fakes between similar papers, so no claim about attackers follows.
+
+**Code.** `STEM-GNN/scripts/vgae_weighting/joint_sage.py` (a wrapper; no hashed file is edited).
+
+**Review log (before the run).** The cluster selfcheck passed. It printed edge-ranking AUCs for one old graph (Cora 30): joint .959 on random fakes and .929 on degree-matched fakes, against .929 and .919 for the cosine; nothing was changed after seeing them. Codex: the first review could not find the files; the rerun with the code pasted in found no defects, GO.
