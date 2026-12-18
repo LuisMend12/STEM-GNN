@@ -234,3 +234,16 @@ design choices are AI-proposed, not learner decisions.
 - Codex agreed with waiting for Amendment 15 and then doing option 1's check; it would put 2 before 3 (accepted).
 - Stage: awaiting the learner's view. Option 1 would need a new text-use approval if class predictions come from text features.
 - 2026-12-17 15:48, learner decision before any Amendment 15 result was seen: the joint weight must gain at least 1 point over raw cosine to be worth keeping. Recorded as an addendum in protocol.md; the registered rule is unchanged and reported first.
+
+## Amendment 15 result: joint weight dropped (2026-12-17)
+- 9/9 searches, 630/630 confirmation runs, hash 4ba1818c5c08c86f. Output: experiments/vgae-followup/joint_sage_analysis.txt. Order below: Cora / Pubmed / Citeseer, top noise.
+- Registered decision: **DROP**. J2 (joint minus raw cosine) with random fakes is an advantage on 0 of 3 datasets: +0.29 / +0.15 / +0.39, all AGAINST. With degree-matched fakes 1 of 3: -0.03 / +0.25 / +0.50 (Citeseer, small advantage).
+- Learner's bar (at least +1 point, recorded before the results): not met on any dataset. The highest upper CI limit in the six J2 tests is +0.82.
+- J1 (joint minus Bayesian text): random -0.27 / +0.28 / +0.44; degree -0.29 / +0.63 / +0.29. Two small advantages of six (Citeseer random, Pubmed degree).
+- J3 (joint minus plain SAGE): random +2.28 / +0.99 / +2.70; degree +2.44 / +1.23 / +1.81. All six are advantages, but raw cosine gets nearly the same: random +1.99 / +0.84 / +2.31 (descriptive).
+- Clean-graph guardrail met in all 18 tests.
+- Detection improved without a useful accuracy gain: random-fake AUC .930 to .960, .950 to .970, .965 to .976.
+- Pubmed with degree-matched fakes: joint AUC falls below cosine (.896 vs .939) and the inferred real share is .79 against a true .51, yet joint is 0.63 points more accurate than the Bayesian text weight. So detection quality and accuracy can move in opposite directions (one case, descriptive).
+- Reading: in this setup, adding structure to text is not worth its complexity; raw cosine is the simpler choice. Not tested: fakes between similar papers, adaptive attacks.
+- Codex: decision, means, intervals and Holm values confirmed. Two scope notes accepted. Rejected: its claim that upper limits of +.71 and +.59 are not below +1 (they are, so AGAINST stands), and a comparator mix-up.
+- Pending learner decision: whether to run the ceiling check for useful edges (cross-class edges removed vs fake edges removed, true labels, reference only).

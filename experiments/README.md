@@ -48,7 +48,7 @@ All plans are in one file, [protocol.md](vgae-followup/protocol.md), as numbered
 | 12 | Wider structural score | Against plain GraphSAGE, 3 of 3 | [wide_sage_analysis.txt](vgae-followup/wide_sage_analysis.txt) | `wide_sage.py` |
 | 13 | Everything tuned with Optuna | Text weights help on 2 of 3 datasets | [tune_analysis.txt](vgae-followup/tune_analysis.txt) | `tune_weights.py` |
 | 14 | Text plus structure, detection only | Passed on 2 of 3 datasets | [joint_check.txt](vgae-followup/joint_check.txt) | `joint_check.py` |
-| 15 | Text plus structure in GraphSAGE | Running (2026-12-17) | Not yet | `joint_sage.py` |
+| 15 | Text plus structure in GraphSAGE | Dropped: no useful gain over plain text similarity | [joint_sage_analysis.txt](vgae-followup/joint_sage_analysis.txt) | `joint_sage.py` |
 
 Development checks without an amendment: `bayes_graph.py` (first Bayesian graph model), `bayes_anchor.py`, `path_scores.py`, and `anchor_wide.py` ([output](vgae-followup/anchor_wide_check.txt)).
 

@@ -95,7 +95,7 @@ This is the course-paper method: a mixture model, fitted by Gibbs sampling, esti
 | Wider structural score (Amendment 12) | Against on 3 of 3 datasets | [output](experiments/vgae-followup/wide_sage_analysis.txt) |
 | Tuned with Optuna (Amendment 13) | Text version beats plain GraphSAGE on Cora (+2.79) and Citeseer (+2.47). Its edge over plain text similarity is at most +0.76 and not established | [output](experiments/vgae-followup/tune_analysis.txt) |
 | Text plus structure, edge detection only (Amendment 14) | Separates real from fake edges better on 3 of 3 datasets. Calibration check failed on Cora | [output](experiments/vgae-followup/joint_check.txt) |
-| Text plus structure in GraphSAGE (Amendment 15) | **Running.** Plan fixed before any result | [plan](experiments/vgae-followup/protocol.md) |
+| Text plus structure in GraphSAGE (Amendment 15) | **Dropped**, by the rule set in advance. In the planned heavy-noise tests it gained at most +0.50 over plain text similarity, below the 1-point minimum | [output](experiments/vgae-followup/joint_sage_analysis.txt) |
 
 ## Where things stand
 
@@ -108,12 +108,12 @@ This is the course-paper method: a mixture model, fitted by Gibbs sampling, esti
 **Not supported**
 
 1. Structure-only weights as a general robustness method. One small gain remains: +1.17 points over plain GraphSAGE on Cora after tuning. It is exploratory and did not repeat on Pubmed or Citeseer.
-2. The Bayesian step adding a clear gain over plain text similarity.
+2. The Bayesian step, with or without the structure clue, adding a useful gain over plain text similarity. Better fake-edge detection did not become better accuracy.
 
 **Open**
 
-1. Does the joint text plus structure weight help GraphSAGE? (Amendment 15)
-2. Does any of this hold for fake edges that are not random?
+1. Does estimating which edges are *useful*, rather than which are real, leave more room to improve?
+2. Does any of this hold for fake edges between similar papers, or under attack? Degree-matched fakes have been tested at two noise levels.
 3. How should the paper be framed around the memorisation finding?
 
 ## Keeping this up to date

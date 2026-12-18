@@ -1,0 +1,244 @@
+## Family J (Amendment 15): 18 tests, one Holm adjustment; test accuracy at the top noise level (points), 30 graphs
+J1 random cora      joint - cosB  -0.27 [-0.62, +0.08] p=0.1205 wins 9/30 holm=0.6027 -> AGAINST   [clean -0.20, lo -0.47: MET]
+J1 random pubmed    joint - cosB  +0.28 [-0.04, +0.59] p=0.0841 wins 15/30 holm=0.5046 -> AGAINST   [clean -0.07, lo -0.38: MET]
+J1 random citeseer  joint - cosB  +0.44 [+0.15, +0.73] p=0.0045 wins 20/30 holm=0.0447 -> SMALL ADVANTAGE   [clean +0.08, lo -0.24: MET]
+J2 random cora      joint - cos   +0.29 [-0.13, +0.72] p=0.1722 wins 19/30 holm=0.6888 -> AGAINST   [clean -0.34, lo -0.65: MET]
+J2 random pubmed    joint - cos   +0.15 [-0.16, +0.47] p=0.3351 wins 16/30 holm=0.6888 -> AGAINST   [clean +0.02, lo -0.37: MET]
+J2 random citeseer  joint - cos   +0.39 [+0.07, +0.71] p=0.0187 wins 19/30 holm=0.1682 -> AGAINST   [clean +0.84, lo +0.43: MET]
+J3 random cora      joint - plain +2.28 [+1.74, +2.83] p=0.0000 wins 27/30 holm=0.0000 -> SUPPORTED   [clean -0.45, lo -0.75: MET]
+J3 random pubmed    joint - plain +0.99 [+0.57, +1.41] p=0.0000 wins 24/30 holm=0.0006 -> SMALL ADVANTAGE   [clean +0.18, lo -0.17: MET]
+J3 random citeseer  joint - plain +2.70 [+2.21, +3.20] p=0.0000 wins 30/30 holm=0.0000 -> SUPPORTED   [clean +0.27, lo -0.07: MET]
+J1 degree cora      joint - cosB  -0.29 [-0.58, -0.00] p=0.0494 wins 11/30 holm=0.3456 -> AGAINST   [clean -0.20, lo -0.47: MET]
+J1 degree pubmed    joint - cosB  +0.63 [+0.23, +1.02] p=0.0029 wins 23/30 holm=0.0348 -> SMALL ADVANTAGE   [clean -0.07, lo -0.38: MET]
+J1 degree citeseer  joint - cosB  +0.29 [+0.03, +0.56] p=0.0321 wins 18/30 holm=0.2569 -> AGAINST   [clean +0.08, lo -0.24: MET]
+J2 degree cora      joint - cos   -0.03 [-0.45, +0.39] p=0.8951 wins 14/30 holm=0.8951 -> AGAINST   [clean -0.34, lo -0.65: MET]
+J2 degree pubmed    joint - cos   +0.25 [-0.12, +0.63] p=0.1740 wins 18/30 holm=0.6888 -> AGAINST   [clean +0.02, lo -0.37: MET]
+J2 degree citeseer  joint - cos   +0.50 [+0.17, +0.82] p=0.0039 wins 21/30 holm=0.0428 -> SMALL ADVANTAGE   [clean +0.84, lo +0.43: MET]
+J3 degree cora      joint - plain +2.44 [+2.05, +2.83] p=0.0000 wins 30/30 holm=0.0000 -> SUPPORTED   [clean -0.45, lo -0.75: MET]
+J3 degree pubmed    joint - plain +1.23 [+0.78, +1.69] p=0.0000 wins 26/30 holm=0.0001 -> SMALL ADVANTAGE   [clean +0.18, lo -0.17: MET]
+J3 degree citeseer  joint - plain +1.81 [+1.42, +2.19] p=0.0000 wins 28/30 holm=0.0000 -> SMALL ADVANTAGE   [clean +0.27, lo -0.07: MET]
+DECISION: DROP: no advantage over raw cosine on at least 2 datasets with random fakes
+
+## Descriptive: mean test accuracy (%)
+cora      random +0      plain 81.94  cos 81.82  cosB 81.69  joint 81.49  oracle 81.94
+cora      random +500    plain 80.81  cos 81.56  cosB 81.15  joint 80.85  oracle 81.69
+cora      random +1000   plain 79.79  cos 81.12  cosB 80.84  joint 80.83  oracle 81.61
+cora      random +2000   plain 78.75  cos 80.42  cosB 80.53  joint 80.34  oracle 81.61
+cora      random +5000   plain 77.21  cos 79.21  cosB 79.77  joint 79.50  oracle 81.30
+cora      degree +1000   plain 80.65  cos 81.35  cosB 81.21  joint 80.93  oracle 81.72
+cora      degree +5000   plain 77.41  cos 79.88  cosB 80.14  joint 79.85  oracle 81.47
+pubmed    random +0      plain 78.03  cos 78.20  cosB 78.28  joint 78.21  oracle 78.03
+pubmed    random +4199   plain 77.27  cos 77.71  cosB 77.93  joint 78.03  oracle 78.40
+pubmed    random +8398   plain 77.21  cos 78.16  cosB 77.93  joint 78.17  oracle 78.21
+pubmed    random +16796  plain 76.63  cos 77.81  cosB 77.92  joint 77.85  oracle 78.44
+pubmed    random +41989  plain 76.54  cos 77.38  cosB 77.26  joint 77.53  oracle 78.65
+pubmed    degree +8398   plain 77.61  cos 78.10  cosB 77.71  joint 77.99  oracle 77.81
+pubmed    degree +41989  plain 76.41  cos 77.39  cosB 77.01  joint 77.64  oracle 77.25
+citeseer  random +0      plain 75.62  cos 75.05  cosB 75.81  joint 75.89  oracle 75.62
+citeseer  random +400    plain 74.72  cos 74.84  cosB 75.11  joint 75.11  oracle 75.58
+citeseer  random +800    plain 73.82  cos 74.53  cosB 74.57  joint 75.03  oracle 75.90
+citeseer  random +1601   plain 72.71  cos 74.50  cosB 74.72  joint 74.53  oracle 75.93
+citeseer  random +4002   plain 71.95  cos 74.26  cosB 74.22  joint 74.65  oracle 75.52
+citeseer  degree +800    plain 74.70  cos 74.79  cosB 74.84  joint 75.14  oracle 75.77
+citeseer  degree +4002   plain 72.72  cos 74.02  cosB 74.23  joint 74.52  oracle 75.44
+
+## Descriptive: difference by condition (points, unadjusted)
+joint - cosB   cora      random L0 -0.20 [-0.47, +0.07] p=0.1362 wins 10/30
+joint - cosB   cora      random L1 -0.30 [-0.72, +0.11] p=0.1469 wins 13/30
+joint - cosB   cora      random L2 -0.01 [-0.32, +0.29] p=0.9231 wins 17/30
+joint - cosB   cora      random L3 -0.19 [-0.57, +0.19] p=0.3121 wins 14/30
+joint - cosB   cora      random L4 -0.27 [-0.62, +0.08] p=0.1205 wins 9/30
+joint - cosB   cora      degree L2 -0.29 [-0.62, +0.04] p=0.0876 wins 10/30
+joint - cosB   cora      degree L4 -0.29 [-0.58, -0.00] p=0.0494 wins 11/30
+joint - cosB   pubmed    random L0 -0.07 [-0.38, +0.25] p=0.6752 wins 14/30
+joint - cosB   pubmed    random L1 +0.10 [-0.26, +0.45] p=0.5739 wins 16/30
+joint - cosB   pubmed    random L2 +0.24 [-0.13, +0.61] p=0.1959 wins 18/30
+joint - cosB   pubmed    random L3 -0.07 [-0.46, +0.31] p=0.6953 wins 12/30
+joint - cosB   pubmed    random L4 +0.28 [-0.04, +0.59] p=0.0841 wins 15/30
+joint - cosB   pubmed    degree L2 +0.28 [-0.08, +0.63] p=0.1218 wins 18/30
+joint - cosB   pubmed    degree L4 +0.63 [+0.23, +1.02] p=0.0029 wins 23/30
+joint - cosB   citeseer  random L0 +0.08 [-0.24, +0.40] p=0.6067 wins 13/30
+joint - cosB   citeseer  random L1 -0.01 [-0.40, +0.39] p=0.9735 wins 16/30
+joint - cosB   citeseer  random L2 +0.46 [+0.13, +0.79] p=0.0085 wins 19/30
+joint - cosB   citeseer  random L3 -0.19 [-0.50, +0.12] p=0.2233 wins 10/30
+joint - cosB   citeseer  random L4 +0.44 [+0.15, +0.73] p=0.0045 wins 20/30
+joint - cosB   citeseer  degree L2 +0.30 [-0.00, +0.60] p=0.0509 wins 20/30
+joint - cosB   citeseer  degree L4 +0.29 [+0.03, +0.56] p=0.0321 wins 18/30
+joint - cos    cora      random L0 -0.34 [-0.65, -0.02] p=0.0376 wins 9/30
+joint - cos    cora      random L1 -0.71 [-1.10, -0.32] p=0.0009 wins 7/30
+joint - cos    cora      random L2 -0.29 [-0.71, +0.13] p=0.1676 wins 13/30
+joint - cos    cora      random L3 -0.08 [-0.45, +0.30] p=0.6792 wins 11/30
+joint - cos    cora      random L4 +0.29 [-0.13, +0.72] p=0.1722 wins 19/30
+joint - cos    cora      degree L2 -0.42 [-0.78, -0.06] p=0.0229 wins 13/30
+joint - cos    cora      degree L4 -0.03 [-0.45, +0.39] p=0.8951 wins 14/30
+joint - cos    pubmed    random L0 +0.02 [-0.37, +0.40] p=0.9362 wins 15/30
+joint - cos    pubmed    random L1 +0.31 [-0.04, +0.67] p=0.0813 wins 19/30
+joint - cos    pubmed    random L2 +0.01 [-0.29, +0.30] p=0.9564 wins 18/30
+joint - cos    pubmed    random L3 +0.03 [-0.32, +0.39] p=0.8440 wins 17/30
+joint - cos    pubmed    random L4 +0.15 [-0.16, +0.47] p=0.3351 wins 16/30
+joint - cos    pubmed    degree L2 -0.11 [-0.42, +0.20] p=0.4671 wins 14/30
+joint - cos    pubmed    degree L4 +0.25 [-0.12, +0.63] p=0.1740 wins 18/30
+joint - cos    citeseer  random L0 +0.84 [+0.43, +1.25] p=0.0002 wins 23/30
+joint - cos    citeseer  random L1 +0.27 [-0.14, +0.68] p=0.1862 wins 19/30
+joint - cos    citeseer  random L2 +0.50 [+0.12, +0.89] p=0.0127 wins 21/30
+joint - cos    citeseer  random L3 +0.03 [-0.29, +0.35] p=0.8418 wins 13/30
+joint - cos    citeseer  random L4 +0.39 [+0.07, +0.71] p=0.0187 wins 19/30
+joint - cos    citeseer  degree L2 +0.34 [+0.06, +0.62] p=0.0192 wins 17/30
+joint - cos    citeseer  degree L4 +0.50 [+0.17, +0.82] p=0.0039 wins 21/30
+joint - plain  cora      random L0 -0.45 [-0.75, -0.14] p=0.0054 wins 10/30
+joint - plain  cora      random L1 +0.04 [-0.34, +0.42] p=0.8440 wins 15/30
+joint - plain  cora      random L2 +1.04 [+0.56, +1.51] p=0.0001 wins 24/30
+joint - plain  cora      random L3 +1.60 [+1.20, +2.00] p=0.0000 wins 26/30
+joint - plain  cora      random L4 +2.28 [+1.74, +2.83] p=0.0000 wins 27/30
+joint - plain  cora      degree L2 +0.28 [-0.06, +0.62] p=0.1055 wins 17/30
+joint - plain  cora      degree L4 +2.44 [+2.05, +2.83] p=0.0000 wins 30/30
+joint - plain  pubmed    random L0 +0.18 [-0.17, +0.54] p=0.3046 wins 17/30
+joint - plain  pubmed    random L1 +0.76 [+0.42, +1.10] p=0.0001 wins 24/30
+joint - plain  pubmed    random L2 +0.96 [+0.56, +1.36] p=0.0000 wins 25/30
+joint - plain  pubmed    random L3 +1.21 [+0.84, +1.59] p=0.0000 wins 29/30
+joint - plain  pubmed    random L4 +0.99 [+0.57, +1.41] p=0.0000 wins 24/30
+joint - plain  pubmed    degree L2 +0.38 [-0.03, +0.78] p=0.0673 wins 22/30
+joint - plain  pubmed    degree L4 +1.23 [+0.78, +1.69] p=0.0000 wins 26/30
+joint - plain  citeseer  random L0 +0.27 [-0.07, +0.60] p=0.1151 wins 16/30
+joint - plain  citeseer  random L1 +0.39 [+0.05, +0.74] p=0.0280 wins 19/30
+joint - plain  citeseer  random L2 +1.21 [+0.92, +1.50] p=0.0000 wins 26/30
+joint - plain  citeseer  random L3 +1.82 [+1.46, +2.17] p=0.0000 wins 29/30
+joint - plain  citeseer  random L4 +2.70 [+2.21, +3.20] p=0.0000 wins 30/30
+joint - plain  citeseer  degree L2 +0.44 [+0.08, +0.79] p=0.0187 wins 22/30
+joint - plain  citeseer  degree L4 +1.81 [+1.42, +2.19] p=0.0000 wins 28/30
+cosB - cos     cora      random L0 -0.14 [-0.46, +0.18] p=0.3865 wins 12/30
+cosB - cos     cora      random L1 -0.41 [-0.74, -0.07] p=0.0183 wins 8/30
+cosB - cos     cora      random L2 -0.28 [-0.76, +0.20] p=0.2475 wins 14/30
+cosB - cos     cora      random L3 +0.11 [-0.28, +0.51] p=0.5611 wins 16/30
+cosB - cos     cora      random L4 +0.56 [+0.12, +1.01] p=0.0154 wins 19/30
+cosB - cos     cora      degree L2 -0.14 [-0.49, +0.22] p=0.4391 wins 14/30
+cosB - cos     cora      degree L4 +0.26 [-0.23, +0.76] p=0.2892 wins 14/30
+cosB - cos     pubmed    random L0 +0.08 [-0.23, +0.39] p=0.5983 wins 17/30
+cosB - cos     pubmed    random L1 +0.22 [-0.12, +0.56] p=0.2022 wins 14/30
+cosB - cos     pubmed    random L2 -0.23 [-0.55, +0.08] p=0.1426 wins 10/30
+cosB - cos     pubmed    random L3 +0.11 [-0.35, +0.57] p=0.6354 wins 16/30
+cosB - cos     pubmed    random L4 -0.13 [-0.58, +0.33] p=0.5739 wins 13/30
+cosB - cos     pubmed    degree L2 -0.39 [-0.72, -0.05] p=0.0255 wins 9/30
+cosB - cos     pubmed    degree L4 -0.37 [-0.73, -0.02] p=0.0402 wins 10/30
+cosB - cos     citeseer  random L0 +0.76 [+0.33, +1.19] p=0.0012 wins 22/30
+cosB - cos     citeseer  random L1 +0.28 [-0.13, +0.69] p=0.1781 wins 18/30
+cosB - cos     citeseer  random L2 +0.04 [-0.33, +0.42] p=0.8102 wins 18/30
+cosB - cos     citeseer  random L3 +0.22 [-0.15, +0.59] p=0.2328 wins 16/30
+cosB - cos     citeseer  random L4 -0.05 [-0.39, +0.30] p=0.7833 wins 16/30
+cosB - cos     citeseer  degree L2 +0.04 [-0.28, +0.37] p=0.7890 wins 15/30
+cosB - cos     citeseer  degree L4 +0.20 [-0.10, +0.50] p=0.1790 wins 17/30
+cosB - plain   cora      random L0 -0.25 [-0.52, +0.02] p=0.0715 wins 13/30
+cosB - plain   cora      random L1 +0.34 [+0.02, +0.66] p=0.0379 wins 21/30
+cosB - plain   cora      random L2 +1.05 [+0.60, +1.50] p=0.0000 wins 23/30
+cosB - plain   cora      random L3 +1.79 [+1.38, +2.19] p=0.0000 wins 29/30
+cosB - plain   cora      random L4 +2.56 [+2.10, +3.01] p=0.0000 wins 30/30
+cosB - plain   cora      degree L2 +0.56 [+0.21, +0.91] p=0.0026 wins 23/30
+cosB - plain   cora      degree L4 +2.73 [+2.30, +3.16] p=0.0000 wins 29/30
+cosB - plain   pubmed    random L0 +0.25 [-0.16, +0.65] p=0.2196 wins 18/30
+cosB - plain   pubmed    random L1 +0.66 [+0.28, +1.04] p=0.0013 wins 23/30
+cosB - plain   pubmed    random L2 +0.72 [+0.30, +1.13] p=0.0014 wins 21/30
+cosB - plain   pubmed    random L3 +1.29 [+0.83, +1.74] p=0.0000 wins 27/30
+cosB - plain   pubmed    random L4 +0.71 [+0.26, +1.17] p=0.0035 wins 20/30
+cosB - plain   pubmed    degree L2 +0.10 [-0.29, +0.48] p=0.6053 wins 18/30
+cosB - plain   pubmed    degree L4 +0.61 [+0.13, +1.08] p=0.0149 wins 19/30
+cosB - plain   citeseer  random L0 +0.18 [-0.21, +0.58] p=0.3521 wins 17/30
+cosB - plain   citeseer  random L1 +0.40 [+0.11, +0.69] p=0.0090 wins 19/30
+cosB - plain   citeseer  random L2 +0.75 [+0.43, +1.07] p=0.0001 wins 24/30
+cosB - plain   citeseer  random L3 +2.01 [+1.57, +2.45] p=0.0000 wins 27/30
+cosB - plain   citeseer  random L4 +2.27 [+1.80, +2.73] p=0.0000 wins 30/30
+cosB - plain   citeseer  degree L2 +0.14 [-0.25, +0.53] p=0.4785 wins 18/30
+cosB - plain   citeseer  degree L4 +1.51 [+1.19, +1.83] p=0.0000 wins 30/30
+cos - plain    cora      random L0 -0.11 [-0.36, +0.14] p=0.3675 wins 13/30
+cos - plain    cora      random L1 +0.75 [+0.44, +1.05] p=0.0000 wins 23/30
+cos - plain    cora      random L2 +1.33 [+0.84, +1.82] p=0.0000 wins 24/30
+cos - plain    cora      random L3 +1.67 [+1.29, +2.05] p=0.0000 wins 28/30
+cos - plain    cora      random L4 +1.99 [+1.69, +2.30] p=0.0000 wins 29/30
+cos - plain    cora      degree L2 +0.70 [+0.37, +1.04] p=0.0002 wins 22/30
+cos - plain    cora      degree L4 +2.47 [+2.05, +2.89] p=0.0000 wins 28/30
+cos - plain    pubmed    random L0 +0.17 [-0.21, +0.54] p=0.3738 wins 16/30
+cos - plain    pubmed    random L1 +0.44 [-0.03, +0.91] p=0.0629 wins 20/30
+cos - plain    pubmed    random L2 +0.95 [+0.66, +1.24] p=0.0000 wins 26/30
+cos - plain    pubmed    random L3 +1.18 [+0.70, +1.66] p=0.0000 wins 26/30
+cos - plain    pubmed    random L4 +0.84 [+0.42, +1.26] p=0.0003 wins 26/30
+cos - plain    pubmed    degree L2 +0.49 [+0.13, +0.85] p=0.0097 wins 20/30
+cos - plain    pubmed    degree L4 +0.98 [+0.54, +1.41] p=0.0001 wins 23/30
+cos - plain    citeseer  random L0 -0.58 [-1.05, -0.11] p=0.0176 wins 8/30
+cos - plain    citeseer  random L1 +0.12 [-0.35, +0.59] p=0.6049 wins 16/30
+cos - plain    citeseer  random L2 +0.71 [+0.30, +1.11] p=0.0013 wins 22/30
+cos - plain    citeseer  random L3 +1.79 [+1.31, +2.26] p=0.0000 wins 27/30
+cos - plain    citeseer  random L4 +2.31 [+1.95, +2.68] p=0.0000 wins 30/30
+cos - plain    citeseer  degree L2 +0.09 [-0.33, +0.52] p=0.6546 wins 14/30
+cos - plain    citeseer  degree L4 +1.31 [+0.93, +1.69] p=0.0000 wins 26/30
+oracle - joint cora      random L0 +0.45 [+0.14, +0.75] p=0.0054 wins 19/30
+oracle - joint cora      random L1 +0.84 [+0.36, +1.33] p=0.0013 wins 22/30
+oracle - joint cora      random L2 +0.78 [+0.43, +1.13] p=0.0001 wins 25/30
+oracle - joint cora      random L3 +1.26 [+0.82, +1.71] p=0.0000 wins 26/30
+oracle - joint cora      random L4 +1.80 [+1.37, +2.23] p=0.0000 wins 30/30
+oracle - joint cora      degree L2 +0.79 [+0.45, +1.13] p=0.0001 wins 24/30
+oracle - joint cora      degree L4 +1.61 [+1.24, +1.99] p=0.0000 wins 29/30
+oracle - joint pubmed    random L0 -0.18 [-0.54, +0.17] p=0.3046 wins 13/30
+oracle - joint pubmed    random L1 +0.37 [-0.04, +0.78] p=0.0757 wins 17/30
+oracle - joint pubmed    random L2 +0.05 [-0.37, +0.47] p=0.8221 wins 16/30
+oracle - joint pubmed    random L3 +0.59 [+0.13, +1.06] p=0.0137 wins 21/30
+oracle - joint pubmed    random L4 +1.12 [+0.71, +1.53] p=0.0000 wins 26/30
+oracle - joint pubmed    degree L2 -0.18 [-0.63, +0.27] p=0.4117 wins 12/30
+oracle - joint pubmed    degree L4 -0.39 [-0.94, +0.16] p=0.1593 wins 13/30
+oracle - joint citeseer  random L0 -0.27 [-0.60, +0.07] p=0.1151 wins 12/30
+oracle - joint citeseer  random L1 +0.47 [+0.08, +0.86] p=0.0205 wins 17/30
+oracle - joint citeseer  random L2 +0.87 [+0.55, +1.18] p=0.0000 wins 27/30
+oracle - joint citeseer  random L3 +1.41 [+1.09, +1.72] p=0.0000 wins 29/30
+oracle - joint citeseer  random L4 +0.87 [+0.44, +1.30] p=0.0003 wins 25/30
+oracle - joint citeseer  degree L2 +0.64 [+0.33, +0.94] p=0.0002 wins 26/30
+oracle - joint citeseer  degree L4 +0.91 [+0.62, +1.21] p=0.0000 wins 27/30
+
+## Descriptive: planned differences by split at the top level (10 graphs each)
+J1 random cora      -0.16 / +0.01 / -0.66
+J1 random pubmed    +0.46 / +0.39 / -0.02
+J1 random citeseer  +0.20 / +0.41 / +0.71
+J2 random cora      -0.49 / +0.06 / +1.30
+J2 random pubmed    -0.19 / -0.04 / +0.68
+J2 random citeseer  -0.18 / +0.48 / +0.87
+J3 random cora      +1.52 / +2.25 / +3.08
+J3 random pubmed    +0.28 / +1.64 / +1.05
+J3 random citeseer  +1.98 / +2.49 / +3.64
+J1 degree cora      -0.30 / +0.04 / -0.61
+J1 degree pubmed    +0.90 / +0.57 / +0.41
+J1 degree citeseer  +0.32 / +0.20 / +0.36
+J2 degree cora      -0.76 / -0.11 / +0.78
+J2 degree pubmed    +0.29 / +0.16 / +0.31
+J2 degree citeseer  +1.00 / +0.39 / +0.10
+J3 degree cora      +1.82 / +2.71 / +2.79
+J3 degree pubmed    +1.15 / +1.97 / +0.57
+J3 degree citeseer  +1.63 / +1.42 / +2.37
+
+## Descriptive: AUC real vs fake; tuned weight real/fake; inferred real share
+cora      random L1 cos 0.930 0.48/0.25  cosB 0.930 0.91/0.42  joint 0.965 0.93/0.29  share cosB 0.91 joint 0.89 (true 0.91)
+cora      random L2 cos 0.931 0.48/0.25  cosB 0.931 0.87/0.33  joint 0.965 0.90/0.24  share cosB 0.84 joint 0.81 (true 0.84)
+cora      random L3 cos 0.931 0.48/0.25  cosB 0.931 0.81/0.26  joint 0.964 0.87/0.20  share cosB 0.72 joint 0.70 (true 0.73)
+cora      random L4 cos 0.930 0.48/0.25  cosB 0.930 0.72/0.19  joint 0.960 0.80/0.16  share cosB 0.51 joint 0.49 (true 0.51)
+cora      degree L2 cos 0.918 0.48/0.26  cosB 0.918 0.89/0.41  joint 0.949 0.91/0.31  share cosB 0.86 joint 0.84 (true 0.84)
+cora      degree L4 cos 0.919 0.48/0.26  cosB 0.919 0.75/0.24  joint 0.931 0.84/0.27  share cosB 0.58 joint 0.59 (true 0.51)
+pubmed    random L1 cos 0.950 0.60/0.42  cosB 0.950 0.94/0.48  joint 0.972 0.94/0.40  share cosB 0.88 joint 0.88 (true 0.91)
+pubmed    random L2 cos 0.950 0.60/0.42  cosB 0.950 0.92/0.44  joint 0.972 0.93/0.38  share cosB 0.80 joint 0.81 (true 0.84)
+pubmed    random L3 cos 0.950 0.60/0.42  cosB 0.950 0.89/0.40  joint 0.971 0.90/0.36  share cosB 0.68 joint 0.69 (true 0.73)
+pubmed    random L4 cos 0.950 0.60/0.42  cosB 0.950 0.84/0.36  joint 0.970 0.86/0.33  share cosB 0.48 joint 0.48 (true 0.51)
+pubmed    degree L2 cos 0.939 0.60/0.42  cosB 0.939 0.92/0.46  joint 0.946 0.93/0.44  share cosB 0.81 joint 0.83 (true 0.84)
+pubmed    degree L4 cos 0.939 0.60/0.42  cosB 0.939 0.85/0.38  joint 0.896 0.93/0.65  share cosB 0.50 joint 0.79 (true 0.51)
+citeseer  random L1 cos 0.966 0.37/0.10  cosB 0.966 0.96/0.40  joint 0.978 0.95/0.31  share cosB 0.90 joint 0.89 (true 0.91)
+citeseer  random L2 cos 0.965 0.37/0.11  cosB 0.965 0.95/0.35  joint 0.977 0.94/0.28  share cosB 0.83 joint 0.82 (true 0.84)
+citeseer  random L3 cos 0.965 0.37/0.10  cosB 0.965 0.92/0.29  joint 0.978 0.91/0.24  share cosB 0.71 joint 0.70 (true 0.73)
+citeseer  random L4 cos 0.965 0.37/0.11  cosB 0.965 0.88/0.24  joint 0.976 0.87/0.21  share cosB 0.50 joint 0.49 (true 0.51)
+citeseer  degree L2 cos 0.950 0.37/0.12  cosB 0.950 0.95/0.40  joint 0.958 0.94/0.34  share cosB 0.84 joint 0.84 (true 0.84)
+citeseer  degree L4 cos 0.950 0.37/0.12  cosB 0.950 0.89/0.31  joint 0.950 0.89/0.30  share cosB 0.55 joint 0.56 (true 0.51)
+
+## Search: joint arm, default against best validation accuracy (%), and the chosen settings
+cora      split 0 80.23 -> 81.20 (60 trials)  hidden=128 lr=0.0259 wd=4.13e-06 dropout=0.793 floor=0.111 power=1.65 norm=degree
+cora      split 1 83.90 -> 84.47 (60 trials)  hidden=64 lr=0.00594 wd=0.000205 dropout=0.582 floor=0.0749 power=0.884 norm=degree
+cora      split 2 80.37 -> 81.47 (60 trials)  hidden=32 lr=0.0319 wd=1.75e-06 dropout=0.707 floor=0.0702 power=3.63 norm=node
+pubmed    split 0 78.93 -> 79.23 (60 trials)  hidden=64 lr=0.0301 wd=4.41e-05 dropout=0.632 floor=0.148 power=2.22 norm=degree
+pubmed    split 1 76.43 -> 78.20 (60 trials)  hidden=128 lr=0.0163 wd=0.00947 dropout=0.322 floor=0.578 power=2.3 norm=degree
+pubmed    split 2 79.37 -> 80.30 (60 trials)  hidden=64 lr=0.0391 wd=0.00173 dropout=0.304 floor=0.18 power=1.39 norm=node
+citeseer  split 0 80.03 -> 81.07 (60 trials)  hidden=128 lr=0.0026 wd=2.05e-05 dropout=0.724 floor=0.124 power=3.6 norm=degree
+citeseer  split 1 73.47 -> 74.33 (60 trials)  hidden=64 lr=0.00107 wd=0.000494 dropout=0.318 floor=0.138 power=0.987 norm=degree
+citeseer  split 2 74.17 -> 74.93 (60 trials)  hidden=128 lr=0.00221 wd=3.04e-06 dropout=0.554 floor=0.153 power=0.707 norm=degree
+hash 4ba1818c5c08c86f
