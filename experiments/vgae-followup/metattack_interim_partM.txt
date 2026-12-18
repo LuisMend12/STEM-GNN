@@ -1,0 +1,56 @@
+INTERIM, Amendment 16 Part M only (Metattack poisoning). Read 2026-12-17 21:45 EST, before Part A finished.
+p-values are UNADJUSTED: the pre-registered Holm adjustment covers all 14 family-T tests and is applied only in the
+final analysis (metattack_analysis.txt). Verdicts and readings come from that file, not this one.
+
+Pubmed gate (A100-PCIE-40GB, hash e0dd9b635fc082e3): 10.417 s per flip, setup 2.2 s, projected 25.65 h at 20% and
+32.07 h at 25%, peak 20.3 GB -> plan "none": no Metattack on Pubmed; Part M uses Cora and Citeseer (family T = 14 tests).
+Jobs: attack array 35474087 (30 runs, about 3-4 min each), victim array 35474088 (180 runs), all completed.
+Produced by a read-only script that imports metattack_sage.py and reads the finished victim files.
+
+## Interim Part M tests at 20% (UNADJUSTED p; Holm over all 14 tests awaits Part A)
+T1 cora      cosB - plain  +9.87 [+8.13, +11.61] p=0.0000 wins 15/15   clean -0.17 lo -0.60
+T1 citeseer  cosB - plain  +20.08 [+15.46, +24.71] p=0.0000 wins 15/15   clean -0.34 lo -0.75
+T2 cora      cosB - cos    +1.46 [-0.75, +3.67] p=0.1782 wins 9/15   clean -0.13 lo -0.66
+T2 citeseer  cosB - cos    -2.87 [-4.18, -1.57] p=0.0003 wins 2/15   clean +0.77 lo +0.29
+T3 cora      joint - cos   +1.73 [+0.49, +2.97] p=0.0097 wins 14/15   clean -0.10 lo -0.52
+T3 citeseer  joint - cos   -2.01 [-3.80, -0.22] p=0.0305 wins 2/15   clean +0.98 lo +0.34
+T4 cora      wide - plain  +4.68 [+3.08, +6.28] p=0.0000 wins 15/15   clean -0.14 lo -0.50
+T4 citeseer  wide - plain  +1.32 [-0.34, +2.98] p=0.1106 wins 12/15   clean -0.14 lo -0.59
+
+## Mean test accuracy (%) by budget; drop from clean (points)
+cora        0% plain 81.8  cos 81.7  cosB 81.6  joint 81.6  wide 81.6  oracle 81.8  gcn 81.8  mlp 69.8
+cora        5% plain 61.5  cos 74.3  cosB 74.5  joint 73.9  wide 66.7  oracle 78.8  gcn 57.9  | drop plain +20.3 cos +7.4 cosB +7.1 joint +7.7 wide +14.9 gcn +23.9
+cora       10% plain 55.2  cos 65.5  cosB 65.9  joint 65.1  wide 59.0  oracle 72.4  gcn 48.2  | drop plain +26.6 cos +16.2 cosB +15.8 joint +16.5 wide +22.7 gcn +33.5
+cora       15% plain 51.5  cos 60.3  cosB 61.4  joint 61.2  wide 56.2  oracle 67.7  gcn 41.1  | drop plain +30.3 cos +21.4 cosB +20.2 joint +20.4 wide +25.4 gcn +40.6
+cora       20% plain 48.6  cos 57.0  cosB 58.5  joint 58.7  wide 53.3  oracle 63.6  gcn 35.8  | drop plain +33.2 cos +24.7 cosB +23.1 joint +22.9 wide +28.4 gcn +46.0
+cora       25% plain 46.3  cos 53.7  cosB 55.2  joint 55.8  wide 50.5  oracle 60.0  gcn 31.6  | drop plain +35.5 cos +28.0 cosB +26.5 joint +25.8 wide +31.2 gcn +50.1
+citeseer    0% plain 75.9  cos 74.8  cosB 75.5  joint 75.8  wide 75.7  oracle 75.9  gcn 75.2  mlp 68.2
+citeseer    5% plain 67.2  cos 74.9  cosB 72.8  joint 73.9  wide 67.8  oracle 75.3  gcn 64.0  | drop plain +8.7 cos -0.1 cosB +2.8 joint +1.8 wide +7.9 gcn +11.3
+citeseer   10% plain 59.3  cos 73.3  cosB 70.7  joint 72.0  wide 59.4  oracle 75.2  gcn 50.2  | drop plain +16.6 cos +1.5 cosB +4.9 joint +3.8 wide +16.3 gcn +25.1
+citeseer   15% plain 53.9  cos 72.1  cosB 69.4  joint 70.6  wide 53.5  oracle 74.4  gcn 38.0  | drop plain +22.0 cos +2.7 cosB +6.2 joint +5.1 wide +22.3 gcn +37.2
+citeseer   20% plain 47.7  cos 70.6  cosB 67.8  joint 68.6  wide 49.0  oracle 74.3  gcn 28.6  | drop plain +28.2 cos +4.1 cosB +7.8 joint +7.1 wide +26.7 gcn +46.6
+citeseer   25% plain 43.9  cos 68.6  cosB 66.0  joint 66.9  wide 44.5  oracle 73.6  gcn 22.2  | drop plain +32.0 cos +6.2 cosB +9.5 joint +8.9 wide +31.2 gcn +53.1
+
+## Detection on poisoned graphs: AUC; logloss; inferred vs true real share; inserted/removed
+cora        5% ins 257 rem 7  cos 0.972 cosB 0.972 joint 0.979 wide 0.831 | ll cosB 0.100 joint 0.084 | share cosB 0.92 joint 0.93 true 0.95
+cora       10% ins 504 rem 24  cos 0.969 cosB 0.969 joint 0.974 wide 0.824 | ll cosB 0.146 joint 0.123 | share cosB 0.86 joint 0.88 true 0.91
+cora       15% ins 755 rem 37  cos 0.967 cosB 0.967 joint 0.973 wide 0.822 | ll cosB 0.179 joint 0.148 | share cosB 0.82 joint 0.84 true 0.87
+cora       20% ins 1000 rem 56  cos 0.966 cosB 0.966 joint 0.971 wide 0.819 | ll cosB 0.206 joint 0.168 | share cosB 0.77 joint 0.81 true 0.84
+cora       25% ins 1242 rem 78  cos 0.965 cosB 0.965 joint 0.968 wide 0.814 | ll cosB 0.228 joint 0.186 | share cosB 0.73 joint 0.78 true 0.81
+citeseer    5% ins 211 rem 0  cos 0.978 cosB 0.978 joint 0.986 wide 0.778 | ll cosB 0.080 joint 0.070 | share cosB 0.93 joint 0.93 true 0.95
+citeseer   10% ins 421 rem 1  cos 0.981 cosB 0.981 joint 0.987 wide 0.778 | ll cosB 0.111 joint 0.096 | share cosB 0.88 joint 0.88 true 0.91
+citeseer   15% ins 632 rem 2  cos 0.983 cosB 0.983 joint 0.988 wide 0.776 | ll cosB 0.131 joint 0.112 | share cosB 0.83 joint 0.84 true 0.87
+citeseer   20% ins 841 rem 4  cos 0.984 cosB 0.984 joint 0.989 wide 0.776 | ll cosB 0.147 joint 0.125 | share cosB 0.79 joint 0.80 true 0.83
+citeseer   25% ins 1047 rem 9  cos 0.985 cosB 0.985 joint 0.989 wide 0.774 | ll cosB 0.160 joint 0.134 | share cosB 0.75 joint 0.76 true 0.80
+
+## Per split, 20%
+T1 cora      s0 +11.68  s1 +9.56  s2 +8.37
+T1 citeseer  s0 +21.86  s1 +16.99  s2 +21.40
+T2 cora      s0 -0.21  s1 -0.87  s2 +5.46
+T2 citeseer  s0 -4.75  s1 -1.54  s2 -2.33
+T3 cora      s0 +2.84  s1 +1.30  s2 +1.04
+T3 citeseer  s0 -3.76  s1 +0.41  s2 -2.67
+T4 cora      s0 +6.77  s1 +5.46  s2 +1.81
+T4 citeseer  s0 +0.92  s1 +1.77  s2 +1.26
+
+surrogate test acc: {'cora': 0.809, 'citeseer': 0.744}
