@@ -844,3 +844,46 @@ J1 says whether structure is the reason; it does not change the decision. There 
 **Review log (before the run).** The cluster selfcheck passed. It printed edge-ranking AUCs for one old graph (Cora 30): joint .959 on random fakes and .929 on degree-matched fakes, against .929 and .919 for the cosine; nothing was changed after seeing them. Codex: the first review could not find the files; the rerun with the code pasted in found no defects, GO.
 
 **Addendum (2026-12-17 15:48, learner decision; 270 of 630 confirmation runs done, analysis not run, no accuracy seen).** The learner set a minimum useful gain: at least +1 point over the raw cosine (J2 mean). It is applied on top of the registered decision, which stays as written and is reported first. A dataset counts as a useful gain only if J2 is an advantage under the registered rule and its mean is at least +1. The learner's KEEP needs this on at least 2 of 3 datasets with random fakes and at least 2 of 3 with degree-matched fakes; random fakes only, or neither, is read the same way as in the registered decision. The dataset counts are carried over from the registered rule, not chosen separately by the learner.
+
+## Amendment 16: Metattack and an adaptive attack on the edge weights (family T)
+
+Written 2026-12-17, after the Amendment 15 result and before any run of this amendment. Requested by the learner (an advisor's suggested tests: accuracy drop under Metattack on standard datasets; remove the Bayesian step and use the cosine directly; how well P(real) separates real and fake edges). Learner choices: DeepRobust's Metattack, isolated; text and structure arms; Cora, Citeseer and approximate Pubmed; Metattack plus an adaptive attack.
+
+**Status.** Text reference study (cos, cosB, joint read node text; approved by the learner for this study). wide is structure only. No structure-only claim may rest on the text arms.
+
+**Attack code.** `vendor_meta.py`: DeepRobust 0.2.10's Metattack and MetaApprox (MIT licence; wheel sha256 recorded in the file), reduced to the structure attack. Two changes that leave the mathematics unchanged: products are evaluated as A(HW) instead of (AH)W, and the normalisation scales by a vector instead of multiplying by diagonal matrices. The degree log-likelihood constraint is off, as in Pro-GNN's attack scripts. The selfcheck shows on a small graph, in double precision, that the changed code picks the same flips as the source's order of operations.
+
+**Part M: Metattack (poisoning).** Meta-Self (lambda 0, self-training labels) on Cora and Citeseer; A-Meta-Self (approximate meta-gradients) on Pubmed. The surrogate is DeepRobust's linearised two-layer GCN (16 hidden units, no bias, no dropout), trained on the clean graph with the split's training labels and early-stopped on its validation nodes (patience 30); every non-training node is unlabelled for the attack. Same data, features and splits as Amendments 13 and 15. One greedy run per (dataset, split, attack seed) up to 25% of the undirected edges; the graph for budget b is the first round(b x E) flips of that run (Metattack is sequential, and the selfcheck confirms that a shorter run equals the prefix of a longer one). Budgets 5, 10, 15, 20 and 25%; primary 20%. Attack seeds: 5 per split on Cora and Citeseer (15 graphs per budget), 3 per split on Pubmed (9). Long runs checkpoint and resume; the selfcheck confirms that resuming gives the same flips.
+
+**Pubmed gate.** One timing job on Pubmed (split 0, 200 flips). Projected hours per run = setup + time per flip x flips. Plan: "full" if 25% fits in 10 hours, else "primary" (Pubmed up to 20% only) if 20% fits, else "none" (no Metattack on Pubmed; the Metattack tests use Cora and Citeseer and need both). The script applies the rule and records it.
+
+**Victims (Part M).** On every poisoned graph and on the clean graph (budget 0, same seeds): plain SAGE, cos, cosB, joint and wide, each with the settings Optuna chose in Amendments 13 (plain, cos, cosB, wide) and 15 (joint) for that split. Nothing is tuned on attacked graphs. Scores are computed from the poisoned graph only, with the same code as Amendments 13 and 15 (checked against them in the selfcheck). Descriptive arms: oracle (inserted edges weighted 0; removed edges stay removed), plain GCN (DeepRobust-style victim, default settings) and an MLP (no graph).
+
+**Part A: adaptive evasion.** plain, cos and cosB are trained on the clean graph (same settings; 5 training seeds per split on Cora and Citeseer, 3 on Pubmed). Each is wrapped so that its weight is recomputed for any edge, including the attack's candidate edges (cosB through its fitted P(real) as a function of the cosine), so the attack's gradient passes through the defence. Against each model, four attacks at 20% of the undirected edges, aimed at the test nodes: PRBCD (learning-rate multipliers 1 and 10, probability margin), PRBCD with the tanh margin, and greedy GRBCD (the Part A recipes of the earlier follow-up). Each model is then evaluated on the clean graph and on all 12 attacked graphs. Worst-node accuracy = share of test nodes right on every one of them. joint and wide are not attacked adaptively (their weights depend on the graph's paths).
+
+**Family T (18 tests, one Holm adjustment; two-sided paired t; points).** Per dataset:
+- Part M, test accuracy at 20%: T1 = cosB - plain; T2 = cosB - cos (does the Bayesian step matter?); T3 = joint - cos; T4 = wide - plain (structure only).
+- Part A, worst-node accuracy at 20%: T5 = cosB - plain; T6 = cosB - cos.
+
+Verdicts as in Amendments 13 and 15: supported (mean >= +2, Holm p < .05, guardrail met), small advantage (the same with mean > 0), against (upper CI < +1), otherwise inconclusive. Guardrail: the same difference on the clean graph (Part M: budget 0 with the same seeds; Part A: the same models' clean accuracy), mean >= -1 and lower CI > -2. If the gate drops Pubmed from Part M, the family has 14 tests.
+
+**Pre-registered readings.** "Useful" uses the learner's minimum from Amendment 15: an advantage with mean >= +1.
+- Bayesian step under Metattack: MATTERS if T2 is useful on at least 2 of 3 datasets (both, if Pubmed is dropped); otherwise NO USEFUL DIFFERENCE.
+- Bayesian step under adaptive attack: MATTERS if T6 is useful on at least 2 of 3.
+- Bayesian weight under Metattack: HELPS if T1 is supported on at least 2 of 3 (both).
+- Bayesian weight under adaptive attack: SURVIVES if T5 is useful on at least 2 of 3.
+
+**Descriptive.** Accuracy and its drop from the clean graph for every arm and budget (the advisor's first question); other differences by budget; for every poisoned graph, how well cos, cosB, joint and wide separate original from inserted edges (AUC), P(real) log loss for cosB and joint, inferred against true share of original edges, and how many flips removed edges; Part A clean, worst-node and own-attack-only worst-node accuracy.
+
+**Known limits.**
+- Metattack does not know the defence: it is aimed at a separate GCN. Text-similarity defences are known to do well against it, because its inserted edges tend to join dissimilar nodes. Part A is there for that reason.
+- Removed edges cannot be restored by any weight; the oracle shows how much of the damage is from insertions.
+- The features are sentence embeddings, not the bag-of-words features of the Metattack paper, so absolute drops are not comparable with published tables.
+- Settings were tuned on random fake edges; none was tuned on attacks.
+- Part A's union is finite: worst-node accuracy is an upper bound on what a stronger attacker could do.
+- The 3 splits are those of the earlier amendments; intervals cover attack seeds and training seeds, not new splits. The tests are conditional on these splits; per-split means of every family T difference are reported.
+- Part A's attacker has full knowledge, including the test nodes' true labels in its margin loss (the standard worst case of the adaptive-attack literature and of the earlier follow-up's Part A). The defence never sees them. Metattack (Part M) uses self-training labels only.
+
+**Review before running (Codex).** Selfcheck passed on the cluster (18 checks). Codex raised two points. Seeds sharing three splits: accepted as a limit and reported per split; the tests stay at the seed level, as in every earlier amendment, because three split means would give a test with almost no power. True test labels in the adaptive attack: kept as the stated worst-case threat model (above); not a leak into the defence.
+
+**Code.** `STEM-GNN/scripts/vgae_weighting/metattack_sage.py` (a wrapper) and `vendor_meta.py`; no hashed file is edited.

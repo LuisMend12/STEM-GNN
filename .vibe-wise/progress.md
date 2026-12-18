@@ -247,3 +247,13 @@ design choices are AI-proposed, not learner decisions.
 - Reading: in this setup, adding structure to text is not worth its complexity; raw cosine is the simpler choice. Not tested: fakes between similar papers, adaptive attacks.
 - Codex: decision, means, intervals and Holm values confirmed. Two scope notes accepted. Rejected: its claim that upper limits of +.71 and +.59 are not below +1 (they are, so AGAINST stands), and a comparator mix-up.
 - Pending learner decision: whether to run the ceiling check for useful edges (cross-class edges removed vs fake edges removed, true labels, reference only).
+- Public slides updated 2026-12-17 with the Amendment 15 result (new 'jointsage' slide after 'joint'; joint, answer and next revised), version 1797553015-f0f4, after a Codex fact-check. Accepted: blue label and scope of 'never'. Rejected: its count of 6 advantages (the output has 9) and a missing-AUC note caused by a truncated prompt.
+
+## 2026-12-17 Amendment 16: Metattack and adaptive attack (advisor's tests)
+- Request: the advisor's three tests (accuracy drop under Metattack; remove the Bayesian step and use the cosine directly; how well P(real) separates real from fake edges).
+- Learner decisions: DeepRobust's Metattack, isolated; text and structure arms (a new text use, approved for this study as a labelled reference); Cora, Citeseer and approximate Pubmed; Metattack plus an adaptive attack.
+- Isolation done by vendoring: only DeepRobust's reviewed Metattack/MetaApprox code was copied into vendor_meta.py (MIT, wheel hash recorded). The package itself was never installed or run, because importing it pulls in scikit-learn and every other attack.
+- Plan written in protocol.md before any run. Family T has 18 tests. The pre-registered readings use the learner's +1 point minimum.
+- Selfcheck passed on the cluster (18 checks, 163 s).
+- Codex review: added per-split reporting. The test-label worst-case attacker is stated as the threat model. Tests stay at the seed level, as in earlier amendments.
+- Pubmed timing gate running. Full submission (39 attack jobs on GPU, 234 victim jobs, 39 adaptive jobs) waits for the gate and learner approval.
