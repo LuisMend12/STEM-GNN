@@ -256,4 +256,5 @@ design choices are AI-proposed, not learner decisions.
 - Plan written in protocol.md before any run. Family T has 18 tests. The pre-registered readings use the learner's +1 point minimum.
 - Selfcheck passed on the cluster (18 checks, 163 s).
 - Codex review: added per-split reporting. The test-label worst-case attacker is stated as the threat model. Tests stay at the seed level, as in earlier amendments.
-- Pubmed timing gate running. Full submission (39 attack jobs on GPU, 234 victim jobs, 39 adaptive jobs) waits for the gate and learner approval.
+- Pubmed timing gate running. Full submission (39 attack jobs on GPU, 234 victim jobs, 39 adaptive jobs) waits for the gate and learner approval.- Public slides updated 2026-12-18 with the Amendment 16 plan (new 'metaplan' slide after 'jointsage', marked 'planned, not yet run'), version 1797556515-361a, after a Codex fact-check. Accepted: wording for P(real) metrics, the Pubmed gate, the selfcheck scope, text vs structure arms, attribution, Part A's rationale. Corrected Codex: victims are trained on the poisoned graph (poisoning), not only evaluated there.
+- Learner decision (2026-12-18): keep the 'metaplan' slide when Amendment 16 results arrive and add a separate results slide after it.
