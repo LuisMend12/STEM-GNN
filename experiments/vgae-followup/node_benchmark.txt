@@ -1,0 +1,31 @@
+/home/lam23005/stem-llm/STEM-GNN/scripts/llm_stem/run.py:30: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn import PRBCDAttack
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:438: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:623: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+# Diagnostic D2: training-node and degree features vs cosine, Metattack 20%, 15 graphs per dataset (mean [min, max]); cross-fitted supervised linear benchmark. hash a0470cd1f39aa0f5
+
+## cora
+inserted edges touching a training node 0.988 [0.982, 0.995] vs real edges 0.096 [0.086, 0.102]
+edges joining two training nodes of different classes: 0.032 [0.021, 0.045] of inserted edges, 0.001 [0.000, 0.001] of real edges
+set                AUC                      inserted kept (>=95% real recall)  real recall achieved     relative reduction vs cosine
+cos                0.966 [0.960, 0.971]     0.182 [0.152, 0.210]               0.950 [0.950, 0.950]     0.000 [0.000, 0.000]
+cos+train          0.995 [0.993, 0.996]     0.011 [0.003, 0.021]               0.950 [0.950, 0.950]     0.939 [0.900, 0.982]
+cos+degree         0.966 [0.960, 0.970]     0.181 [0.149, 0.211]               0.950 [0.950, 0.950]     0.003 [-0.036, 0.056]
+cos+train+degree   0.996 [0.995, 0.997]     0.008 [0.004, 0.014]               0.950 [0.950, 0.950]     0.957 [0.934, 0.979]
+all                0.996 [0.995, 0.997]     0.008 [0.004, 0.014]               0.950 [0.950, 0.950]     0.958 [0.934, 0.979]
+cosine alone on the same held-out edges: inserted kept 0.182 [0.152, 0.210], real recall achieved 0.950 [0.950, 0.950]
+Reading (all features, relative reduction 0.958 over 15 graphs; 0 undefined because cosine keeps no inserted edges): NODE FEATURES HELP
+
+## citeseer
+inserted edges touching a training node 0.983 [0.970, 0.993] vs real edges 0.069 [0.067, 0.072]
+edges joining two training nodes of different classes: 0.016 [0.007, 0.027] of inserted edges, 0.000 [0.000, 0.000] of real edges
+set                AUC                      inserted kept (>=95% real recall)  real recall achieved     relative reduction vs cosine
+cos                0.984 [0.977, 0.990]     0.077 [0.039, 0.115]               0.950 [0.950, 0.951]     0.000 [0.000, 0.000]
+cos+train          0.999 [0.997, 0.999]     0.003 [0.000, 0.007]               0.950 [0.950, 0.950]     0.967 [0.929, 1.000]
+cos+degree         0.988 [0.984, 0.992]     0.051 [0.029, 0.081]               0.950 [0.950, 0.950]     0.341 [0.220, 0.451]
+cos+train+degree   0.999 [0.998, 1.000]     0.002 [0.000, 0.006]               0.950 [0.950, 0.950]     0.970 [0.933, 1.000]
+all                0.999 [0.998, 0.999]     0.002 [0.000, 0.006]               0.950 [0.950, 0.950]     0.970 [0.933, 1.000]
+cosine alone on the same held-out edges: inserted kept 0.077 [0.039, 0.115], real recall achieved 0.950 [0.950, 0.951]
+Reading (all features, relative reduction 0.970 over 15 graphs; 0 undefined because cosine keeps no inserted edges): NODE FEATURES HELP

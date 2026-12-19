@@ -1027,17 +1027,38 @@ Verdicts as in Amendments 13 and 15: supported (mean >= +2, Holm p < .05, guardr
 
 **Design.** Descriptive only: no model is trained and no test is run. The script is `attack_profile.py`, run on every Amendment 16 Metattack graph of Cora and Citeseer at 20% (15 per dataset). Each graph must reproduce Amendment 16's saved cosine AUC exactly.
 - **(a) Cosine profile.** AUC of inserted-edge cosines against the model's own random pairs (same graph, count and seed). Also reported: the same AUC against random pairs of different classes, and quantiles of inserted, real and random-pair cosines.
-- **(b) Concentration.** The share of inserted-edge endpoints on the 10% of nodes that receive the most, divided by that share under uniform random placement of the same number of edges (200 placements). Also: endpoints in the train, test and validation sets, and their clean degree.
-- **(c) Node context.** Within own-cosine deciles, the AUC of real against inserted edges for the mean cosine of the other edges at both endpoints, weighted by inserted edges.
+- **(b) Concentration.** The share of inserted-edge endpoints on the 10% of nodes that receive the most, divided by that share under uniform random placement of the same number of edges (200 independent placements, repeats allowed). Also: endpoints in the train, test and validation sets, and their clean degree.
+- **(c) Node context.** Within own-cosine deciles, the AUC of real against inserted edges for the mean cosine of the other edges at both endpoints, weighted by inserted edges. This shows association only.
+- **(c2) Combined ranking, a supervised linear benchmark.** A logistic score on (own cosine, context) is fitted with the true labels on a random half of each graph's edges and scored on the other half, in both directions. Gain = its AUC minus cosine's AUC on the same edges. Real models never see these labels; this is an estimate for one linear score, not a bound on every model.
 
 **Readings (per dataset, on the mean over its 15 graphs).**
 - (a) ≥ 0.60: higher than random pairs. 0.45 to 0.55: like random pairs. ≤ 0.40: lower. Otherwise mixed.
 - (b) ≥ 1.5: concentrated. ≤ 1.2: spread. Otherwise mixed.
-- (c) ≥ 0.60: context adds. ≤ 0.55: context adds little. Otherwise mixed.
+- (c) ≥ 0.60: context associated. ≤ 0.55: little association. Otherwise mixed.
+- (c2) gain ≥ +0.03: combined ranking better. ≤ +0.01: no better than cosine. Otherwise mixed.
 
 **How the readings map to next steps.**
 - (a) Higher than random pairs → learn the fake density from the attacked graph.
-- (b) Concentrated, or (c) context adds → a per-node share of fake edges.
+- (b) Concentrated, or (c2) combined ranking better → a per-node share of fake edges.
 - Neither → the cosine-only Bayesian model may already be close to as good as cosine allows.
 
 **Text.** Node text cosines are read as a diagnostic; no edge weight is built.
+## Diagnostic D2: training-node and degree features, written 2026-12-19 before any run
+
+**Why.** D1 found inserted edges concentrated on a few nodes. About half of their endpoints are training nodes, which are only 4–5% of nodes, and endpoints have low degree. The node-context cosine added nothing over cosine. The learner chose to test the features D1 did not, before building a per-node Bayesian model.
+
+**Design.** Descriptive only; `node_benchmark.py`, run on the same 30 graphs as D1 (each must reproduce Amendment 16's saved cosine AUC exactly).
+- Features per undirected edge, using only what a defender sees (the attacked graph, the training set and its labels):
+  - cosine;
+  - the number of endpoints in the training set;
+  - log(1 + degree) of the lower- and higher-degree endpoint, taken on the attacked graph;
+  - whether both endpoints are training nodes with different labels.
+- Feature sets: cos; cos + train; cos + degree; cos + train + degree; all.
+- For each set, a two-fold cross-fitted logistic score, fitted with the true labels on half the edges and scored on the other half. This is a supervised linear benchmark, not a bound on every model.
+- **Primary measure:** the inserted edges kept at the cutoff that keeps at least 95% of held-out real edges (ties can keep more; the recall achieved is reported), as a relative reduction against cosine alone on the same edges. A graph where cosine keeps no inserted edges has no defined reduction; it is left out and counted. AUC is also reported.
+
+**Reading (per dataset, mean over 15 graphs, all features).** Reduction ≥ 25%: node features help. ≤ 10%: no real help. Otherwise mixed.
+
+**What follows.** If node features help, the next step is a per-node Bayesian model, which must then face an adaptive attack that knows the prior, as tuned cosine does in Amendment 19. If they don't help, the per-node idea stops here.
+
+**Caution, recorded before the run.** A training-node feature would work only because of where Metattack places its edits. An attacker aware of it could move its edits elsewhere.

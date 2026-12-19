@@ -1,0 +1,27 @@
+/home/lam23005/stem-llm/STEM-GNN/scripts/llm_stem/run.py:30: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn import PRBCDAttack
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:438: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:623: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+# Diagnostic D1: Metattack 20%, 15 graphs per dataset (mean [min, max]). hash 018031f1f617eb7a
+
+## cora: 1000 inserted, 56 removed per graph; 95.6% of inserted edges join different classes
+cos AUC real vs inserted (= saved Amendment 16 value): 0.966 [0.960, 0.971]
+(a) AUC inserted vs the model's random pairs: 0.381 [0.362, 0.399] -> LOWER THAN RANDOM PAIRS
+    AUC inserted vs random pairs of different classes: 0.409 [0.389, 0.427]
+    cosine quantiles 10/50/90%: inserted 0.006 / 0.132 / 0.280  real 0.293 / 0.488 / 0.689  random pairs 0.035 / 0.181 / 0.356
+(b) top-10% node share of inserted endpoints 0.641 [0.624, 0.650] vs random placement 0.335 [0.332, 0.337]; ratio 1.916 [1.876, 1.943] -> CONCENTRATED
+    nodes touched 36.5%; endpoints on train/test/val 0.514 / 0.398 / 0.089 (population 0.052 / 0.764 / 0.185); mean clean degree of endpoints 2.65 vs all nodes 3.90
+(c) context AUC real vs inserted within cosine deciles 0.510 [0.481, 0.528] -> LITTLE ASSOCIATION; without stratifying 0.754 [0.736, 0.776]
+(c2) cross-fitted AUC of cosine + context 0.966 [0.960, 0.971] vs cosine alone 0.966 [0.960, 0.971]; gain -0.000 [-0.001, 0.001] -> NO BETTER THAN COSINE (supervised linear benchmark)
+
+## citeseer: 841 inserted, 4 removed per graph; 95.5% of inserted edges join different classes
+cos AUC real vs inserted (= saved Amendment 16 value): 0.984 [0.977, 0.990]
+(a) AUC inserted vs the model's random pairs: 0.405 [0.339, 0.441] -> MIXED
+    AUC inserted vs random pairs of different classes: 0.448 [0.376, 0.484]
+    cosine quantiles 10/50/90%: inserted 0.045 / 0.163 / 0.322  real 0.403 / 0.589 / 0.763  random pairs 0.064 / 0.201 / 0.393
+(b) top-10% node share of inserted endpoints 0.651 [0.640, 0.671] vs random placement 0.411 [0.410, 0.412]; ratio 1.584 [1.560, 1.631] -> CONCENTRATED
+    nodes touched 28.4%; endpoints on train/test/val 0.500 / 0.416 / 0.085 (population 0.038 / 0.805 / 0.157); mean clean degree of endpoints 1.80 vs all nodes 2.65
+(c) context AUC real vs inserted within cosine deciles 0.561 [0.528, 0.608] -> MIXED; without stratifying 0.775 [0.761, 0.793]
+(c2) cross-fitted AUC of cosine + context 0.984 [0.977, 0.991] vs cosine alone 0.984 [0.977, 0.990]; gain 0.001 [0.000, 0.002] -> NO BETTER THAN COSINE (supervised linear benchmark)
