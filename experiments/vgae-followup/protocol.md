@@ -1021,3 +1021,23 @@ Verdicts as in Amendments 13 and 15: supported (mean >= +2, Holm p < .05, guardr
 - This is evasion on a clean-trained model, not the poisoning setting tuned cosine was tuned on.
 - The attack's gradient flows through the edge masks; the weights are recomputed for each candidate edge but not differentiated, as in Amendment 16.
 - Seeds share 3 splits. Pubmed has no tuned settings.
+## Diagnostic D1: what Metattack's inserted edges look like, written 2026-12-19 before any run
+
+**Why.** Amendments 16 to 18 showed that the Bayesian weight never beats raw cosine and reaches full weight early. The learner asked to work on the Bayesian model. Before changing it, this diagnostic checks two assumptions behind possible fixes. First, the model's fake-edge density is built from random non-edge pairs. Second, every edge has the same prior share of fake edges.
+
+**Design.** Descriptive only: no model is trained and no test is run. The script is `attack_profile.py`, run on every Amendment 16 Metattack graph of Cora and Citeseer at 20% (15 per dataset). Each graph must reproduce Amendment 16's saved cosine AUC exactly.
+- **(a) Cosine profile.** AUC of inserted-edge cosines against the model's own random pairs (same graph, count and seed). Also reported: the same AUC against random pairs of different classes, and quantiles of inserted, real and random-pair cosines.
+- **(b) Concentration.** The share of inserted-edge endpoints on the 10% of nodes that receive the most, divided by that share under uniform random placement of the same number of edges (200 placements). Also: endpoints in the train, test and validation sets, and their clean degree.
+- **(c) Node context.** Within own-cosine deciles, the AUC of real against inserted edges for the mean cosine of the other edges at both endpoints, weighted by inserted edges.
+
+**Readings (per dataset, on the mean over its 15 graphs).**
+- (a) ≥ 0.60: higher than random pairs. 0.45 to 0.55: like random pairs. ≤ 0.40: lower. Otherwise mixed.
+- (b) ≥ 1.5: concentrated. ≤ 1.2: spread. Otherwise mixed.
+- (c) ≥ 0.60: context adds. ≤ 0.55: context adds little. Otherwise mixed.
+
+**How the readings map to next steps.**
+- (a) Higher than random pairs → learn the fake density from the attacked graph.
+- (b) Concentrated, or (c) context adds → a per-node share of fake edges.
+- Neither → the cosine-only Bayesian model may already be close to as good as cosine allows.
+
+**Text.** Node text cosines are read as a diagnostic; no edge weight is built.
