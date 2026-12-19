@@ -1062,3 +1062,62 @@ Verdicts as in Amendments 13 and 15: supported (mean >= +2, Holm p < .05, guardr
 **What follows.** If node features help, the next step is a per-node Bayesian model, which must then face an adaptive attack that knows the prior, as tuned cosine does in Amendment 19. If they don't help, the per-node idea stops here.
 
 **Caution, recorded before the run.** A training-node feature would work only because of where Metattack places its edits. An attacker aware of it could move its edits elsewhere.
+
+## Amendment 20: a per-node Bayesian weight with a training-node prior, and a Metattack that avoids training nodes (family N), written 2026-12-19 before any run
+
+**Why.** D2 found that 98.8% (Cora) and 98.3% (Citeseer) of Metattack's inserted edges touch a training node, against 9.6% and 6.9% of real edges. With cosine, a supervised benchmark using training endpoints kept 94-97% fewer inserted edges at 95% real recall. That benchmark was fitted with the true labels, so it does not show what a label-free model will reach. cosB gives every edge the same prior share of fake edges, so it cannot use this. This amendment tests a Bayesian weight whose share depends on the edge's training endpoints. It also tests whether the gain lasts when the attacker knows about the prior. D2 recorded the risk in advance: this signal is a habit of Metattack, and an attacker aware of the prior can avoid it.
+
+**Learner decisions (2026-12-19).**
+- Score: text cosine, as in cosB, so any change comes from the prior alone.
+- Groups: the number of training endpoints (0, 1 or 2).
+- Adaptive attack: Metattack barred from flipping any pair that touches a training node.
+- Prediction recorded before the run: under the barred attack on Cora, cosN stays at least +1 point ahead of cos (test accuracy at 20%).
+
+**Text exception.** Approved by the learner (2026-12-19). cosN reads node text through the cosine. It is a labelled text reference, as in Amendments 16 to 19, and no structure-only claim rests on it. The groups use only the training split's membership, never labels.
+
+**Method (cosN).**
+- The same mixture as cosB (`tune_weights.anchored_posterior`): real cosines follow Normal(m1, v1), and fake cosines follow the fixed anchor KDE f0 from random non-edge pairs.
+- The change: each group g (0, 1 or 2 training endpoints) has its own real share pi_g with a Beta(1, 1) prior. m1 and v1 are shared by all groups. The Gibbs sampler, iteration counts, starting values and anchor are cosB's.
+- P(real) is made monotone in the cosine within each group by isotonic regression, as in cosB.
+- The weight mapping (floor, power, normalisation) and the SAGE settings are cosB's from Amendment 13 for that split; there is no new tuning.
+- The model is fitted without labels, on whatever graph the victim trains on.
+- Selfcheck: with every edge put in one group, cosN must equal cosB exactly. The grouped sampler takes the same scores, anchor and seed, in the same order, and makes its random draws in the same order as `anchored_posterior`.
+
+**Part M: the original Metattack.** Every Amendment 16 Metattack graph on Cora and Citeseer at 20% and its clean graph (budget 0): 15 graphs per dataset, with the victims' training seeds. Each job stops unless its rebuilt cosine AUC equals the saved Amendment 16 value (tolerance 1e-9). plain, cos and cosB are read from the saved victim files.
+
+**Part B: Metattack barred from training nodes.**
+- The attacker's knowledge: the defence's rule, that edges at training nodes are suspect. It responds by never flipping a pair with a training endpoint.
+- Code: a subclass of `vendor_meta`'s Metattack and MetaApprox whose `get_adj_score` sets every pair touching a training node to -1, after the source's filters. Eligible scores are min-shifted to at least 0, so a blocked pair can never win `argmax`, even in an all-zero tie. The run stops with an error if no eligible pair is left. vendor_meta.py is not edited.
+- Everything else is Amendment 16 Part M's: Meta-Self, surrogate, splits, attack seeds (5 per split) and 20% of the undirected edges.
+- Selfcheck, for both Metattack and MetaApprox: on a small graph, an empty block list reproduces the unbarred flips exactly; under the real block list, no flip touches a training node; and a forced all-zero score matrix still picks an eligible pair.
+- Victims on every barred graph: plain, cos, cosB and cosN, with the Amendment 16 training seeds and settings. Descriptive arms: oracle (inserted edges weighted 0) and MLP.
+
+**Tests (family N, one Holm adjustment over 6; two-sided paired t; points).** Per dataset, test accuracy at 20%:
+- N1: cosN - cos, original Metattack.
+- N2: cosN - cosB, original Metattack (does the per-node prior improve the Bayesian weight?).
+- N3: cosN - cos, barred Metattack (does the gain survive an attacker who knows the prior?).
+
+Verdicts follow Amendment 13. The guardrail is the same difference on the clean graph (budget 0, same seeds): mean >= -1 and lower CI > -2. All three tests share it, because both attacks start from the same clean graph.
+
+**Readings.** "Useful" = an advantage with mean >= +1.
+- "The prior helps against Metattack" if N1 is useful on both datasets.
+- "The prior improves the Bayesian weight" if N2 is useful on both.
+- "The prior survives the attacker who knows it" if N3 is useful on both.
+- Fixed in advance: if N1 is useful but N3 is not, the gain is a counter to Metattack's habits, not a defence, and the per-node prior stops here.
+- Attack disarmed: if plain's mean accuracy under the barred attack is within 2 points of its clean accuracy on a dataset, N3 on that dataset is reported as "barring disarms the attack; the prior is not tested there", whatever its verdict.
+- N3 speaks only to this barred strategy, not to every attacker who knows the prior.
+- The learner's prediction is scored separately on the Cora N3 mean.
+
+**Descriptive only.**
+- Attack strength given up: plain, cos and oracle accuracy under the barred attack against the original, by dataset and split.
+- Under each attack, the fitted share per group, the share of flips that are insertions, the AUC of cosN and cos (real vs inserted), and inserted edges kept at 95% real recall.
+- cosN - plain under both attacks, per-split means, and clean accuracy for every arm.
+
+**Known limits.**
+- The barred attack is one adaptive strategy. It removes the prior's signal but does not differentiate through cosN; its surrogate is still a GCN. A stronger attack aimed at cosN itself is not tested.
+- Barring training nodes may weaken Metattack, because poisoning acts through the training loss. N3 then compares defences on a weaker attack; the plain and oracle drops are reported so this can be read.
+- Evasion is not covered: a model fitted on the clean graph sees no fake edges, so its prior has nothing to act on.
+- Seeds share 3 splits. Pubmed has no Metattack graphs (Amendment 16 gate).
+- Settings are borrowed from cosB and may not suit cosN.
+
+**Code.** A new wrapper, `STEM-GNN/scripts/vgae_weighting/node_prior.py`; no hashed file is edited. Cluster jobs: one selfcheck, 30 barred attack runs (GPU), 60 Part M cosN jobs (30 graphs x budgets 0 and 20), 30 Part B victim jobs, one analysis.
