@@ -1,0 +1,114 @@
+# Amendment 16 final analysis (Holm over 14 tests). Copied from the cluster run of job 35474090 (all 250 jobs COMPLETED). Supersedes metattack_interim_partM.txt.
+## Family T (Amendment 16): 14 tests, one Holm adjustment (points). T1-T4: Metattack at 20%, test accuracy; T5-T6: adaptive evasion at 20%, worst-node accuracy. Metattack datasets: cora, citeseer
+T1 cora      cosB - plain +9.87 [+8.13, +11.61] p=0.0000 wins 15/15 holm=0.0000 -> SUPPORTED   [clean -0.17, lo -0.60: MET]
+T1 citeseer  cosB - plain +20.08 [+15.46, +24.71] p=0.0000 wins 15/15 holm=0.0000 -> SUPPORTED   [clean -0.34, lo -0.75: MET]
+T2 cora      cosB - cos   +1.46 [-0.75, +3.67] p=0.1782 wins 9/15 holm=0.3565 -> INCONCLUSIVE   [clean -0.13, lo -0.66: MET]
+T2 citeseer  cosB - cos   -2.87 [-4.18, -1.57] p=0.0003 wins 2/15 holm=0.0026 -> AGAINST   [clean +0.77, lo +0.29: MET]
+T3 cora      joint - cos  +1.73 [+0.49, +2.97] p=0.0097 wins 14/15 holm=0.0487 -> SMALL ADVANTAGE   [clean -0.10, lo -0.52: MET]
+T3 citeseer  joint - cos  -2.01 [-3.80, -0.22] p=0.0305 wins 2/15 holm=0.1221 -> AGAINST   [clean +0.98, lo +0.34: MET]
+T4 cora      wide - plain +4.68 [+3.08, +6.28] p=0.0000 wins 15/15 holm=0.0002 -> SUPPORTED   [clean -0.14, lo -0.50: MET]
+T4 citeseer  wide - plain +1.32 [-0.34, +2.98] p=0.1106 wins 12/15 holm=0.3317 -> INCONCLUSIVE   [clean -0.14, lo -0.59: MET]
+T5 cora      cosB - plain +1.72 [+1.10, +2.33] p=0.0000 wins 14/15 holm=0.0003 -> SMALL ADVANTAGE   [clean -0.07, lo -0.62: MET]
+T5 pubmed    cosB - plain +3.94 [+2.05, +5.82] p=0.0013 wins 9/9 holm=0.0079 -> SUPPORTED   [clean +0.30, lo -0.46: MET]
+T5 citeseer  cosB - plain +2.31 [+1.23, +3.40] p=0.0004 wins 14/15 holm=0.0031 -> SUPPORTED   [clean -0.26, lo -0.77: MET]
+T6 cora      cosB - cos   -3.09 [-4.17, -2.02] p=0.0000 wins 1/15 holm=0.0002 -> AGAINST   [clean +0.09, lo -0.43: MET]
+T6 pubmed    cosB - cos   -2.13 [-5.75, +1.48] p=0.2105 wins 4/9 holm=0.3565 -> INCONCLUSIVE   [clean -0.12, lo -0.48: MET]
+T6 citeseer  cosB - cos   -7.88 [-8.93, -6.83] p=0.0000 wins 0/15 holm=0.0000 -> AGAINST   [clean +0.68, lo -0.01: MET]
+
+## Descriptive: family T differences by split (mean points per split; seeds share splits, so the tests are conditional on them)
+T1 cora      s0 +11.68  s1 +9.56  s2 +8.37
+T1 citeseer  s0 +21.86  s1 +16.99  s2 +21.40
+T2 cora      s0 -0.21  s1 -0.87  s2 +5.46
+T2 citeseer  s0 -4.75  s1 -1.54  s2 -2.33
+T3 cora      s0 +2.84  s1 +1.30  s2 +1.04
+T3 citeseer  s0 -3.76  s1 +0.41  s2 -2.67
+T4 cora      s0 +6.77  s1 +5.46  s2 +1.81
+T4 citeseer  s0 +0.92  s1 +1.77  s2 +1.26
+T5 cora      s0 +2.39  s1 +0.75  s2 +2.01
+T5 pubmed    s0 +2.95  s1 +2.89  s2 +5.99
+T5 citeseer  s0 +4.22  s1 +1.84  s2 +0.88
+T6 cora      s0 -5.02  s1 -3.58  s2 -0.68
+T6 pubmed    s0 -7.15  s1 -1.77  s2 +2.52
+T6 citeseer  s0 -9.06  s1 -7.59  s2 -6.99
+
+## Pre-registered readings
+Bayesian step under Metattack (T2): NO USEFUL DIFFERENCE
+Bayesian step under adaptive attack (T6): NO USEFUL DIFFERENCE
+Bayesian weight under Metattack (T1): HELPS
+Bayesian weight under adaptive attack (T5): SURVIVES
+
+## Descriptive: Metattack, mean test accuracy (%) by budget, and drop from the clean graph (points)
+cora        0% plain 81.78  cos 81.73  cosB 81.61  joint 81.64  wide 81.64  oracle 81.78  gcn 81.76   mlp 69.76
+cora        5% plain 61.46  cos 74.31  cosB 74.49  joint 73.91  wide 66.72  oracle 78.77  gcn 57.88   | drop plain +20.32  cos +7.43  cosB +7.12  joint +7.73  wide +14.92  gcn +23.88
+cora       10% plain 55.22  cos 65.54  cosB 65.85  joint 65.10  wide 58.99  oracle 72.45  gcn 48.23   | drop plain +26.56  cos +16.19  cosB +15.75  joint +16.54  wide +22.65  gcn +33.53
+cora       15% plain 51.49  cos 60.32  cosB 61.42  joint 61.23  wide 56.21  oracle 67.67  gcn 41.14   | drop plain +30.30  cos +21.42  cosB +20.19  joint +20.41  wide +25.44  gcn +40.62
+cora       20% plain 48.60  cos 57.01  cosB 58.47  joint 58.74  wide 53.28  oracle 63.63  gcn 35.81   | drop plain +33.18  cos +24.73  cosB +23.14  joint +22.90  wide +28.36  gcn +45.95
+cora       25% plain 46.31  cos 53.69  cosB 55.15  joint 55.84  wide 50.46  oracle 60.00  gcn 31.63   | drop plain +35.47  cos +28.04  cosB +26.45  joint +25.80  wide +31.18  gcn +50.13
+citeseer    0% plain 75.89  cos 74.78  cosB 75.55  joint 75.76  wide 75.75  oracle 75.89  gcn 75.24   mlp 68.24
+citeseer    5% plain 67.23  cos 74.85  cosB 72.75  joint 73.93  wide 67.81  oracle 75.26  gcn 63.97   | drop plain +8.66  cos -0.08  cosB +2.80  joint +1.83  wide +7.94  gcn +11.27
+citeseer   10% plain 59.28  cos 73.28  cosB 70.69  joint 72.01  wide 59.44  oracle 75.23  gcn 50.16   | drop plain +16.61  cos +1.49  cosB +4.86  joint +3.75  wide +16.31  gcn +25.07
+citeseer   15% plain 53.90  cos 72.06  cosB 69.35  joint 70.63  wide 53.48  oracle 74.43  gcn 37.99   | drop plain +21.99  cos +2.72  cosB +6.20  joint +5.13  wide +22.27  gcn +37.24
+citeseer   20% plain 47.69  cos 70.64  cosB 67.77  joint 68.63  wide 49.00  oracle 74.28  gcn 28.65   | drop plain +28.21  cos +4.14  cosB +7.78  joint +7.13  wide +26.75  gcn +46.59
+citeseer   25% plain 43.91  cos 68.59  cosB 66.02  joint 66.87  wide 44.50  oracle 73.56  gcn 22.16   | drop plain +31.98  cos +6.19  cosB +9.52  joint +8.89  wide +31.25  gcn +53.08
+
+## Descriptive: Metattack, other differences by budget (points, unadjusted)
+cos - plain    cora        5% +12.85 [+9.90, +15.79] p=0.0000 wins 15/15
+cos - plain    cora       10% +10.33 [+7.02, +13.63] p=0.0000 wins 15/15
+cos - plain    cora       15% +8.83 [+5.96, +11.70] p=0.0000 wins 15/15
+cos - plain    cora       20% +8.41 [+5.71, +11.11] p=0.0000 wins 15/15
+cos - plain    cora       25% +7.38 [+4.76, +10.00] p=0.0000 wins 15/15
+cos - plain    citeseer    5% +7.63 [+6.41, +8.84] p=0.0000 wins 15/15
+cos - plain    citeseer   10% +14.01 [+11.63, +16.39] p=0.0000 wins 15/15
+cos - plain    citeseer   15% +18.16 [+14.88, +21.44] p=0.0000 wins 15/15
+cos - plain    citeseer   20% +22.96 [+18.70, +27.22] p=0.0000 wins 15/15
+cos - plain    citeseer   25% +24.68 [+19.98, +29.38] p=0.0000 wins 15/15
+joint - cosB   cora        5% -0.58 [-3.26, +2.10] p=0.6499 wins 10/15
+joint - cosB   cora       10% -0.76 [-4.51, +2.99] p=0.6712 wins 10/15
+joint - cosB   cora       15% -0.19 [-2.68, +2.30] p=0.8724 wins 9/15
+joint - cosB   cora       20% +0.27 [-2.06, +2.59] p=0.8086 wins 9/15
+joint - cosB   cora       25% +0.68 [-1.17, +2.53] p=0.4413 wins 9/15
+joint - cosB   citeseer    5% +1.18 [+0.62, +1.73] p=0.0005 wins 12/15
+joint - cosB   citeseer   10% +1.31 [+0.67, +1.96] p=0.0006 wins 14/15
+joint - cosB   citeseer   15% +1.28 [+0.57, +1.99] p=0.0017 wins 13/15
+joint - cosB   citeseer   20% +0.87 [-0.38, +2.11] p=0.1568 wins 9/15
+joint - cosB   citeseer   25% +0.84 [-0.51, +2.20] p=0.2023 wins 9/15
+joint - plain  cora        5% +12.45 [+11.43, +13.47] p=0.0000 wins 15/15
+joint - plain  cora       10% +9.88 [+6.42, +13.33] p=0.0000 wins 15/15
+joint - plain  cora       15% +9.75 [+7.00, +12.49] p=0.0000 wins 15/15
+joint - plain  cora       20% +10.14 [+7.19, +13.08] p=0.0000 wins 15/15
+joint - plain  cora       25% +9.53 [+6.55, +12.50] p=0.0000 wins 15/15
+joint - plain  citeseer    5% +6.70 [+5.30, +8.10] p=0.0000 wins 15/15
+joint - plain  citeseer   10% +12.73 [+10.33, +15.13] p=0.0000 wins 15/15
+joint - plain  citeseer   15% +16.73 [+13.24, +20.21] p=0.0000 wins 15/15
+joint - plain  citeseer   20% +20.95 [+16.28, +25.62] p=0.0000 wins 15/15
+joint - plain  citeseer   25% +22.96 [+17.85, +28.06] p=0.0000 wins 15/15
+oracle - cosB  cora        5% +4.27 [+1.66, +6.89] p=0.0035 wins 11/15
+oracle - cosB  cora       10% +6.59 [+3.07, +10.12] p=0.0013 wins 12/15
+oracle - cosB  cora       15% +6.25 [+2.77, +9.72] p=0.0017 wins 13/15
+oracle - cosB  cora       20% +5.16 [+1.98, +8.34] p=0.0037 wins 11/15
+oracle - cosB  cora       25% +4.84 [+2.14, +7.55] p=0.0018 wins 14/15
+oracle - cosB  citeseer    5% +2.51 [+1.22, +3.80] p=0.0009 wins 13/15
+oracle - cosB  citeseer   10% +4.54 [+2.95, +6.12] p=0.0000 wins 15/15
+oracle - cosB  citeseer   15% +5.08 [+3.33, +6.83] p=0.0000 wins 15/15
+oracle - cosB  citeseer   20% +6.51 [+3.88, +9.15] p=0.0001 wins 15/15
+oracle - cosB  citeseer   25% +7.54 [+4.74, +10.34] p=0.0000 wins 15/15
+
+## Descriptive: how well each score separates original from inserted edges (AUC; P(real) log loss; inferred vs true share)
+cora        5% inserted 257 (removed 7)  cos 0.972  cosB 0.972  joint 0.979  wide 0.831  | logloss cosB 0.100 joint 0.084  | share cosB 0.92 joint 0.93 (true 0.95)
+cora       10% inserted 504 (removed 24)  cos 0.969  cosB 0.969  joint 0.974  wide 0.824  | logloss cosB 0.146 joint 0.123  | share cosB 0.86 joint 0.88 (true 0.91)
+cora       15% inserted 755 (removed 37)  cos 0.967  cosB 0.967  joint 0.973  wide 0.822  | logloss cosB 0.179 joint 0.148  | share cosB 0.82 joint 0.84 (true 0.87)
+cora       20% inserted 1000 (removed 56)  cos 0.966  cosB 0.966  joint 0.971  wide 0.819  | logloss cosB 0.206 joint 0.168  | share cosB 0.77 joint 0.81 (true 0.84)
+cora       25% inserted 1242 (removed 78)  cos 0.965  cosB 0.965  joint 0.968  wide 0.814  | logloss cosB 0.228 joint 0.186  | share cosB 0.73 joint 0.78 (true 0.81)
+citeseer    5% inserted 211 (removed 0)  cos 0.978  cosB 0.978  joint 0.986  wide 0.778  | logloss cosB 0.080 joint 0.070  | share cosB 0.93 joint 0.93 (true 0.95)
+citeseer   10% inserted 421 (removed 1)  cos 0.981  cosB 0.981  joint 0.987  wide 0.778  | logloss cosB 0.111 joint 0.096  | share cosB 0.88 joint 0.88 (true 0.91)
+citeseer   15% inserted 632 (removed 2)  cos 0.983  cosB 0.983  joint 0.988  wide 0.776  | logloss cosB 0.131 joint 0.112  | share cosB 0.83 joint 0.84 (true 0.87)
+citeseer   20% inserted 841 (removed 4)  cos 0.984  cosB 0.984  joint 0.989  wide 0.776  | logloss cosB 0.147 joint 0.125  | share cosB 0.79 joint 0.80 (true 0.83)
+citeseer   25% inserted 1047 (removed 9)  cos 0.985  cosB 0.985  joint 0.989  wide 0.774  | logloss cosB 0.160 joint 0.134  | share cosB 0.75 joint 0.76 (true 0.80)
+
+## Descriptive: adaptive evasion (%): clean, worst-node over the union, worst-node over own attacks only
+cora      plain 81.92/38.06/42.88  cos 81.76/42.87/48.97  cosB 81.85/39.77/48.92
+pubmed    plain 78.14/36.31/42.31  cos 78.56/42.38/46.97  cosB 78.44/40.25/43.77
+citeseer  plain 75.90/39.37/45.48  cos 74.96/49.56/54.67  cosB 75.64/41.68/46.98
+
+## Pubmed gate: {"per_flip_s": 10.417106026411057, "setup_s": 2.186866521835327, "projected_hours": {"0.25": 32.065038540328544, "0.2": 25.652731052959957}, "plan": "none", "gpu": "NVIDIA A100-PCIE-40GB", "peak_gb": 20.282548736}
+hash e0dd9b635fc082e3
