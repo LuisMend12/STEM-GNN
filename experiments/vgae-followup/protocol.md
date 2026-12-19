@@ -987,3 +987,37 @@ Verdicts as in Amendments 13 and 15: supported (mean >= +2, Holm p < .05, guardr
 - Metattack does not know the weights.
 - Seeds share 3 splits.
 - 12 test graphs per dataset is fewer than the 15 of Amendments 16 and 17.
+
+## Amendment 19: tuned cosine under the weight-aware evasion attack (family W), written 2026-12-19 before any run
+
+**Why.** Amendment 18 found that tuning raw cosine on Metattack graphs gave +8.7 to +9.0 points on Cora and +3.5 to +3.7 on Citeseer. The tuners chose floors near zero, which nearly silence low-cosine edges. Metattack does not know the weights, so the gain might be a fit to how Metattack picks its edges. An attacker who sees the weights could add links between nodes that already look similar.
+
+**Learner decisions (2026-12-19).**
+- Evasion attack, as in Amendment 16 Part A.
+- Attack both libraries' settings as separate arms.
+- Prediction recorded before the run: on Cora, tuned cosine stays at least +1 point ahead of untuned cosine (worst-node mean).
+
+**Text exception.** All weighted arms read node text and are labelled references, as in Amendments 16 to 18.
+
+**Design.**
+- Jobs: Amendment 16 Part A's (dataset, split, training seed) on Cora and Citeseer, 5 seeds × 3 splits each, so 30 jobs.
+- plain, cos and cosB are trained on the clean graph exactly as in Amendment 16. Each job stops unless their validation and clean test accuracy equal the saved Amendment 16 run (tolerance 1e-9).
+- cosT_optuna and cosT_hyperopt use the floor, power and normalisation Amendment 18 chose for that split, with Amendment 13's SAGE settings for cos, trained on the clean graph with the same seed.
+- Every arm is wrapped as Amendment 16's EvasionSAGE, so weights are recomputed for every candidate edge. Amendment 16's four attacks (PRBCD lr 1, PRBCD lr 10, PRBCD tanh margin, GRBCD), with the same seeds, target each of the five arms. The budget is 20% of the edges.
+- Worst-node accuracy: the share of test nodes right on the clean graph and on every graph in the union of all five arms' attacks (20 graphs).
+
+**Tests (family W, one Holm adjustment over 4).** Worst-node accuracy of cosT minus cos, per library (W1 Optuna, W2 Hyperopt), on Cora and Citeseer. Verdicts follow Amendment 13. The guardrail is the same difference in clean test accuracy (mean ≥ −1, lower CI > −2).
+- Known before the run: in Amendment 18, tuned cosine lost about 1.7 to 1.9 points of clean accuracy on Cora. If that repeats here, the Cora guardrail fails and the Cora tests cannot show an advantage, whatever happens under attack. The rule is kept as written.
+
+**Readings.** "Tuned cosine's gain survives the weight-aware attack" holds for a library if its test is useful (an advantage with mean ≥ +1) on both datasets; otherwise NOT ESTABLISHED. The learner's prediction is scored separately on the Cora mean.
+
+**Descriptive only.**
+- Clean, worst-node, own-attack worst-node, and worst-node over Amendment 16's union, for every arm.
+- cosT minus plain, cosT minus cosB, cosT minus cos on own attacks only, and Optuna minus Hyperopt.
+- Differences by split, and each arm's accuracy under each of its own attacks.
+- Reproduction: the largest gap from Amendment 16's per-graph accuracies on its own attack graphs.
+
+**Known limits.**
+- This is evasion on a clean-trained model, not the poisoning setting tuned cosine was tuned on.
+- The attack's gradient flows through the edge masks; the weights are recomputed for each candidate edge but not differentiated, as in Amendment 16.
+- Seeds share 3 splits. Pubmed has no tuned settings.

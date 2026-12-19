@@ -274,3 +274,6 @@ design choices are AI-proposed, not learner decisions.
 
 ### 2026-12-19: Amendment 18 slide
 Added the slide 'tuning' after 'labelloop' (artifact version 1797661428-59a9). Codex review: the title was softened to 'no reliable edge' because the Cora tests are inconclusive, and the floor and power claim now covers tuned cosine only (floors 0.001-0.023, powers 1.4-4.0).
+
+### 2026-12-19: Amendment 19 (family W), tuned cosine under the weight-aware attack
+Learner decisions: evasion as in Amendment 16 Part A; attack both libraries' tuned settings; prediction before the run: on Cora, tuned cosine stays >= +1 point ahead of untuned cosine (worst-node). Flagged before the run: Amendment 18's Cora clean cost (about -1.9) may fail the guardrail, which would block a Cora advantage; the rule is kept as written. New script weight_attack.py (plain/cos/cosB must reproduce Amendment 16 exactly); protocol Amendment 19 appended. Codex review: GO, no bugs. Cluster: selfcheck 35540656, jobs 35540657 (30), analysis 35540658.
