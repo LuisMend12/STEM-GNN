@@ -941,3 +941,49 @@ Verdicts as in Amendments 13 and 15: supported (mean >= +2, Holm p < .05, guardr
 - Metattack does not know the weights. A weight-aware attack is not covered here and is decided after these results.
 - Seeds share 3 splits.
 - Settings are borrowed from cosB, which may not suit cosL.
+
+## Amendment 18: Optuna and Hyperopt tuning of the label-loop Bayesian weight and of raw cosine (family M), written 2026-12-18 before any run
+
+**Why.** The learner asked to tune the Bayesian model's hyperparameters. Amendments 13 to 17 fixed the share prior at Beta(1, 1), the fake-density bandwidth, the agreement bins and the rounds, and tuned the weight mapping on clean graphs only.
+
+**Learner decisions (2026-12-18).**
+- Tune on held-out attacked graphs.
+- Tune the Bayesian model plus the weight mapping.
+- Give raw cosine the same tuning budget.
+- Try both Optuna and Hyperopt.
+
+**Text exception.** Both arms read node text and are labelled references, as in Amendment 17.
+
+**Tuning.**
+- One study per library × dataset (Cora, Citeseer) × split × arm: 24 studies.
+- Graph: the Amendment 16 Metattack graph of attack seed 0 at 20%.
+- Objective: validation accuracy averaged over 2 training seeds. 60 TPE trials, with Optuna TPESampler or Hyperopt tpe.suggest. The best trial is the highest validation accuracy; the earliest trial wins ties.
+- **cosT:** floor in [0, 1], power in [0.25, 4] (log scale), normalisation by degree or node total. SAGE settings stay as Amendment 13 chose them for cos.
+- **loopT:** the same three settings, plus:
+  - the real-share prior Beta(m k, (1 − m) k), with m in [0.5, 0.99] and k in [2, 2000] (log scale);
+  - the fake-density bandwidth factor in [0.5, 2] (log scale);
+  - agreement bins in {4, 7, 10};
+  - rounds in {1, 2, 3}.
+  - SAGE settings stay as Amendment 13 chose them for cosB. The defaults Beta(1, 1), factor 1 and 7 bins lie inside the space.
+- A selfcheck confirms that the tunable posteriors equal the Amendment 13 and 15 code exactly at those defaults.
+- Hyperopt 0.2.7 (with future, cloudpickle and py4j) is installed in a separate folder, appended to the end of the Python search path only when a Hyperopt study runs. The shared environment is unchanged.
+
+**Evaluation.**
+- Attack seeds 1 to 4 (never used in tuning), at 20% and on their clean graphs (budget 0). That is 12 graphs per dataset, using the Amendment 16 victims' training seeds.
+- plain, cos and cosB come from the saved victims; the untuned loop (cosL) comes from Amendment 17.
+
+**Tests (family M, one Holm adjustment over 4).** loopT − cosT at 20%, per library (M1 Optuna, M2 Hyperopt), on Cora and Citeseer. Verdicts and the clean-graph guardrail follow Amendment 13.
+
+**Readings.** "Tuned loop beats tuned cosine" holds for a library if its test is useful (an advantage with mean ≥ +1) on both datasets; otherwise NOT ESTABLISHED.
+
+**Descriptive only.**
+- Tuned minus untuned for each arm.
+- Tuned loop minus Amendment 13 cosine.
+- Optuna minus Hyperopt.
+- The chosen settings.
+
+**Known limits.**
+- Tuning uses one attacked graph per split, so the chosen settings may fit that graph.
+- Metattack does not know the weights.
+- Seeds share 3 splits.
+- 12 test graphs per dataset is fewer than the 15 of Amendments 16 and 17.

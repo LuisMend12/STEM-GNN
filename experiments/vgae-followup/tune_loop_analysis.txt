@@ -1,0 +1,60 @@
+# Amendment 18 analysis (cluster job 35524204). All 72 jobs COMPLETED; selfcheck passed (tunable posteriors equal the originals at the defaults).
+## Family M (Amendment 18): 4 tests, one Holm adjustment (points). Tuned loop minus tuned cosine, Metattack 20%, attack seeds 1-4 (held out from tuning). hash 2fce81d5a8421789
+M1 cora      optuna   +1.41 [-1.26, +4.09] p=0.2698 wins 7/12 holm=0.3523 -> INCONCLUSIVE   [clean +1.72, lo -0.36: MET]
+M1 citeseer  optuna   -1.54 [-3.53, +0.45] p=0.1174 wins 4/12 holm=0.3523 -> AGAINST   [clean +1.04, lo +0.54: MET]
+M2 cora      hyperopt +1.63 [-0.71, +3.97] p=0.1537 wins 6/12 holm=0.3523 -> INCONCLUSIVE   [clean +1.19, lo -0.52: MET]
+M2 citeseer  hyperopt -1.84 [-3.46, -0.23] p=0.0286 wins 3/12 holm=0.1145 -> AGAINST   [clean -0.10, lo -0.61: MET]
+
+## Pre-registered readings
+Tuned loop beats tuned cosine (optuna): NOT ESTABLISHED
+Tuned loop beats tuned cosine (hyperopt): NOT ESTABLISHED
+
+## Descriptive: mean test accuracy (%) on the held-out graphs
+cora        0% plain 81.73  cos 81.78  cosB 81.67  cosL 81.46  cosT_optuna 79.85  loopT_optuna 81.56  cosT_hyperopt 80.13  loopT_hyperopt 81.33
+cora       20% plain 48.33  cos 56.57  cosB 58.93  cosL 60.30  cosT_optuna 65.24  loopT_optuna 66.65  cosT_hyperopt 65.57  loopT_hyperopt 67.19
+citeseer    0% plain 75.92  cos 74.61  cosB 75.52  cosL 75.53  cosT_optuna 74.37  loopT_optuna 75.41  cosT_hyperopt 75.06  loopT_hyperopt 74.97
+citeseer   20% plain 46.80  cos 70.23  cosB 67.06  cosL 69.67  cosT_optuna 73.69  loopT_optuna 72.16  cosT_hyperopt 73.92  loopT_hyperopt 72.07
+
+## Descriptive: other differences at 20% (points, unadjusted)
+cosT_optuna - cos              cora      +8.66 [+6.90, +10.42] p=0.0000 wins 12/12
+cosT_optuna - cos              citeseer  +3.46 [+1.32, +5.60] p=0.0045 wins 10/12
+cosT_hyperopt - cos            cora      +8.99 [+7.81, +10.18] p=0.0000 wins 12/12
+cosT_hyperopt - cos            citeseer  +3.69 [+1.41, +5.97] p=0.0045 wins 10/12
+loopT_optuna - cosL            cora      +6.35 [+0.50, +12.20] p=0.0360 wins 8/12
+loopT_optuna - cosL            citeseer  +2.48 [+0.84, +4.13] p=0.0068 wins 10/12
+loopT_hyperopt - cosL          cora      +6.89 [+0.75, +13.04] p=0.0311 wins 8/12
+loopT_hyperopt - cosL          citeseer  +2.40 [+0.90, +3.90] p=0.0047 wins 11/12
+loopT_optuna - cos             cora      +10.08 [+8.29, +11.87] p=0.0000 wins 12/12
+loopT_optuna - cos             citeseer  +1.93 [+0.05, +3.80] p=0.0453 wins 9/12
+loopT_hyperopt - cos           cora      +10.62 [+8.64, +12.60] p=0.0000 wins 12/12
+loopT_hyperopt - cos           citeseer  +1.84 [+0.44, +3.24] p=0.0145 wins 8/12
+loopT_optuna - loopT_hyperopt  cora      -0.54 [-1.58, +0.49] p=0.2716 wins 4/12
+loopT_optuna - loopT_hyperopt  citeseer  +0.08 [-1.25, +1.42] p=0.8918 wins 7/12
+cosT_optuna - cosT_hyperopt    cora      -0.33 [-1.34, +0.68] p=0.4870 wins 4/12
+cosT_optuna - cosT_hyperopt    citeseer  -0.22 [-0.86, +0.41] p=0.4536 wins 4/12
+
+## Descriptive: tuned settings (best validation accuracy on the tuning graph)
+optuna   cora      s0 cosT  val 65.60  floor=0.023, power=1.46, norm=degree
+optuna   cora      s0 loopT val 66.50  floor=0.00771, power=3.8, norm=degree, m=0.899, k=7.25, bw=0.766, n_pos=4, rounds=2
+optuna   cora      s1 cosT  val 60.80  floor=0.00223, power=2.73, norm=degree
+optuna   cora      s1 loopT val 64.30  floor=0.00156, power=1.35, norm=degree, m=0.53, k=2.92, bw=0.662, n_pos=4, rounds=1
+optuna   cora      s2 cosT  val 63.80  floor=0.00138, power=3.79, norm=degree
+optuna   cora      s2 loopT val 63.60  floor=0.142, power=3.19, norm=degree, m=0.898, k=3.5, bw=0.813, n_pos=10, rounds=3
+optuna   citeseer  s0 cosT  val 80.70  floor=0.00121, power=3.08, norm=degree
+optuna   citeseer  s0 loopT val 80.10  floor=0.0151, power=3.94, norm=node, m=0.511, k=26, bw=0.68, n_pos=7, rounds=2
+optuna   citeseer  s1 cosT  val 75.20  floor=0.0167, power=2.61, norm=degree
+optuna   citeseer  s1 loopT val 75.20  floor=0.0894, power=2.1, norm=degree, m=0.906, k=88.6, bw=0.52, n_pos=10, rounds=1
+optuna   citeseer  s2 cosT  val 75.70  floor=0.0094, power=2.67, norm=degree
+optuna   citeseer  s2 loopT val 75.50  floor=0.0837, power=1.09, norm=degree, m=0.775, k=974, bw=1.18, n_pos=10, rounds=3
+hyperopt cora      s0 cosT  val 64.20  floor=0.00317, norm=degree, power=1.4
+hyperopt cora      s0 loopT val 67.80  bw=0.658, floor=0.00592, k=277, m=0.574, n_pos=7, norm=degree, power=3.95, rounds=1
+hyperopt cora      s1 cosT  val 63.10  floor=0.00437, norm=degree, power=3.81
+hyperopt cora      s1 loopT val 63.00  bw=1.11, floor=0.00256, k=2.17, m=0.576, n_pos=4, norm=degree, power=1.11, rounds=1
+hyperopt cora      s2 cosT  val 63.50  floor=0.0164, norm=degree, power=3.98
+hyperopt cora      s2 loopT val 62.60  bw=1.1, floor=0.0365, k=87.2, m=0.574, n_pos=7, norm=degree, power=1.53, rounds=2
+hyperopt citeseer  s0 cosT  val 76.90  floor=0.00176, norm=node, power=1.95
+hyperopt citeseer  s0 loopT val 80.40  bw=0.916, floor=0.0211, k=1.06e+03, m=0.612, n_pos=7, norm=degree, power=1.45, rounds=3
+hyperopt citeseer  s1 cosT  val 73.70  floor=0.00815, norm=node, power=3.36
+hyperopt citeseer  s1 loopT val 75.20  bw=0.902, floor=0.157, k=3.59, m=0.505, n_pos=4, norm=degree, power=2.6, rounds=3
+hyperopt citeseer  s2 cosT  val 75.60  floor=0.00104, norm=degree, power=2.39
+hyperopt citeseer  s2 loopT val 75.40  bw=0.536, floor=0.0538, k=116, m=0.843, n_pos=7, norm=degree, power=1.57, rounds=2
