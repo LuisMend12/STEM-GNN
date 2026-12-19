@@ -1,0 +1,54 @@
+# Amendment 17 analysis (cluster job 35523751). Job 68 failed the exact reproduction check once (0.7103 vs 0.7113 on victim_cora_s2_a1_b10, node cn528) and passed on retry 35523750.
+## Family L (Amendment 17): 4 tests, one Holm adjustment (points). Metattack at 20%, test accuracy. hash 7718827653232892
+L1 cora      cosL - cos   +3.46 [-0.60, +7.52] p=0.0892 wins 8/15 holm=0.2677 -> INCONCLUSIVE   [clean -0.16, lo -0.66: MET]
+L1 citeseer  cosL - cos   -0.31 [-2.28, +1.66] p=0.7392 wins 4/15 holm=0.7392 -> INCONCLUSIVE   [clean +0.76, lo +0.29: MET]
+L2 cora      cosL - cosB  +2.00 [-0.70, +4.70] p=0.1349 wins 10/15 holm=0.2697 -> INCONCLUSIVE   [clean -0.04, lo -0.43: MET]
+L2 citeseer  cosL - cosB  +2.56 [+1.46, +3.66] p=0.0002 wins 13/15 holm=0.0008 -> SUPPORTED   [clean -0.01, lo -0.17: MET]
+
+## Pre-registered readings
+Loop beats raw cosine (L1): NOT ESTABLISHED
+Loop improves the Bayesian weight (L2): NOT ESTABLISHED
+
+## Descriptive: L differences by split (mean points; tests are conditional on the 3 splits)
+L1 cora      s0 -2.51  s1 +0.04  s2 +12.85
+L1 citeseer  s0 -2.73  s1 +2.05  s2 -0.26
+L2 cora      s0 -2.30  s1 +0.91  s2 +7.39
+L2 citeseer  s0 +2.02  s1 +3.59  s2 +2.07
+
+## Descriptive: mean test accuracy (%) by budget (ceiling uses true test labels: never a defence)
+cora        0% plain 81.78  cos 81.73  cosB 81.61  cosL1 81.57  cosL 81.57  agree 81.81  ceiling 82.10  oracle 81.78
+cora        5% plain 61.46  cos 74.31  cosB 74.49  cosL1 75.96  cosL 77.22  agree 70.33  ceiling 80.03  oracle 78.77
+cora       10% plain 55.22  cos 65.54  cosB 65.85  cosL1 68.33  cosL 69.41  agree 61.27  ceiling 72.99  oracle 72.45
+cora       15% plain 51.49  cos 60.32  cosB 61.42  cosL1 62.32  cosL 62.51  agree 55.89  ceiling 68.55  oracle 67.67
+cora       20% plain 48.60  cos 57.01  cosB 58.47  cosL1 59.95  cosL 60.47  agree 53.26  ceiling 65.45  oracle 63.63
+cora       25% plain 46.31  cos 53.69  cosB 55.15  cosL1 56.00  cosL 56.25  agree 51.12  ceiling 60.22  oracle 60.00
+citeseer    0% plain 75.89  cos 74.78  cosB 75.55  cosL1 75.21  cosL 75.54  agree 75.48  ceiling 75.60  oracle 75.89
+citeseer    5% plain 67.23  cos 74.85  cosB 72.75  cosL1 73.73  cosL 73.90  agree 70.33  ceiling 74.94  oracle 75.26
+citeseer   10% plain 59.28  cos 73.28  cosB 70.69  cosL1 72.21  cosL 72.69  agree 65.82  ceiling 73.69  oracle 75.23
+citeseer   15% plain 53.90  cos 72.06  cosB 69.35  cosL1 71.24  cosL 71.61  agree 62.02  ceiling 73.03  oracle 74.43
+citeseer   20% plain 47.69  cos 70.64  cosB 67.77  cosL1 69.81  cosL 70.33  agree 55.62  ceiling 71.88  oracle 74.28
+citeseer   25% plain 43.91  cos 68.59  cosB 66.02  cosL1 67.32  cosL 68.31  agree 51.63  ceiling 70.63  oracle 73.56
+
+## Descriptive: other differences at 20% (points, unadjusted)
+cosL1 - cos     cora      +2.94 [-1.00, +6.89] p=0.1319 wins 6/15
+cosL1 - cos     citeseer  -0.83 [-2.60, +0.95] p=0.3335 wins 4/15
+cosL - cosL1    cora      +0.52 [-0.90, +1.93] p=0.4480 wins 7/15
+cosL - cosL1    citeseer  +0.52 [+0.01, +1.02] p=0.0460 wins 12/15
+agree - cos     cora      -3.75 [-6.40, -1.10] p=0.0089 wins 4/15
+agree - cos     citeseer  -15.02 [-18.10, -11.93] p=0.0000 wins 0/15
+ceiling - cos   cora      +8.44 [+4.92, +11.97] p=0.0001 wins 15/15
+ceiling - cos   citeseer  +1.24 [-0.43, +2.92] p=0.1338 wins 11/15
+
+## Descriptive: the loop by round (mean over graphs): real share, AUC original vs inserted, accuracy, test-label accuracy of the predictions, labels changed
+cora        0% round 1: share 0.975 auc nan acc 81.57 label acc 81.57 changed 4.99%
+cora        0% round 2: share 0.975 auc nan acc 81.52 label acc 81.52 changed 2.80%
+cora        0% round 3: share 0.974 auc nan acc 81.57 label acc 81.57 changed 2.68%
+cora       20% round 1: share 0.782 auc 0.965 acc 59.95 label acc 59.95 changed 13.97%
+cora       20% round 2: share 0.784 auc 0.966 acc 59.74 label acc 59.74 changed 9.15%
+cora       20% round 3: share 0.782 auc 0.967 acc 60.47 label acc 60.47 changed 8.82%
+citeseer    0% round 1: share 0.982 auc nan acc 75.21 label acc 75.21 changed 3.75%
+citeseer    0% round 2: share 0.982 auc nan acc 75.44 label acc 75.44 changed 1.53%
+citeseer    0% round 3: share 0.982 auc nan acc 75.54 label acc 75.54 changed 0.75%
+citeseer   20% round 1: share 0.793 auc 0.990 acc 69.81 label acc 69.81 changed 8.89%
+citeseer   20% round 2: share 0.793 auc 0.991 acc 70.19 label acc 70.19 changed 4.35%
+citeseer   20% round 3: share 0.792 auc 0.991 acc 70.33 label acc 70.33 changed 3.23%

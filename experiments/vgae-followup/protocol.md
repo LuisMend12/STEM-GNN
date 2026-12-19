@@ -901,3 +901,43 @@ Verdicts as in Amendments 13 and 15: supported (mean >= +2, Holm p < .05, guardr
 - Over-cutting SUPPORTED if cosB has a larger share of real edges below 0.25 than cos in at least 7 of 9 clean cells; NOT SUPPORTED if at most 2; otherwise MIXED.
 - Part M is reported as counts (cells where cosB leaves more weight on inserted edges, or cuts more real edges) without a verdict.
 - Limits: the tuned settings differ between the arms, so a difference mixes the curve shape with the tuned floor and power. Node normalisation spreads weight within each node, so global mass shares are approximate for arms tuned with it. Seed 0 only for Part C.
+
+## Amendment 17: the Bayesian weight with a predicted-label loop (family L), written 2026-12-18 before any run
+
+**Why.** Amendment 16 and its shape check showed that the Bayesian weight (cosB) is a monotone rescaling of the cosine. It cannot change the edge ranking, and it gives near-full weight early. The learner chose to add new evidence: whether an edge's two endpoints are predicted to share a class.
+
+**Text exception.** Approved by the learner (2026-12-18). Both new arms read node text: the cosine, and predictions from a model on text features. They are labelled text references, and no structure-only claim rests on them.
+
+**Method (cosL).**
+- Round 0 weight = cosB, exactly as in the Amendment 16 victims.
+- Each of 3 rounds (fixed, learner choice):
+  - Train weighted GraphSAGE with the current weights.
+  - Predict class probabilities q for every node; training nodes keep their known one-hot labels.
+  - agreement(u, v) = q_u · q_v.
+  - Refit P(real | cosine, agreement bin) with the Amendment 15 mixture (`joint_check.mixture_posterior`; 7 quantile bins plus a zero bin). The fake side is the same 100,000 random non-edge pairs used for the victim's cosB, scored with the same q.
+  - The posterior becomes the next weight.
+- cosL = the model trained after round 3; cosL1 = after round 1.
+- Floor, power and normalisation are cosB's tuned settings (learner choice); there is no new tuning.
+
+**Graphs and seeds.** Every Amendment 16 victim on Cora and Citeseer: 30 Metattack graphs × budgets 0, 5, 10, 15, 20, 25% (180 jobs), with the same training seed and scores. Each job stops unless its first model reproduces the saved cosB accuracy exactly. plain, cos, cosB and the oracle are read from the saved victim files.
+
+**Tests (family L, one Holm adjustment over 4).** At 20%, on Cora and Citeseer:
+- L1: cosL − cos.
+- L2: cosL − cosB.
+- Verdicts and the clean-graph guardrail (budget 0) follow Amendment 13.
+
+**Readings.**
+- "Loop beats raw cosine" if L1 is useful (an advantage with mean ≥ +1) on both datasets.
+- "Loop improves the Bayesian weight" if L2 is useful on both. Otherwise NOT ESTABLISHED.
+
+**Descriptive only.**
+- cosL1, to see whether repeating rounds matters.
+- agree: agreement only, without the cosine, one round.
+- ceiling: agreement from the TRUE labels of every node, test nodes included. It is a ceiling, never a defence.
+- Accuracy by budget, per-split means, and per round: the real share, AUC, accuracy, test accuracy of the predicted labels (scoring only) and labels changed.
+
+**Known limits.**
+- Self-confirmation: wrong predictions can lock in across rounds.
+- Metattack does not know the weights. A weight-aware attack is not covered here and is decided after these results.
+- Seeds share 3 splits.
+- Settings are borrowed from cosB, which may not suit cosL.
