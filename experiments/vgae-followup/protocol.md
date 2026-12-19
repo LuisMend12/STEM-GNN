@@ -887,3 +887,17 @@ Verdicts as in Amendments 13 and 15: supported (mean >= +2, Holm p < .05, guardr
 **Review before running (Codex).** Selfcheck passed on the cluster (18 checks). Codex raised two points. Seeds sharing three splits: accepted as a limit and reported per split; the tests stay at the seed level, as in every earlier amendment, because three split means would give a test with almost no power. True test labels in the adaptive attack: kept as the stated worst-case threat model (above); not a leak into the defence.
 
 **Code.** `STEM-GNN/scripts/vgae_weighting/metattack_sage.py` (a wrapper) and `vendor_meta.py`; no hashed file is edited.
+
+### Amendment 16 shape check (descriptive, written 2026-12-18 before any run)
+
+**Why.** The Bayesian weight (cosB) ranks edges exactly like the raw cosine (cos) but loses to it, more under the attack that sees the weights (T6) than under Metattack (T2). Two explanations compete. *Saturation*: cosB's S-shaped curve gives near-full weight to every edge above some cosine, so harmful edges with a fairly high cosine count fully. *Over-cutting*: cosB underestimates the real share and cuts real edges. This check is descriptive: no tests and no new claims. Both arms read node text, so it is a reference diagnostic under the Amendment 16 exception.
+
+**Script.** `STEM-GNN/scripts/vgae_weighting/shape_check.py`, a new file; no hashed file changes. It has 9 cells (3 datasets x 3 splits) and one report.
+- Part C, clean graph: the exact cosB lookup of adaptive run (dataset, split, seed 0) with the tuned floor, power and normalisation. Harmful pairs are 200,000 random non-edges whose endpoints have different labels; "top" means the 1% of them with the highest cosine. Relative weight = weight / mean weight on the clean graph.
+- Part M, Cora and Citeseer, every Metattack graph at 20%: scores rebuilt exactly as the victim runs built them. The run stops unless the rebuilt cosB AUC equals the saved one. Reported: the share of weight mass on inserted edges and on harmful inserted edges, and the share of original edges with relative weight below 0.25.
+
+**Readings (fixed now).**
+- Saturation SUPPORTED if cosB gives the top harmful pairs a higher mean relative weight than cos in at least 7 of 9 cells; NOT SUPPORTED if in at most 2; otherwise MIXED.
+- Over-cutting SUPPORTED if cosB has a larger share of real edges below 0.25 than cos in at least 7 of 9 clean cells; NOT SUPPORTED if at most 2; otherwise MIXED.
+- Part M is reported as counts (cells where cosB leaves more weight on inserted edges, or cuts more real edges) without a verdict.
+- Limits: the tuned settings differ between the arms, so a difference mixes the curve shape with the tuned floor and power. Node normalisation spreads weight within each node, so global mass shares are approximate for arms tuned with it. Seed 0 only for Part C.

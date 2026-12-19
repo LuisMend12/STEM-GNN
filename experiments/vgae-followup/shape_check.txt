@@ -1,0 +1,117 @@
+# Shape check after Amendment 16 (descriptive, text arms are references). hash c78eea7e19b2451a
+
+## Part C: clean graph, cosB lookup of the adaptive runs (seed 0)
+cora      s0 inferred real share 0.989 (true 1) | P(real)>=0.95 from cos 0.235: real edges above 0.95, harmful pairs above 0.2973
+    cos  floor 0.019 power 1.11 norm node   | real median 0.99 cut<0.25 0.012 | harmful mean 0.358 top1% 1.029 (x1.04 of real median)
+    cosB floor 0.062 power 1.60 norm node   | real median 1.01 cut<0.25 0.000 | harmful mean 0.787 top1% 1.015 (x1.00 of real median)
+cora      s1 inferred real share 0.988 (true 1) | P(real)>=0.95 from cos 0.239: real edges above 0.95, harmful pairs above 0.2838
+    cos  floor 0.042 power 1.49 norm degree | real median 0.96 cut<0.25 0.016 | harmful mean 0.326 top1% 1.013 (x1.05 of real median)
+    cosB floor 0.162 power 1.53 norm degree | real median 1.01 cut<0.25 0.000 | harmful mean 0.813 top1% 1.013 (x1.00 of real median)
+cora      s2 inferred real share 0.989 (true 1) | P(real)>=0.95 from cos 0.230: real edges above 0.95, harmful pairs above 0.3106
+    cos  floor 0.347 power 1.40 norm degree | real median 0.99 cut<0.25 0.000 | harmful mean 0.693 top1% 1.008 (x1.02 of real median)
+    cosB floor 0.048 power 3.65 norm node   | real median 1.03 cut<0.25 0.004 | harmful mean 0.636 top1% 1.029 (x1.00 of real median)
+pubmed    s0 inferred real share 0.978 (true 1) | P(real)>=0.95 from cos 0.455: real edges above 0.92, harmful pairs above 0.1292
+    cos  floor 0.063 power 3.75 norm degree | real median 0.92 cut<0.25 0.001 | harmful mean 0.332 top1% 0.937 (x1.01 of real median)
+    cosB floor 0.000 power 1.00 norm degree | real median 1.02 cut<0.25 0.003 | harmful mean 0.526 top1% 1.021 (x1.00 of real median)
+pubmed    s1 inferred real share 0.978 (true 1) | P(real)>=0.95 from cos 0.457: real edges above 0.92, harmful pairs above 0.1272
+    cos  floor 0.380 power 1.26 norm degree | real median 1.01 cut<0.25 0.000 | harmful mean 0.739 top1% 1.008 (x1.00 of real median)
+    cosB floor 0.710 power 1.39 norm node   | real median 1.01 cut<0.25 0.000 | harmful mean 0.847 top1% 1.008 (x1.00 of real median)
+pubmed    s2 inferred real share 0.979 (true 1) | P(real)>=0.95 from cos 0.454: real edges above 0.92, harmful pairs above 0.1318
+    cos  floor 0.091 power 0.54 norm node   | real median 1.01 cut<0.25 0.000 | harmful mean 0.739 top1% 1.011 (x1.00 of real median)
+    cosB floor 0.173 power 2.12 norm degree | real median 1.03 cut<0.25 0.005 | harmful mean 0.497 top1% 1.028 (x1.00 of real median)
+citeseer  s0 inferred real share 0.990 (true 1) | P(real)>=0.95 from cos 0.306: real edges above 0.97, harmful pairs above 0.1634
+    cos  floor 0.016 power 3.75 norm degree | real median 0.80 cut<0.25 0.095 | harmful mean 0.123 top1% 0.677 (x0.84 of real median)
+    cosB floor 0.180 power 1.82 norm degree | real median 1.01 cut<0.25 0.002 | harmful mean 0.544 top1% 1.011 (x1.00 of real median)
+citeseer  s1 inferred real share 0.990 (true 1) | P(real)>=0.95 from cos 0.308: real edges above 0.97, harmful pairs above 0.1615
+    cos  floor 0.089 power 1.84 norm degree | real median 0.97 cut<0.25 0.003 | harmful mean 0.328 top1% 0.892 (x0.92 of real median)
+    cosB floor 0.071 power 0.69 norm degree | real median 1.01 cut<0.25 0.000 | harmful mean 0.686 top1% 1.006 (x1.00 of real median)
+citeseer  s2 inferred real share 0.990 (true 1) | P(real)>=0.95 from cos 0.306: real edges above 0.97, harmful pairs above 0.1654
+    cos  floor 0.001 power 1.41 norm degree | real median 0.99 cut<0.25 0.010 | harmful mean 0.232 top1% 0.911 (x0.92 of real median)
+    cosB floor 0.017 power 0.56 norm degree | real median 1.01 cut<0.25 0.000 | harmful mean 0.706 top1% 1.006 (x1.00 of real median)
+
+## Part C: the curve (cosine c, P(real), relative weight of cos and cosB at quantiles of real edges and harmful pairs)
+cora      s0
+    real q0.05  c 0.236  P(real) 0.953  w_cos 0.467  w_cosB 0.945
+    real q0.25  c 0.384  P(real) 0.995  w_cos 0.770  w_cosB 1.008
+    real q0.5   c 0.488  P(real) 0.999  w_cos 0.991  w_cosB 1.015
+    harm q0.5   c 0.169  P(real) 0.883  w_cos 0.334  w_cosB 0.845
+    harm q0.9   c 0.329  P(real) 0.989  w_cos 0.655  w_cosB 0.999
+    harm q0.99  c 0.460  P(real) 0.998  w_cos 0.932  w_cosB 1.014
+    harm q0.999 c 0.559  P(real) 1.000  w_cos 1.146  w_cosB 1.015
+cora      s1
+    real q0.05  c 0.236  P(real) 0.949  w_cos 0.399  w_cosB 0.948
+    real q0.25  c 0.384  P(real) 0.994  w_cos 0.707  w_cosB 1.007
+    real q0.5   c 0.488  P(real) 0.999  w_cos 0.964  w_cosB 1.013
+    harm q0.5   c 0.169  P(real) 0.880  w_cos 0.286  w_cosB 0.863
+    harm q0.9   c 0.329  P(real) 0.987  w_cos 0.584  w_cosB 0.998
+    harm q0.99  c 0.462  P(real) 0.998  w_cos 0.896  w_cosB 1.012
+    harm q0.999 c 0.563  P(real) 1.000  w_cos 1.167  w_cosB 1.014
+cora      s2
+    real q0.05  c 0.236  P(real) 0.954  w_cos 0.730  w_cosB 0.877
+    real q0.25  c 0.384  P(real) 0.995  w_cos 0.872  w_cosB 1.015
+    real q0.5   c 0.488  P(real) 0.999  w_cos 0.987  w_cosB 1.028
+    harm q0.5   c 0.169  P(real) 0.886  w_cos 0.675  w_cosB 0.682
+    harm q0.9   c 0.330  P(real) 0.988  w_cos 0.817  w_cosB 0.991
+    harm q0.99  c 0.462  P(real) 0.999  w_cos 0.957  w_cosB 1.027
+    harm q0.999 c 0.558  P(real) 1.000  w_cos 1.070  w_cosB 1.030
+pubmed    s0
+    real q0.05  c 0.426  P(real) 0.906  w_cos 0.384  w_cosB 0.925
+    real q0.25  c 0.559  P(real) 0.994  w_cos 0.640  w_cosB 1.016
+    real q0.5   c 0.644  P(real) 0.999  w_cos 0.923  w_cosB 1.021
+    harm q0.5   c 0.335  P(real) 0.514  w_cos 0.298  w_cosB 0.525
+    harm q0.9   c 0.473  P(real) 0.966  w_cos 0.454  w_cosB 0.987
+    harm q0.99  c 0.601  P(real) 0.997  w_cos 0.767  w_cosB 1.019
+    harm q0.999 c 0.698  P(real) 0.999  w_cos 1.166  w_cosB 1.021
+pubmed    s1
+    real q0.05  c 0.426  P(real) 0.900  w_cos 0.808  w_cosB 0.968
+    real q0.25  c 0.559  P(real) 0.994  w_cos 0.926  w_cosB 1.006
+    real q0.5   c 0.644  P(real) 0.999  w_cos 1.006  w_cosB 1.008
+    harm q0.5   c 0.336  P(real) 0.514  w_cos 0.734  w_cosB 0.832
+    harm q0.9   c 0.472  P(real) 0.966  w_cos 0.849  w_cosB 0.994
+    harm q0.99  c 0.603  P(real) 0.998  w_cos 0.967  w_cosB 1.007
+    harm q0.999 c 0.701  P(real) 0.999  w_cos 1.060  w_cosB 1.008
+pubmed    s2
+    real q0.05  c 0.426  P(real) 0.903  w_cos 0.832  w_cosB 0.866
+    real q0.25  c 0.559  P(real) 0.995  w_cos 0.945  w_cosB 1.021
+    real q0.5   c 0.644  P(real) 0.999  w_cos 1.011  w_cosB 1.028
+    harm q0.5   c 0.334  P(real) 0.526  w_cos 0.744  w_cosB 0.397
+    harm q0.9   c 0.473  P(real) 0.967  w_cos 0.874  w_cosB 0.972
+    harm q0.99  c 0.601  P(real) 0.998  w_cos 0.978  w_cosB 1.027
+    harm q0.999 c 0.699  P(real) 0.999  w_cos 1.051  w_cosB 1.030
+citeseer  s0
+    real q0.05  c 0.342  P(real) 0.974  w_cos 0.180  w_cosB 0.974
+    real q0.25  c 0.494  P(real) 0.998  w_cos 0.457  w_cosB 1.010
+    real q0.5   c 0.589  P(real) 1.000  w_cos 0.802  w_cosB 1.012
+    harm q0.5   c 0.183  P(real) 0.566  w_cos 0.095  w_cosB 0.476
+    harm q0.9   c 0.347  P(real) 0.977  w_cos 0.185  w_cosB 0.978
+    harm q0.99  c 0.503  P(real) 0.998  w_cos 0.482  w_cosB 1.010
+    harm q0.999 c 0.614  P(real) 1.000  w_cos 0.925  w_cosB 1.012
+citeseer  s1
+    real q0.05  c 0.342  P(real) 0.975  w_cos 0.485  w_cosB 0.990
+    real q0.25  c 0.494  P(real) 0.998  w_cos 0.760  w_cosB 1.005
+    real q0.5   c 0.589  P(real) 1.000  w_cos 0.974  w_cosB 1.006
+    harm q0.5   c 0.183  P(real) 0.564  w_cos 0.290  w_cosB 0.701
+    harm q0.9   c 0.349  P(real) 0.978  w_cos 0.496  w_cosB 0.992
+    harm q0.99  c 0.502  P(real) 0.998  w_cos 0.776  w_cosB 1.006
+    harm q0.999 c 0.615  P(real) 1.000  w_cos 1.038  w_cosB 1.006
+citeseer  s2
+    real q0.05  c 0.342  P(real) 0.975  w_cos 0.463  w_cosB 0.992
+    real q0.25  c 0.494  P(real) 0.998  w_cos 0.775  w_cosB 1.005
+    real q0.5   c 0.589  P(real) 1.000  w_cos 0.992  w_cosB 1.006
+    harm q0.5   c 0.183  P(real) 0.551  w_cos 0.193  w_cosB 0.725
+    harm q0.9   c 0.349  P(real) 0.978  w_cos 0.476  w_cosB 0.994
+    harm q0.99  c 0.504  P(real) 0.998  w_cos 0.797  w_cosB 1.005
+    harm q0.999 c 0.617  P(real) 1.000  w_cos 1.059  w_cosB 1.006
+
+## Part M: Metattack graphs at 20% (mean over attack seeds)
+cora      s0 weight mass on inserted edges: plain 0.160 cos 0.053 cosB 0.038 | on harmful inserted: cos 0.048 cosB 0.034 | real edges cut: cos 0.009 cosB 0.035
+cora      s1 weight mass on inserted edges: plain 0.161 cos 0.049 cosB 0.054 | on harmful inserted: cos 0.047 cosB 0.053 | real edges cut: cos 0.012 cosB 0.015
+cora      s2 weight mass on inserted edges: plain 0.161 cos 0.114 cosB 0.023 | on harmful inserted: cos 0.107 cosB 0.021 | real edges cut: cos 0.000 cosB 0.084
+citeseer  s0 weight mass on inserted edges: plain 0.167 cos 0.021 cosB 0.046 | on harmful inserted: cos 0.020 cosB 0.043 | real edges cut: cos 0.071 cosB 0.017
+citeseer  s1 weight mass on inserted edges: plain 0.166 cos 0.059 cosB 0.049 | on harmful inserted: cos 0.057 cosB 0.047 | real edges cut: cos 0.000 cosB 0.010
+citeseer  s2 weight mass on inserted edges: plain 0.166 cos 0.039 cosB 0.044 | on harmful inserted: cos 0.037 cosB 0.041 | real edges cut: cos 0.007 cosB 0.010
+
+## Pre-stated readings
+Saturation (cosB gives the top harmful pairs more weight than cos): 6/9 cells -> MIXED
+Over-cutting (cosB cuts more real edges than cos, clean graph): 3/9 cells -> MIXED
+Metattack: cosB leaves more weight on inserted edges than cos in 3/6 cells; cuts more real edges in 5/6
