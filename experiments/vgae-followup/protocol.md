@@ -1121,3 +1121,36 @@ Verdicts follow Amendment 13. The guardrail is the same difference on the clean 
 - Settings are borrowed from cosB and may not suit cosN.
 
 **Code.** A new wrapper, `STEM-GNN/scripts/vgae_weighting/node_prior.py`; no hashed file is edited. Cluster jobs: one selfcheck, 30 barred attack runs (GPU), 60 Part M cosN jobs (30 graphs x budgets 0 and 20), 30 Part B victim jobs, one analysis.
+
+## Diagnostic D3: where the oracle's Metattack gap comes from, written 2026-12-20 before any run
+
+**Why.** Under Metattack at 20%, the Amendment 16 oracle (inserted edges weighted 0, using the true flip records) reaches 63.6% on Cora against 81.8% clean; on Citeseer it reaches 74.3% against 75.9%. The cosN detection in Amendment 20 almost matches the supervised benchmark, but gives no established accuracy gain, so better detection alone looks unlikely to help.
+
+How FixedWeightSAGE handles zero-weight edges: the neighbour average divides by the sum of the weights, so a weight-0 edge adds nothing to it. With degree normalisation, though, the average is multiplied by a "mass" = (sum of weights) / (number of edges). A node with many inserted edges has its neighbour term shrunk towards zero. Node normalisation sets this mass to 1.
+
+The oracle's remaining gap to clean has two possible sources:
+- this shrinkage;
+- Metattack's edge removals (56 of 1056 flips on Cora, 4 of 845 on Citeseer, at 20%).
+
+**Learner decisions.**
+- Oracle decomposition plus the label-free arms with forced normalisation, descriptive only. No test family; any test of a label-free change needs a new amendment.
+- All Metattack budgets (5–25%), plus budget 0.
+- Prediction before the run: on Cora at 20%, node normalisation recovers more than 10 of the 18 points (oNode − oDeg > +10).
+
+**Design.** `oracle_check.py`; one job per Amendment 16 Metattack graph of Cora and Citeseer and per budget (0, 5, 10, 15, 20, 25%): 30 × 6 = 180 CPU jobs. Every arm uses Amendment 16's victim seed, graph and settings.
+- **oDeg:** the Amendment 16 oracle as it was (inserted edges weighted 0, degree normalisation, plain SAGE settings). It must reproduce the saved oracle accuracy; the gap is recorded and checked exactly in the selfcheck.
+- **oNode:** the same weights with node normalisation (mass 1).
+- **oRemoved:** plain SAGE on the attacked graph with the inserted edges deleted. This is mathematically the same model as oNode. The selfcheck compares their outputs before training; any difference in the jobs comes from floating-point summation order.
+- **clean:** Amendment 16's budget-0 plain accuracy (inserted edges gone, removed edges back).
+- **Label-free, descriptive (text arms, labelled references):** cos, cosB and cosN, each trained twice, with normalisation forced to degree and forced to node. The other settings are the arm's tuned ones (cosN uses cosB's, as in Amendment 20); they were tuned under one normalisation and are not retuned for the other, so this is a controlled contrast, not a tuned node-normalised arm. The scores use Amendment 16/20's seeds, so cosN at 20% must reproduce Amendment 20 when the forced normalisation matches its tuned one.
+- **Per-node view (descriptive):** the oracle arms' accuracy on test nodes with at least one inserted edge, and on the rest. A graph where a group is empty is left out of that group's mean, and the number of graphs used is printed.
+
+**Readings (per dataset, at 20%, paired over 15 graphs; graphs share 3 splits, so the split breakdown is shown).**
+- Shrinkage cost S = oNode − oDeg. A bottleneck if mean ≥ +2 points with 95% CI lower bound > 0; not a bottleneck if the upper bound is < +1; otherwise unclear.
+- Residual R = clean − oNode, descriptive. It includes Metattack's removals and any other effect of the changed graph, so it is not an isolated removal effect.
+- The learner's prediction holds if Cora's S > +10.
+
+**What follows, fixed in advance.**
+- If S is a bottleneck, a label-free arm with node normalisation becomes a candidate for a new pre-registered amendment, with the clean guardrail and an adaptive attack.
+- If not, the dilution hypothesis is dropped, and the oracle gap is reported as the residual R, descriptively.
+- No reading here is a robustness claim. The oracle uses the attack's own records.

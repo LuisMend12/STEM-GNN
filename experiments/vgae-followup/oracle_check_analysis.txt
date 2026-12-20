@@ -1,0 +1,75 @@
+/home/lam23005/stem-llm/STEM-GNN/scripts/llm_stem/run.py:30: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn import PRBCDAttack
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:438: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:623: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+## Diagnostic D3: oracle decomposition under Metattack (points). hash c9a8975a4b13203f
+S = oNode - oDeg (shrinkage cost), R = clean - oNode (residual: removals and other graph effects); paired over 15 graphs (3 splits x 5 attack seeds)
+
+cora
+    0% clean 81.78  oDeg 81.78  oNode 81.78  oRemoved 81.78  removed 0.0
+    5% clean 81.78  oDeg 78.77  oNode 81.82  oRemoved 81.82  removed 7.3
+        S +3.05 [+1.89, +4.21] p=0.0001 wins 15/15
+        R -0.04 [-0.35, +0.28] p=0.8114 wins 6/15
+   10% clean 81.78  oDeg 72.45  oNode 80.85  oRemoved 80.85  removed 23.9
+        S +8.40 [+5.68, +11.12] p=0.0000 wins 15/15
+        R +0.93 [+0.47, +1.40] p=0.0007 wins 14/15
+   15% clean 81.78  oDeg 67.67  oNode 78.57  oRemoved 78.60  removed 37.3
+        S +10.90 [+9.13, +12.68] p=0.0000 wins 15/15
+        R +3.21 [+1.95, +4.47] p=0.0001 wins 14/15
+   20% clean 81.78  oDeg 63.64  oNode 76.51  oRemoved 76.51  removed 56.3
+        S +12.87 [+11.14, +14.60] p=0.0000 wins 15/15
+        R +5.27 [+3.42, +7.12] p=0.0000 wins 15/15
+   25% clean 81.78  oDeg 60.00  oNode 73.75  oRemoved 73.78  removed 77.6
+        S +13.75 [+11.53, +15.97] p=0.0000 wins 15/15
+        R +8.03 [+5.56, +10.51] p=0.0000 wins 15/15
+
+citeseer
+    0% clean 75.89  oDeg 75.89  oNode 75.89  oRemoved 75.89  removed 0.0
+    5% clean 75.89  oDeg 75.26  oNode 75.93  oRemoved 75.93  removed 0.1
+        S +0.67 [-0.03, +1.38] p=0.0593 wins 10/15
+        R -0.04 [-0.11, +0.03] p=0.2170 wins 0/15
+   10% clean 75.89  oDeg 75.23  oNode 75.90  oRemoved 75.90  removed 0.6
+        S +0.67 [-0.01, +1.34] p=0.0523 wins 9/15
+        R -0.01 [-0.19, +0.18] p=0.9530 wins 2/15
+   15% clean 75.89  oDeg 74.43  oNode 75.79  oRemoved 75.79  removed 1.8
+        S +1.36 [+0.37, +2.34] p=0.0105 wins 12/15
+        R +0.10 [-0.06, +0.27] p=0.1901 wins 8/15
+   20% clean 75.89  oDeg 74.28  oNode 75.75  oRemoved 75.75  removed 4.1
+        S +1.47 [+0.43, +2.51] p=0.0088 wins 12/15
+        R +0.14 [-0.05, +0.33] p=0.1408 wins 9/15
+   25% clean 75.89  oDeg 73.56  oNode 75.66  oRemoved 75.66  removed 9.3
+        S +2.09 [+0.64, +3.55] p=0.0081 wins 12/15
+        R +0.24 [-0.07, +0.54] p=0.1194 wins 8/15
+
+## Pre-set reading at 20%
+cora      shrinkage S +12.87 [+11.14, +14.60] -> BOTTLENECK
+citeseer  shrinkage S +1.47 [+0.43, +2.51] -> UNCLEAR
+Learner's prediction (Cora S > +10): +12.87 -> RIGHT
+
+## Descriptive: S by split at 20%
+cora      s0 +10.74  s1 +12.52  s2 +15.35
+citeseer  s0 +3.32  s1 +0.91  s2 +0.19
+
+## Descriptive: test nodes with / without an inserted edge at 20% (accuracy %, mean over graphs; oDeg mass at touched test nodes)
+cora      touched 33.8% of test  oDeg 70.86 (n=15) / 59.99 (n=15)  oNode 78.93 (n=15) / 75.29 (n=15)  oRemoved 78.93 (n=15) / 75.29 (n=15)  oDeg mass 0.717 (n=15)
+citeseer  touched 25.5% of test  oDeg 75.77 (n=15) / 73.76 (n=15)  oNode 75.97 (n=15) / 75.68 (n=15)  oRemoved 75.97 (n=15) / 75.68 (n=15)  oDeg mass 0.577 (n=15)
+(n = graphs where the group is non-empty; graphs with an empty group are left out of that mean)
+
+## Descriptive: label-free text arms, node - degree normalisation (points, unadjusted; budget 0 = clean cost)
+cora      cos   0% +0.22  5% -0.58  10% -2.88  15% -2.69  20% -3.61  25% -4.10   | 20%: -3.61 [-4.70, -2.52] p=0.0000 wins 0/15   tuned norms ['degree', 'node']
+cora      cosB  0% -0.03  5% +0.15  10% -0.58  15% -0.79  20% -1.66  25% -2.72   | 20%: -1.66 [-3.10, -0.23] p=0.0263 wins 3/15   tuned norms ['degree', 'node']
+cora      cosN  0% +0.01  5% +0.33  10% -0.69  15% -0.84  20% -1.00  25% -2.03   | 20%: -1.00 [-2.57, +0.58] p=0.1965 wins 6/15   tuned norms ['degree', 'node']
+cora        0% cos_degree 81.69  cos_node 81.91  cosB_degree 81.64  cosB_node 81.61  cosN_degree 81.49  cosN_node 81.50
+cora       20% cos_degree 58.61  cos_node 54.99  cosB_degree 59.15  cosB_node 57.49  cosN_degree 57.20  cosN_node 56.20
+citeseer  cos   0% +0.53  5% -0.97  10% -2.00  15% -2.88  20% -3.34  25% -3.73   | 20%: -3.34 [-4.30, -2.38] p=0.0000 wins 1/15   tuned norms ['degree']
+citeseer  cosB  0% -0.18  5% +0.09  10% +0.38  15% +0.38  20% +0.39  25% +0.24   | 20%: +0.39 [-1.64, +2.42] p=0.6871 wins 6/15   tuned norms ['degree']
+citeseer  cosN  0% -0.03  5% -1.14  10% -1.17  15% -2.05  20% -2.75  25% -3.04   | 20%: -2.75 [-5.02, -0.49] p=0.0207 wins 3/15   tuned norms ['degree']
+citeseer    0% cos_degree 74.78  cos_node 75.31  cosB_degree 75.55  cosB_node 75.37  cosN_degree 75.49  cosN_node 75.46
+citeseer   20% cos_degree 70.64  cos_node 67.30  cosB_degree 67.77  cosB_node 68.16  cosN_degree 71.06  cosN_node 68.31
+
+## Checks
+largest |rerun - saved| test accuracy: {'oDeg': 0.00145, 'cos': 0.0, 'cosB': 0.00629, 'cosN': 0.01886}
+largest |oNode - oRemoved| test accuracy (same model, summation order only): 0.44 points
+hash c9a8975a4b13203f
