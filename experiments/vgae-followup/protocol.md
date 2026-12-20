@@ -1154,3 +1154,27 @@ The oracle's remaining gap to clean has two possible sources:
 - If S is a bottleneck, a label-free arm with node normalisation becomes a candidate for a new pre-registered amendment, with the clean guardrail and an adaptive attack.
 - If not, the dilution hypothesis is dropped, and the oracle gap is reported as the residual R, descriptively.
 - No reading here is a robustness claim. The oracle uses the attack's own records.
+
+## Diagnostic D4: how much of the weighting gain comes from the order, written 2026-12-20 before any run
+
+**Why.** D3 showed that the oracle's exact zeros gain a lot from node normalisation, while the label-free weights do not. cosN ranks inserted edges almost perfectly (AUC 0.996), but the layer reads weight values, not ranks. D4 measures how much of cosN's gain over plain SAGE (+8.7 points on Cora at 20%) depends on which edge gets which weight. It does this by destroying that order on purpose while keeping the weight values.
+
+**Learner decisions.** Run both controls the learner proposed: shuffles, and a graded loss of order using noise (a dose-response). No prediction was recorded before the run.
+
+**Design.** `shuffle_check.py`, descriptive only. Same 30 Amendment 16 Metattack graphs as D3 (Cora and Citeseer), at budgets 0 and 20%: 60 CPU jobs. Arms cosN and cos (text references), each with its tuned settings and normalisation, as in D3. Their scores use D3's seeds, so the unshuffled arm must reproduce D3 exactly.
+- **real:** the weights as computed.
+- **within-node shuffle:** each node's incoming weights are permuted among its own incoming edges. Each node's weight total, and so its degree mass, is unchanged; only which neighbour gets which weight changes. This breaks the symmetry w(u,v) = w(v,u).
+- **global shuffle:** the weights of undirected edges are permuted across the graph, so the set of values is kept while the order and the per-node totals are destroyed.
+- **dose-response:** key = rank of the weight / number of edges + sigma × Normal(0, 1), on undirected edges. The original sorted weight values are dealt out in key order. sigma = 0 is the real order; larger sigma moves towards the global shuffle. sigma ∈ {0.02, 0.05, 0.1, 0.2, 0.5}.
+- **Repeats:** each random control is run 3 times per graph (seeds 52_000_000 onwards) and averaged per graph before pairing.
+
+**Readings (per dataset and arm, at 20%; paired over 15 graphs; descriptive, no test family).**
+- O = real − within-node: the value of the order inside each node's average.
+- M = within-node − global: the value of the per-node totals (mass) the weights produce.
+- U = global − plain: what weights carrying no edge information do.
+- The dose-response table gives the mean AUC (weights, real vs inserted) and accuracy for each sigma.
+  - Fixed reading: detection quality still pays near the top if real − (sigma = 0.02) ≥ +1 point with a 95% CI lower bound > 0.
+  - Otherwise it is flat near the top, and the remaining loss is downstream of the ranking.
+- Budget 0 rows show what the same controls cost on the clean graph.
+
+No reading is a robustness claim, and none changes a pre-registered verdict.
