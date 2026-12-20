@@ -1,0 +1,51 @@
+/home/lam23005/stem-llm/STEM-GNN/scripts/llm_stem/run.py:30: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn import PRBCDAttack
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:438: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:623: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+## Family N (Amendment 20): 6 tests, one Holm adjustment (points), test accuracy at 20%. M = original Metattack, B = barred from training nodes. hash 513f513c4fa7c976
+N1 cora      cosN - cos [M] +0.33 [-0.93, +1.60] p=0.5824 wins 8/15 holm=1.0000 -> INCONCLUSIVE   [clean -0.22, lo -0.64: MET]
+N1 citeseer  cosN - cos [M] +0.42 [-1.92, +2.76] p=0.7075 wins 10/15 holm=1.0000 -> INCONCLUSIVE   [clean +0.71, lo +0.21: MET]
+N2 cora      cosN - cosB [M] -1.13 [-2.51, +0.26] p=0.1028 wins 2/15 holm=0.5140 -> AGAINST   [clean -0.09, lo -0.44: MET]
+N2 citeseer  cosN - cosB [M] +3.29 [+1.77, +4.81] p=0.0004 wins 13/15 holm=0.0023 -> SUPPORTED   [clean -0.06, lo -0.23: MET]
+N3 cora      cosN - cos [B] -0.03 [-0.63, +0.57] p=0.9100 wins 7/15 holm=1.0000 -> AGAINST   [clean -0.22, lo -0.64: MET]
+N3 citeseer  cosN - cos [B] +0.41 [-0.37, +1.18] p=0.2823 wins 10/15 holm=1.0000 -> INCONCLUSIVE   [clean +0.71, lo +0.21: MET]
+
+## Pre-registered readings
+The prior helps against Metattack (N1): NOT ESTABLISHED
+The prior improves the Bayesian weight (N2): NOT ESTABLISHED
+The prior survives the attacker who knows it (N3, this barred strategy only): NOT ESTABLISHED
+Attack disarmed (plain within 2 points of clean under the barred attack): cora drop +4.10 -> not disarmed, citeseer drop +6.46 -> not disarmed
+Learner's prediction (cosN >= +1 over cos on Cora under the barred attack): mean -0.03 -> WRONG
+
+## Descriptive: differences by split (mean points; seeds share 3 splits)
+N1 cora      s0 +0.71  s1 -2.20  s2 +2.49
+N1 citeseer  s0 -4.65  s1 +3.27  s2 +2.63
+N2 cora      s0 +0.92  s1 -1.32  s2 -2.98
+N2 citeseer  s0 +0.09  s1 +4.82  s2 +4.96
+N3 cora      s0 -1.06  s1 -0.28  s2 +1.25
+N3 citeseer  s0 -0.35  s1 +1.47  s2 +0.09
+
+## Descriptive: mean test accuracy (%): clean / original Metattack 20% / barred 20%
+cora      plain 81.78/48.60/77.68  cos 81.73/57.01/80.05  cosB 81.61/58.47/80.08  cosN 81.52/57.34/80.02  oracle   -  /63.63/81.83  mlp 69.76
+citeseer  plain 75.89/47.69/69.44  cos 74.78/70.64/74.19  cosB 75.55/67.77/74.47  cosN 75.49/71.06/74.60  oracle   -  /74.28/75.66  mlp 68.24
+
+## Descriptive: other differences (points, unadjusted)
+cosN - plain [M] cora      +8.74 [+6.62, +10.86] p=0.0000 wins 15/15
+cosN - plain [M] citeseer  +23.37 [+19.11, +27.64] p=0.0000 wins 15/15
+cosN - plain [B] cora      +2.34 [+1.51, +3.17] p=0.0000 wins 14/15
+cosN - plain [B] citeseer  +5.16 [+4.39, +5.93] p=0.0000 wins 15/15
+cosN - cosB [B] cora      -0.06 [-0.55, +0.43] p=0.7926 wins 6/15
+cosN - cosB [B] citeseer  +0.13 [-0.14, +0.39] p=0.3219 wins 10/15
+cos - plain [B] cora      +2.37 [+1.80, +2.95] p=0.0000 wins 15/15
+cos - plain [B] citeseer  +4.76 [+3.73, +5.79] p=0.0000 wins 15/15
+
+## Descriptive: detection at 20% (mean over graphs). shares = fitted real share per group (0/1/2 training endpoints)
+cora      [M] inserted 1000 by group [12.3, 947.3, 40.2] of edges [4733.0, 1430.0, 59.0]  cosN shares [np.float64(0.983), np.float64(0.264), np.float64(0.299)] cosB share 0.772  cos auc 0.966 kept 0.181  cosB auc 0.966 kept 0.181  cosN auc 0.996 kept 0.010
+cora      [B] inserted 1054 by group [1054.3, 0.0, 0.0] of edges [5773.0, 538.0, 19.0]  cosN shares [np.float64(0.735), np.float64(0.966), np.float64(0.891)] cosB share 0.754  cos auc 0.972 kept 0.156  cosB auc 0.972 kept 0.156  cosN auc 0.974 kept 0.145
+citeseer  [M] inserted 841 by group [14.5, 812.6, 13.9] of edges [3943.0, 1101.0, 18.0]  cosN shares [np.float64(0.982), np.float64(0.224), np.float64(0.234)] cosB share 0.790  cos auc 0.984 kept 0.076  cosB auc 0.984 kept 0.076  cosN auc 0.999 kept 0.003
+citeseer  [B] inserted 833 by group [832.5, 0.0, 0.0] of edges [4749.0, 292.0, 4.0]  cosN shares [np.float64(0.778), np.float64(0.992), np.float64(0.796)] cosB share 0.791  cos auc 0.985 kept 0.071  cosB auc 0.985 kept 0.071  cosN auc 0.986 kept 0.066
+
+## Reproduction: largest |refit cosB - saved Amendment 16 cosB| test accuracy over Part M: 0.00000
+hash 513f513c4fa7c976

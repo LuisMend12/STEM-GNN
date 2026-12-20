@@ -1,0 +1,56 @@
+/home/lam23005/stem-llm/STEM-GNN/scripts/llm_stem/run.py:30: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn import PRBCDAttack
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:438: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:623: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+## Family W (Amendment 19): 4 tests, one Holm adjustment (points). Tuned cosine minus Amendment 13 cosine, weight-aware evasion at 20%, worst-node accuracy over the union of all five arms' attacks. hash 2b9ab630c088572b
+W1 cora      cosT_optuna - cos    +4.76 [+3.32, +6.20] p=0.0000 wins 15/15 holm=0.0000 -> INCONCLUSIVE   [clean -1.79, lo -2.81: NOT MET]
+W1 citeseer  cosT_optuna - cos    +2.76 [+1.70, +3.82] p=0.0001 wins 13/15 holm=0.0001 -> SUPPORTED   [clean -0.51, lo -0.98: MET]
+W2 cora      cosT_hyperopt - cos  +4.88 [+4.08, +5.68] p=0.0000 wins 15/15 holm=0.0000 -> INCONCLUSIVE   [clean -1.89, lo -2.64: NOT MET]
+W2 citeseer  cosT_hyperopt - cos  -0.74 [-3.32, +1.85] p=0.5520 wins 8/15 holm=0.5520 -> INCONCLUSIVE   [clean -0.13, lo -0.64: MET]
+
+## Pre-registered readings
+Tuned cosine's gain survives the weight-aware attack (cosT_optuna): NOT ESTABLISHED
+Tuned cosine's gain survives the weight-aware attack (cosT_hyperopt): NOT ESTABLISHED
+Learner's prediction (recorded before the run): on Cora tuned cosine stays >= +1 point ahead of cos (worst-node mean): cosT_optuna HELD (+4.76), cosT_hyperopt HELD (+4.88)
+
+## Descriptive: mean (%) clean / worst-node over the union / worst-node over own attacks / worst-node over Amendment 16's union
+cora      plain 81.92/35.54/42.96/38.23  cos 81.76/38.62/49.04/43.01  cosB 81.85/36.60/49.05/39.86  cosT_optuna 79.97/43.38/49.09/53.72  cosT_hyperopt 79.87/43.50/49.50/53.55
+citeseer  plain 75.90/37.93/45.47/39.41  cos 74.96/46.86/54.72/49.57  cosB 75.64/39.91/47.00/41.76  cosT_optuna 74.45/49.62/55.72/53.22  cosT_hyperopt 74.83/46.12/58.70/49.51
+
+## Descriptive: other differences (points, unadjusted)
+cosT_optuna - plain          worst     cora      +7.85 [+6.88, +8.81] p=0.0000 wins 15/15
+cosT_optuna - plain          worst     citeseer  +11.69 [+10.36, +13.02] p=0.0000 wins 15/15
+cosT_hyperopt - plain        worst     cora      +7.96 [+7.31, +8.61] p=0.0000 wins 15/15
+cosT_hyperopt - plain        worst     citeseer  +8.19 [+6.45, +9.94] p=0.0000 wins 15/15
+cosT_optuna - cos            worst_own cora      +0.05 [-2.38, +2.48] p=0.9665 wins 10/15
+cosT_optuna - cos            worst_own citeseer  +1.00 [-0.52, +2.51] p=0.1807 wins 9/15
+cosT_hyperopt - cos          worst_own cora      +0.46 [-2.08, +2.99] p=0.7045 wins 10/15
+cosT_hyperopt - cos          worst_own citeseer  +3.98 [+2.72, +5.23] p=0.0000 wins 15/15
+cosT_optuna - cosB           worst     cora      +6.79 [+5.97, +7.60] p=0.0000 wins 15/15
+cosT_optuna - cosB           worst     citeseer  +9.70 [+8.51, +10.90] p=0.0000 wins 15/15
+cosT_hyperopt - cosB         worst     cora      +6.90 [+6.09, +7.71] p=0.0000 wins 15/15
+cosT_hyperopt - cosB         worst     citeseer  +6.21 [+3.99, +8.42] p=0.0000 wins 15/15
+cosT_optuna - cosT_hyperopt  worst     cora      -0.12 [-1.47, +1.24] p=0.8565 wins 7/15
+cosT_optuna - cosT_hyperopt  worst     citeseer  +3.50 [+1.73, +5.26] p=0.0008 wins 13/15
+
+## Descriptive: W differences by split (mean points per split; seeds share splits)
+W1 cora      s0 +2.97  s1 +3.17  s2 +8.14
+W1 citeseer  s0 +0.47  s1 +3.80  s2 +4.02
+W2 cora      s0 +3.07  s1 +6.01  s2 +5.56
+W2 citeseer  s0 -6.63  s1 +0.45  s2 +3.97
+
+## Descriptive: mean accuracy (%) of each arm on its own attack graphs
+cora      plain          prbcd_lr1 56.70  prbcd_lr10 55.37  prbcd_tanh 56.68  greedy 59.84
+cora      cos            prbcd_lr1 59.50  prbcd_lr10 61.01  prbcd_tanh 59.73  greedy 62.96
+cora      cosB           prbcd_lr1 57.61  prbcd_lr10 56.28  prbcd_tanh 59.85  greedy 62.06
+cora      cosT_optuna    prbcd_lr1 59.84  prbcd_lr10 59.93  prbcd_tanh 56.97  greedy 65.38
+cora      cosT_hyperopt  prbcd_lr1 60.67  prbcd_lr10 61.12  prbcd_tanh 56.75  greedy 65.95
+citeseer  plain          prbcd_lr1 59.91  prbcd_lr10 58.37  prbcd_tanh 55.44  greedy 59.31
+citeseer  cos            prbcd_lr1 63.80  prbcd_lr10 64.41  prbcd_tanh 58.25  greedy 67.70
+citeseer  cosB           prbcd_lr1 59.92  prbcd_lr10 59.79  prbcd_tanh 55.62  greedy 60.85
+citeseer  cosT_optuna    prbcd_lr1 65.02  prbcd_lr10 64.86  prbcd_tanh 58.81  greedy 68.47
+citeseer  cosT_hyperopt  prbcd_lr1 65.62  prbcd_lr10 67.23  prbcd_tanh 65.41  greedy 65.62
+
+## Reproduction: clean and validation accuracy of plain/cos/cosB equal Amendment 16 in every job (checked in the job); largest gap on Amendment 16's own attack graphs 2.42 points (jobs with any gap: 29/30)
