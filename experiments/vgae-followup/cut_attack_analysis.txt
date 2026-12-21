@@ -1,0 +1,40 @@
+/home/lam23005/stem-llm/STEM-GNN/scripts/llm_stem/run.py:30: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+## Diagnostic D8: a Metattack that knows the cutoff, 20% (points, paired over 15 graphs). hash 68e30a0e207668b7
+
+cora: mean test accuracy (%)
+  arm          ordinary  cut-aware   ordinary - cut-aware
+  plain           48.60      51.45   -2.85 [-5.08, -0.63] p=0.0157 wins 4/15
+  oNode           76.51      73.91   +2.60 [+0.64, +4.56] p=0.0129 wins 11/15
+  cosN_tuned      57.34      55.58   +1.76 [+0.57, +2.95] p=0.0067 wins 10/15
+  cosN_cut        76.68      56.38   +20.30 [+16.72, +23.88] p=0.0000 wins 15/15
+  cosB_cut        74.90      51.92   +22.98 [+20.90, +25.06] p=0.0000 wins 15/15
+  match_cosN      74.03      53.20   +20.83 [+18.40, +23.25] p=0.0000 wins 15/15
+  q25             75.82      71.31   +4.52 [+2.48, +6.56] p=0.0003 wins 15/15
+  ordinary : inserted   1000  deleted    56  inserted surviving the cut 0.023  real kept 0.970  cut   1134
+  cut-aware: inserted    988  deleted    68  inserted surviving the cut 0.681  real kept 0.993  cut    350
+  attacker: min P at insertion 0.500; flips at training nodes 983; eligible pair share (first refit) 0.956; earlier insertions still passing at the last refit 0.722
+  Delta = cosN cut ordinary - cut-aware +20.30 [+16.72, +23.88] p=0.0000 wins 15/15 -> COLLAPSES
+  cut's gain over plain on the cut-aware graph +4.93 [+2.34, +7.51] p=0.0011 wins 14/15
+
+citeseer: mean test accuracy (%)
+  arm          ordinary  cut-aware   ordinary - cut-aware
+  plain           47.69      56.87   -9.18 [-11.74, -6.63] p=0.0000 wins 0/15
+  oNode           75.75      74.82   +0.94 [+0.38, +1.50] p=0.0030 wins 11/15
+  cosN_tuned      71.06      60.95   +10.11 [+6.92, +13.30] p=0.0000 wins 15/15
+  cosN_cut        74.94      58.05   +16.88 [+15.10, +18.67] p=0.0000 wins 15/15
+  cosB_cut        73.81      55.93   +17.89 [+15.58, +20.20] p=0.0000 wins 15/15
+  match_cosN      74.02      57.67   +16.35 [+14.41, +18.29] p=0.0000 wins 15/15
+  q25             74.05      72.45   +1.60 [+0.76, +2.43] p=0.0011 wins 14/15
+  ordinary : inserted    841  deleted     4  inserted surviving the cut 0.017  real kept 0.981  cut    907
+  cut-aware: inserted    821  deleted    24  inserted surviving the cut 0.809  real kept 0.997  cut    171
+  attacker: min P at insertion 0.500; flips at training nodes 759; eligible pair share (first refit) 0.604; earlier insertions still passing at the last refit 0.870
+  Delta = cosN cut ordinary - cut-aware +16.88 [+15.10, +18.67] p=0.0000 wins 15/15 -> COLLAPSES
+  cut's gain over plain on the cut-aware graph +1.18 [-1.11, +3.48] p=0.2867 wins 12/15
+
+## Pre-set reading (holds: upper CI < +2; collapses: mean > +10; drops: 2..10 with lower CI > 0)
+cora      COLLAPSES
+citeseer  COLLAPSES
+Learner's prediction (Cora holds): WRONG
+
+## Check: largest reproduction gaps on the ordinary graph {"cosN_cut_vs_d7": 0.0, "cosB_cut_vs_d7": 0.0, "plain_vs_a16": 0.0005}
+hash 68e30a0e207668b7

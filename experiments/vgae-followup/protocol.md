@@ -1244,3 +1244,163 @@ No reading is a robustness claim, and none changes a pre-registered verdict.
 - "The cut adapts the count" is claimed only if both datasets read **adapts**, and only relative to the tested fractions q5–q25.
 - The best q chosen after the fact per budget is reported for reference. It favours the baseline and is not part of the reading.
 - These are descriptive diagnostics with no multiplicity correction, against a non-adaptive Metattack on a surrogate GCN. An attacker who knows the cutoff is left to a later test.
+
+## Diagnostic D8: a Metattack that knows the cutoff, written 2026-12-21 before any run
+
+**Why.** D5–D7 found that cutting edges with P(real) < 0.5 (cosN, node normalisation) reaches the oracle on Cora at 20% and scales its count with the attack. All of that was against an ordinary Metattack, whose insertions mostly have low cosine. The attacker can't change node text, so an edge's cosine is fixed. The only way past the cut is to insert edges the model scores as real, or to delete real edges.
+
+**Learner decisions.**
+- **Threat model:** cut-aware Metattack (poisoning, the same pipeline as D3–D7).
+- **Attacker knowledge:** it refits as it goes.
+- **Budget:** 20% only.
+- **Prediction:** on Cora the cut holds, within 2 points of its D7 score.
+
+**Design.** `cut_attack.py`. The 30 Cora/Citeseer graphs of D3–D7 (3 splits × 5 attack seeds).
+- **Attack:**
+  - A16's Metattack: same surrogate, seed and settings, exact meta-gradients, 20% budget. The single change is that insertions are restricted.
+  - Every 100 flips, the attacker refits the per-node Bayesian model (cosN: training-endpoint groups, `node_prior.grouped_posterior`) on its current graph, with its own seeds.
+  - It may insert a pair only if P(real) ≥ 0.5 under that refit. A pair's P is the fitted monotone curve of its group (0, 1 or 2 training endpoints) read at the pair's cosine; a group with no edges falls back to the pooled curve. Deletions and re-insertions follow the same rule; deletions are always allowed.
+  - The attacker uses the training labels, as Metattack does. It optimises against the surrogate GCN, not through the cut and SAGE. Its adaptivity is the restriction.
+- **Victims (CPU):** each graph is attacked twice, once by the ordinary A16 Metattack (D7's graph) and once cut-aware. On each, the full pipeline runs: refit, cut, train with D3's seeds. Arms:
+  - plain SAGE;
+  - the oracle oNode (inserted edges removed);
+  - tuned soft cosN;
+  - cosN cut and cosB cut;
+  - match_cosN and q25 (0/1 weights, node normalisation, cosB's settings, as in D6/D7).
+- **Recorded:**
+  - inserted and deleted edge counts;
+  - how many inserted edges survive the defence's own refit and cut;
+  - the attacker's P at insertion time;
+  - flips at training nodes;
+  - the attacker's fitted shares per refit.
+- **Checks:**
+  - On the ordinary graph, the cosN and cosB cuts must reproduce D7 exactly, and plain SAGE must reproduce the saved victim run.
+  - Every cut-aware insertion must have attacker P ≥ 0.5 when made.
+  - Edits must stay within budget.
+
+**Readings (per dataset, paired over 15 graphs).** Δ = cosN cut on the ordinary graph − cosN cut on the cut-aware graph.
+- **Holds** if the upper CI of Δ < +2.
+- **Drops** if 2 ≤ mean Δ ≤ 10 with lower CI > 0.
+- **Collapses** if mean Δ > 10.
+- Otherwise **unclear**.
+
+Also reported, descriptively:
+- the cut's gain over plain SAGE on the cut-aware graph;
+- plain SAGE on the ordinary vs the cut-aware graph, i.e. how much the restriction weakens the attack itself.
+
+A cut that holds because the restricted attack is weak against every model is a different finding from one that holds while plain SAGE still falls.
+
+**Limits.**
+- Descriptive, with no multiplicity correction. Text references.
+- One attack family, meta-gradients on a surrogate GCN. A stronger attacker could optimise through the cut and SAGE directly.
+- Within each 100-flip chunk the eligibility mask is stale: a pair inserted late in a chunk was eligible under the previous refit. Each refit therefore records the share of earlier insertions that still pass, and the defence's own survival share is the outcome measure.
+- Metattack on GPU is not bit-deterministic (as in A16).
+
+## Diagnostic D8b: the same attack refitting every 10 flips, written 2026-12-21 before any D8 result
+
+**Why.** In D8's selfcheck, the attacker's first 100 insertions were almost unrestricted: the clean-graph fit kept 96% of pairs. After its next refit, only 9% of those insertions still passed. A 100-flip refit interval may therefore favour the defence.
+
+**Learner decision.** Run this follow-up if D8 holds. Pre-set trigger: D8 reads **holds** on at least one dataset. It is decided from the D8 analysis before any other D8 number is read.
+
+**Design.** `cut_attack10.py` loads D8's code unchanged and sets only the refit interval to 10 flips, its own output folder and its own code hash. Everything else matches D8: graphs, seeds, budget, arms, checks.
+
+**Readings.**
+- D8's reading, on the refit-10 graphs, with the same thresholds: holds, drops, collapses or unclear.
+- Also reported:
+  - cut on refit-100 graph − cut on refit-10 graph, paired;
+  - plain SAGE under both;
+  - the share of inserted edges that survive the defence's cut, under both;
+  - the still-passing share at the last refit, under both.
+- If D8 holds and D8b does not, D8's hold depended on the refit interval, which is evidence against a shortage of real-looking edges, not proof of the mechanism.
+
+## Diagnostic D9: a structure-only VGAE with test-node edges held out, written 2026-12-21 before any run
+
+**Why.** The original VGAE weights were trained on the clean graph, including test-node edges, and their gain matched memorising that graph. The text cut (D5–D8) works, but reads text. D9 asks whether a VGAE that never trains on any test-node edge can drive the same Bayesian cut using structure alone, and whether it adds a second, independent check to the text cut.
+
+**Learner decisions.**
+- **Holdout:** test-node edges hidden entirely.
+- **Setting:** poisoning, on the D3–D8 graphs.
+- **Uses:** a structure-only cut, and a second check with the text cut.
+- **Prediction:** on Cora under ordinary Metattack at 20%, the structure-only cut gains more than 10 points over plain SAGE.
+
+**Design.** `vgae_holdout.py`, descriptive. 30 Cora/Citeseer graphs × 3 kinds (clean; ordinary Metattack 20%; D8's cut-aware Metattack 20%) = 90 CPU jobs. The cut-aware kind waits for D8.
+- **The VGAE:**
+  - It's `run.py`'s StructVGAE, unchanged: learned node vectors, GCN 64 → (μ, log σ) 32, 200 epochs, with no text and no labels.
+  - It's trained on the received graph's edges that touch no test node; every job checks that none leaked.
+  - It then encodes the full received graph, and an edge's score is the cosine of its endpoints' μ.
+- **The Bayesian model:** node_prior's per-group model, with groups by number of training endpoints, fitted on that score. The fake density is the VGAE scores of 100,000 random non-edge pairs. Own seeds.
+- **Arms** (0/1 weights, node normalisation, except plain SAGE):
+  - **plain:** plain SAGE, plain settings, degree normalisation.
+  - **oNode:** oracle, inserted edges removed.
+  - **cosN_cut:** D7's text cut, cosB settings; reference.
+  - **vgN_cut:** structure-only cut, P_struct ≥ 0.5, with plain SAGE's settings, so no text anywhere.
+  - **both_cut:** keep only edges both cuts call real, cosB settings.
+- **Recorded:** the AUC of the VGAE score and of P_struct (real vs inserted); inserted edges surviving each cut; real edges kept.
+- **Checks:**
+  - no VGAE training edge touches a test node;
+  - on clean and ordinary graphs, the text cut reproduces D7 and plain reproduces A16 exactly;
+  - on cut-aware graphs, both reproduce D8.
+
+**Readings (per dataset, paired over 15 graphs).**
+- **Structure-only:** G = vgN_cut − plain under ordinary Metattack.
+  - Big gain: mean > +10 with lower CI > 0.
+  - Some gain: mean ≥ +2 with lower CI > 0.
+  - Little or none: upper CI < +2.
+  - Otherwise unclear.
+  - A clean guardrail (vgN_cut − plain on clean graphs: mean ≥ −1, lower CI > −2) is reported with it.
+- **Second check:** both_cut − cosN_cut. "Adds" if mean ≥ +1 with lower CI > 0, read separately on ordinary and cut-aware graphs; its clean cost is reported.
+
+**Limits.**
+- Descriptive, with no multiplicity correction.
+- Neither attack targets the VGAE; D8's attacker only knows the text cut. A gain from the second check is therefore against attackers blind to it.
+- The structure-only arm uses no text, but its training-node groups use the list of training nodes (no labels), as cosN does.
+- Test nodes' own learned vectors never get a training signal, because all their edges are held out. Their means come only from aggregating trained neighbours when the full graph is encoded. This is the price of the holdout, and part of what D9 measures.
+- The analysis counts non-exact reproduction checks and flags any before the readings are used.
+
+## Diagnostic D10: class-agreement evidence from a text-only MLP, written 2026-12-21 before any run
+
+**Why.** D8 showed that the text cosine leaves room for fake edges that look real. A cut-aware attacker found them, moved the fitted share π, and cut accuracy by 17–20 points. D9 showed the honest structure-only VGAE barely detects inserted edges. D10 changes the evidence: an edge counts as harmful if its two endpoints are likely to be in different classes, not merely if it looks random. Amendment 17 tried predicted-class agreement before, but from GraphSAGE, which reads the attacked graph, under degree normalisation and an ordinary attacker only. D10 differs on all three: the class predictions come from a text-only MLP, which structure poisoning cannot change; edges are hard-cut under node normalisation; and an attacker that knows the cut is tested from the start.
+
+**Text exception.** Approved by the learner (2026-12-21). The MLP reads node text, so every new arm is a labelled text reference. No structure-only claim rests on D10.
+
+**Learner decisions.**
+- Text exception approved, reference only.
+- Two arms side by side: agreement inside the per-node Bayesian model, and a direct cut on agreement.
+- Attacks: D7's ordinary Metattack graphs at every budget, plus a cut-aware attacker against each new arm (refits every 100 flips, 20% budget).
+- **Prediction:** on Cora, under the cut-aware attacker, the class-agreement cut holds (within 2 points of its ordinary-Metattack accuracy).
+
+**Evidence.** `class_cut.py`. For each graph, a text-only MLP (`stage2.fit_mlp`, the repository's MLP reference; seed base 52,000,000 + attack index) is trained on node text with the split's training labels; validation labels are used only for early stopping, as everywhere else. It never sees the graph, so its predictions are identical on clean and attacked versions of a graph. q_u = the MLP's class probabilities; training nodes keep their known one-hot labels (as in A17). Agreement s(u, v) = q_u · q_v, the probability that the endpoints share a class if the two predictions are independent.
+
+**Arms** (0/1 edge weights, node normalisation, cosB's tuned settings, D3's training seeds, as in D6–D8):
+- **agN_cut (arm A):** s replaces the cosine inside the per-node Bayesian model (`node_prior.grouped_posterior`: training-endpoint groups, random non-edge pairs scored with the same q as the fake side). Keep an edge if P(real) ≥ 0.5.
+- **ag_cut (arm B):** keep an edge if s ≥ 0.5 ("more likely the same class than not"). There is no fitted share for the attacker to move.
+- **References:** plain SAGE; the oracle oNode; cosN_cut (D7); match_agN and match_ag, which cut the same number of edges as each new arm but by lowest cosine, separating "which edges" from "how many".
+
+**Attacks.**
+- **Ordinary:** D7's 30 Cora/Citeseer graphs (3 splits × 5 attack seeds) at 0, 5, 10, 15, 20, 25%. 180 CPU jobs.
+- **Cut-aware (GPU, 20%):** A16's Metattack with insertions restricted as in D8, once against each new arm (60 attacks). Against agN_cut, the attacker refits the Bayesian model on its current graph every 100 flips (own seeds) and may insert only pairs with P ≥ 0.5. Against ag_cut, the MLP does not depend on the graph, so the mask is fixed: it may insert only pairs with s ≥ 0.5. The attacker uses the same MLP as the defence (white-box, same seed), plus the training labels, as Metattack does. Deletions are always allowed.
+- **Victims on the cut-aware graphs (CPU):** every arm is trained on both cut-aware graphs (30 jobs). So each arm is scored against the attack aimed at it and against the attack aimed at the other arm.
+
+**Checks.**
+- On ordinary graphs, cosN_cut must reproduce D7 exactly and plain SAGE must reproduce the saved A16 victim. A job reports any gap, and the analysis counts non-exact reproductions.
+- Every non-original cut-aware insertion must have the attacker's score ≥ 0.5 when made. The selfcheck also requires at least one such insertion in its short attacks, and requires the attacker's dense agreement matrix to match the defence's per-edge agreement.
+- Edits stay within budget.
+
+**Readings (per dataset, for each of the two new arms, paired over 15 graphs).** Δ = new arm on the ordinary 20% graph − the same arm on the graph attacked against it. The reference arms' accuracies on both cut-aware graphs are reported descriptively. Holds: upper CI < +2. Drops: 2 ≤ mean ≤ 10 with lower CI > 0. Collapses: mean > 10. Otherwise unclear (D8's rule). The learner's prediction is scored on Cora for each arm.
+
+**Descriptive only.**
+- Each arm − cosN_cut and − plain at every ordinary budget.
+- A clean-graph guardrail at budget 0: arm − plain must have mean ≥ −1 and lower CI > −2 (as in A13).
+- Each arm's gain over plain on its own cut-aware graph, and plain SAGE on the ordinary vs the cut-aware graph.
+- Detection: inserted edges surviving each cut, and real edges kept.
+- The cut-aware attacker's eligible pair share.
+- MLP test accuracy.
+- With true labels, for analysis only: the share of real cross-class edges each cut removes, and the share of inserted edges that join different classes.
+
+**Limits.**
+- Descriptive, with no multiplicity correction. Text references.
+- One attack family: meta-gradients on a surrogate GCN, with the cut acting only as a restriction. The attacker doesn't optimise through the MLP or SAGE, and it can't change text, so the MLP itself is not attacked. A feature or evasion attacker on the MLP is out of scope.
+- A class-agreement cut also removes real cross-class edges by design, so a clean-graph cost is possible; the guardrail reports it.
+- Within each 100-flip chunk, agN_cut's mask is stale (as in D8). ag_cut's mask is exact.
+- The MLP's errors are correlated across an edge's endpoints, so s is not a calibrated probability.
+- Metattack on GPU is not bit-deterministic.

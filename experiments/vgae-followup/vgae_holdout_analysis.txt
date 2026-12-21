@@ -1,0 +1,39 @@
+/home/lam23005/stem-llm/STEM-GNN/scripts/llm_stem/run.py:30: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+## Diagnostic D9: structure-only VGAE, test-node edges held out, as a Bayesian cut (points, paired over 15 graphs). hash 98047deb837db838
+
+cora: mean test accuracy (%)
+  arm         clean  Metattack  cut-aware
+  plain       81.78      48.60      51.45
+  oNode       81.78      76.51      73.91
+  cosN_cut    81.54      76.68      56.44
+  vgN_cut     80.98      48.65      51.70
+  both_cut    80.86      76.32      56.24
+  meta  detection: VGAE score AUC 0.594, P AUC 0.632; inserted surviving vgN cut 0.925, both 0.022; real kept by vgN 0.948
+  aware detection: VGAE score AUC 0.576, P AUC 0.596; inserted surviving vgN cut 0.920, both 0.622; real kept by vgN 0.938
+  structure-only: vgN_cut - plain, Metattack +0.05 [-0.60, +0.71] p=0.8598 wins 8/15 -> LITTLE OR NONE; clean -0.81 [-1.29, -0.32] p=0.0030 wins 2/15
+  second check, meta: both_cut - cosN_cut -0.36 [-0.91, +0.19] p=0.1859 wins 5/15 -> DOES NOT ADD
+  second check, aware: both_cut - cosN_cut -0.20 [-0.98, +0.58] p=0.5919 wins 8/15 -> DOES NOT ADD
+  second check, clean cost: both_cut - cosN_cut -0.68 [-1.09, -0.28] p=0.0028 wins 2/15
+
+citeseer: mean test accuracy (%)
+  arm         clean  Metattack  cut-aware
+  plain       75.89      47.69      56.87
+  oNode       75.89      75.75      74.82
+  cosN_cut    75.53      74.94      58.05
+  vgN_cut     75.59      47.80      56.43
+  both_cut    75.10      74.47      58.24
+  meta  detection: VGAE score AUC 0.662, P AUC 0.746; inserted surviving vgN cut 0.876, both 0.016; real kept by vgN 0.961
+  aware detection: VGAE score AUC 0.654, P AUC 0.728; inserted surviving vgN cut 0.851, both 0.685; real kept by vgN 0.959
+  structure-only: vgN_cut - plain, Metattack +0.12 [-0.56, +0.80] p=0.7183 wins 10/15 -> LITTLE OR NONE; clean -0.30 [-0.61, -0.00] p=0.0487 wins 3/15
+  second check, meta: both_cut - cosN_cut -0.47 [-1.08, +0.15] p=0.1288 wins 6/15 -> DOES NOT ADD
+  second check, aware: both_cut - cosN_cut +0.19 [-0.59, +0.97] p=0.6113 wins 8/15 -> DOES NOT ADD
+  second check, clean cost: both_cut - cosN_cut -0.43 [-0.63, -0.23] p=0.0004 wins 1/15
+
+## Pre-set reading (structure-only cut vs plain SAGE under ordinary Metattack 20%)
+cora      LITTLE OR NONE
+citeseer  LITTLE OR NONE
+Learner's prediction (Cora big gain, over +10): WRONG
+
+## Check: largest reproduction gaps {"clean:plain_vs_a16": 0.0, "clean:cosN_cut_vs_saved": 0.0, "meta:plain_vs_a16": 0.0005, "meta:cosN_cut_vs_saved": 0.0, "aware:plain_vs_a16": 0.0, "aware:cosN_cut_vs_saved": 0.0092}
+non-exact reproduction checks: 2 of 180 -- INSPECT BEFORE READING
+hash 98047deb837db838

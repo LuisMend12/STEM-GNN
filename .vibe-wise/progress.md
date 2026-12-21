@@ -347,3 +347,81 @@ Pre-set reading MIXED on both datasets; "Bayesian adds over a plain cosine cutof
   - cosN beats match_cosN at the same count (Cora 5–20%, every attacked Citeseer budget), consistent with the training-node prior choosing better edges.
 - **Codex:** NO-GO on wording only (claims 5–7); fixed.
 - **Learner prediction:** not given before the results.
+
+## 2026-12-21 Diagnostic D8 plan: a Metattack that knows the cutoff
+- **Learner decisions:**
+  - threat model: cut-aware Metattack (poisoning, the D3–D7 pipeline);
+  - attacker knowledge: refits the per-node Bayesian model every 100 flips and inserts only pairs with P(real) ≥ 0.5;
+  - budget: 20% only.
+- **Learner prediction:** on Cora the cut holds, within 2 points of its D7 score (76.68).
+- **Design:**
+  - `cut_attack.py`: 30 GPU attacks (A16's surrogate and seeds; insertions restricted, deletions free).
+  - 30 CPU victim jobs, each running the full pipeline on both the ordinary and the cut-aware graph.
+  - Arms: plain, oNode, tuned cosN, cosN/cosB cut, match_cosN, q25.
+- **Reading:** Δ = cut on ordinary − cut on cut-aware. Holds if the upper CI < +2; collapses if mean > +10; drops if 2–10 with lower CI > 0.
+- **Codex NO-GO:**
+  - rejected the claim that Citeseer uses MetaApprox (`EXACT["citeseer"]` is True);
+  - stale masks within a chunk: kept the learner's 100-flip refit, added a still-passing share per refit and a protocol limit;
+  - other points noted.
+- **Submitted:** selfcheck 35610098 → attacks 35610099 → victims 35610100 → analysis 35610101.
+
+- **2026-12-21, D8b pre-registered:** if D8 reads holds on at least one dataset, rerun with the attacker refitting every 10 flips (`cut_attack10.py`, a wrapper; D8's code is unchanged). Codex: GO; softened one causal sentence.
+
+## 2026-12-21 Diagnostic D9 plan: a structure-only VGAE with test-node edges held out
+- **Learner decisions:**
+  - hide test-node edges entirely;
+  - poisoning, on the D3–D8 graphs;
+  - uses: a structure-only Bayesian cut, and a second check with the text cut.
+- **Learner prediction:** the structure-only cut gains more than +10 over plain SAGE on Cora under Metattack at 20%.
+- **Design:** `vgae_holdout.py`; 90 CPU jobs (30 graphs × clean / Metattack / cut-aware). The VGAE is run.py's StructVGAE, trained on the edges that touch no test node and encoded on the full received graph. Per-group Bayesian model on its score.
+- **Codex NO-GO:**
+  - rejected the clean-graph claim (`setup` with no flips is clean);
+  - added a reproduction-failure flag and a check that the VGAE module comes from run.py;
+  - noted the untrained test-node vectors as a limit.
+- **Submitted:** selfcheck 35610532 → jobs 35610533 (after D8's analysis) → analysis 35610534.
+
+## 2026-12-21 Diagnostic D8 results: the cut collapses under a cutoff-aware Metattack
+- **Run:** selfcheck passed (hash 68e30a0e207668b7); 30/30 attacks, 30/30 victims. The cuts reproduce D7 exactly on the ordinary graphs; plain SAGE differs from A16 by at most 0.05 points.
+- **Pre-set reading:** COLLAPSES on both datasets.
+  - Cora: Δ +20.30 [+16.72, +23.88]; cosN cut 76.68 → 56.38.
+  - Citeseer: Δ +16.88 [+15.10, +18.67]; 74.94 → 58.05.
+- **Learner prediction (Cora holds):** wrong. The D8b trigger was not met, so D8b was not run.
+- **Inserted edges surviving the defence's own cut:** 68% / 81%, against 2.3% / 1.7% under ordinary Metattack. The cut shrank from 1134 / 907 edges to 350 / 171 (the inference that insertions shifted the refit is an interpretation).
+- **The restricted attack is weaker against plain SAGE** (51.45 vs 48.60; 56.87 vs 47.69), yet the cut fell much further.
+- **The cut's remaining gain over plain:** Cora +4.93 [+2.34, +7.51]; Citeseer +1.18 n.s.
+- **q25 fixed fraction:** 71.31 / 72.45 on the cut-aware graphs. It wasn't the attack's target, so this is not a robustness claim.
+- **Staleness didn't save the defence:** 72% / 87% of earlier insertions still passed at the last refit.
+- **Codex:** GO; two claims softened to interpretations.
+- **D9 rerun (2026-12-21):** the first selfcheck failed before any result: the VGAE seed (49,000,000 + k) overflowed numpy's 2^32 limit through run.py's seed × 1009. Seed changed to 1,000,000 + k; the stuck jobs were cancelled and the chain resubmitted (selfcheck 35610602 → jobs 35610603 → analysis 35610604).
+
+## 2026-12-21 Diagnostic D9 results: the held-out structure-only VGAE barely detects inserted edges
+- **Run:** rerun selfcheck passed (hash 98047deb837db838); 90/90 jobs. 178/180 reproduction checks exact; the two gaps (0.05 and 0.92 points on single graphs) move a mean by at most 0.06 points.
+- **Pre-set reading:** LITTLE OR NONE on both datasets.
+  - Structure-only cut − plain under Metattack: Cora +0.05 [−0.60, +0.71], Citeseer +0.12 [−0.56, +0.80].
+  - Clean: −0.81 / −0.30 (guardrail met).
+- **Learner prediction (Cora over +10):** wrong.
+- **Detection:** score AUC 0.59 / 0.66; 92.5% / 87.6% of inserted edges survive the VGAE cut.
+- **Second check:** adds nothing. both − text cut is within about half a point, not significant (descriptive, not equivalence), and costs 0.68 / 0.43 points on clean graphs.
+- **Interpretation (Codex-flagged as interpretation):** a starved VGAE. Holding out every test-node edge left 6.8–8.9% of edges for training on the selfcheck graph, and test-node vectors are untrained.
+- **Codex:** GO, with wording qualifications.
+## 2026-12-21 Diagnostic D10 plan: class-agreement evidence from a text-only MLP
+- **Learner decisions:** work on class-aware similarity first; text exception approved (reference only); two arms side by side (agreement inside the per-node Bayesian model, cut at P ≥ 0.5, and a direct cut at agreement ≥ 0.5); attacks = D7's ordinary graphs at every budget plus a cut-aware attacker against each arm (20%, refits every 100 flips); prediction: on Cora the class-agreement cut holds (within 2 points).
+- **AI-chosen details:** the repository MLP (`stage2.fit_mlp`), training nodes one-hot as in A17, agreement s = q_u · q_v; the direct-cut threshold 0.5 ("more likely the same class than not"); matched-count cosine cuts as controls.
+- **How it differs from A17:** the predictions come from a text-only MLP (structure poisoning cannot change them), hard cut with node normalisation, and the attacker knows the cut.
+- **Codex NO-GO, fixes applied:** a selfcheck requiring at least one insertion in each short attack and dense/per-edge agreement to match; None filtering; non-exact reproductions listed; the protocol reading scoped to the two new arms. Rejected: "thresholds are in fractions" (`paired` multiplies by 100).
+- **Submitted:** hash b21ee655d0a0424c; selfcheck 35612286 → ordinary 35612287 (180) and attacks 35612288 (60) → victims 35612289 (30) → analysis 35612290.
+
+## 2026-12-21 Diagnostic D10 results: class agreement from a text-only MLP does not beat the cosine cut
+- **Run:** selfcheck passed (hash 24df10ce0c0f5223); 180 ordinary, 60 attacks and 30 victims done. 5 of 360 reproduction checks are not exact (largest 1.79 points on one graph). Their total is 2.75 points, so they move a dataset mean by at most about 0.18 points. The readings use the new arms.
+- **Pre-set readings:**
+  - Cora: agN_cut DROPS (+8.51 [+2.21, +14.82]); ag_cut DROPS (+5.59 [+3.77, +7.40]).
+  - Citeseer: agN_cut UNCLEAR (+3.76 [−2.47, +9.99]); ag_cut DROPS (+2.66 [+1.35, +3.96]).
+- **Learner prediction (Cora holds):** wrong for both arms. Neither arm collapsed as D8's cosine cut did.
+- **Ordinary Metattack:** both agreement cuts trail cosN_cut at every budget on both datasets, by about 3.8–10.9 points. Both fail the clean guardrail (−7.43 / −8.72 Cora, −4.21 / −5.32 Citeseer).
+- **Detection at 20%:**
+  - ag_cut keeps 22.5% / 28.9% of real edges and cuts 5031 / 3831 edges.
+  - agN_cut keeps 48% / 53% of real edges, and 45% of inserted edges survive it.
+  - MLP test accuracy: 70.0% / 68.6%.
+- **Cut-aware:** ag_cut ends at 65.00 / 68.17, slightly below plain on the same graphs (−2.37 / −1.46, n.s.). That attack is weak against plain (plain rises 18.8 / 22.0 points), because only 4.6% / 6.2% of pairs are eligible. agN_cut ends above plain on its own graph (+4.62 / +3.48).
+- **Codex fact-check:** GO after revisions. The causal readings ("blunt MLP", "robustness from ignoring the graph") are now interpretations, not established results, and the reproduction bound was corrected to 0.18.
+- **Consequence for the plan:** the cosine cut stays the candidate for tuning; neither agreement arm wins. D11 still tests all three cuts.
