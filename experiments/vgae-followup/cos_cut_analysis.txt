@@ -1,0 +1,45 @@
+/home/lam23005/stem-llm/STEM-GNN/scripts/llm_stem/run.py:30: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn import PRBCDAttack
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:438: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:623: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+## Diagnostic D6: plain cosine cutoff vs the Bayesian cut (0/1 weights, node normalisation; points, paired over 15 graphs). hash 991576023c833063
+
+cora: plain 20% 48.60
+  arm            20%  clean  cut edges  inserted share of cut  real kept   cosN_cut - arm (20%)
+  q5           51.71  80.81        311                  0.920      0.995   +24.97 [+22.32, +27.61] p=0.0000 wins 15/15
+  q10          58.16  80.11        622                  0.874      0.985   +18.52 [+16.41, +20.63] p=0.0000 wins 15/15
+  q15          69.56  79.36        933                  0.802      0.965   +7.12 [+4.90, +9.34] p=0.0000 wins 15/15
+  q20          75.15  78.58       1244                  0.704      0.929   +1.53 [-0.18, +3.23] p=0.0749 wins 10/15
+  q25          75.82  78.47       1555                  0.600      0.881   +0.86 [-0.28, +1.99] p=0.1281 wins 12/15
+  t0.1         53.79  81.47        424                  0.914      0.993   +22.89 [+20.51, +25.26] p=0.0000 wins 15/15
+  match_cosN   74.06  81.51       1134                  0.740      0.944   +2.62 [+0.85, +4.39] p=0.0068 wins 13/15
+  match_cosB   74.90  81.56       1244                  0.702      0.929   +1.78 [+0.13, +3.43] p=0.0368 wins 13/15
+  cosN_cut     76.68  81.54       1134                  0.861      0.970
+  cosB_cut     74.90  81.56       1244                  0.702      0.929   +1.78 [+0.13, +3.43] p=0.0368 wins 13/15
+  clean: cosN_cut - match_cosN +0.03 [-0.27, +0.33] p=0.8224 wins 6/15
+  overlap (Jaccard) of cut sets: cosN vs match_cosN 0.624; cosB vs match_cosB 1.000
+
+citeseer: plain 20% 47.69
+  arm            20%  clean  cut edges  inserted share of cut  real kept   cosN_cut - arm (20%)
+  q5           55.16  74.67        253                  0.981      0.999   +19.78 [+17.85, +21.72] p=0.0000 wins 15/15
+  q10          67.77  74.36        506                  0.955      0.995   +7.17 [+5.95, +8.38] p=0.0000 wins 15/15
+  q15          73.65  73.68        759                  0.897      0.982   +1.29 [+0.42, +2.15] p=0.0065 wins 13/15
+  q20          73.87  73.28       1012                  0.773      0.945   +1.07 [+0.41, +1.72] p=0.0035 wins 13/15
+  q25          74.05  72.82       1265                  0.644      0.893   +0.89 [+0.33, +1.46] p=0.0043 wins 11/15
+  t0.1         54.04  75.49        223                  0.995      1.000   +20.90 [+18.78, +23.03] p=0.0000 wins 15/15
+  match_cosN   74.02  75.53        907                  0.831      0.964   +0.92 [+0.37, +1.47] p=0.0030 wins 12/15
+  match_cosB   73.81  75.52        975                  0.793      0.952   +1.12 [+0.55, +1.70] p=0.0009 wins 14/15
+  cosN_cut     74.94  75.53        907                  0.911      0.981
+  cosB_cut     73.81  75.52        975                  0.793      0.952   +1.12 [+0.55, +1.70] p=0.0009 wins 14/15
+  clean: cosN_cut - match_cosN +0.00 [+0.00, +0.00] p=1.0000 wins 0/15
+  overlap (Jaccard) of cut sets: cosN vs match_cosN 0.772; cosB vs match_cosB 1.000
+
+## Pre-set reading (cosN cut vs match_cosN and every q cutoff; q chosen after the fact favours the baseline)
+cora      MIXED
+citeseer  MIXED
+The Bayesian model adds over a plain cosine cutoff: NOT ESTABLISHED
+
+## Check: largest |cut - D5| test accuracy: {'cosN': 0.0, 'cosB': 0.0}; match_cosB equals cosB's cut on 60/60 graphs
+hash 991576023c833063

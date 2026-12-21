@@ -1,0 +1,63 @@
+/home/lam23005/stem-llm/STEM-GNN/scripts/llm_stem/run.py:30: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn import PRBCDAttack
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:438: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:623: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+## Diagnostic D5: hard cut and trust mass (points; paired over 15 graphs; unadjusted, exploratory). hash d8391929c00ad639
+promising = 20% diff >= +2 with lower CI > 0, and clean diff mean >= -1 with lower CI > -2
+
+cora: plain 20% 48.60  oracle oDeg 63.64  oNode 76.51  oTrust 76.92  (clean oTrust 81.61)
+  cosB: tuned clean 81.61  20% 58.47
+    cut0.5_node   20% 74.90  vs tuned +16.43 [+14.03, +18.84] p=0.0000 wins 15/15   clean 81.56 (-0.05, lo -0.43)   PROMISING
+    cut0.5_deg    20% 63.49  vs tuned +5.02 [+2.73, +7.31] p=0.0003 wins 13/15   clean 81.63 (+0.02, lo -0.32)   PROMISING
+    cut0.9_node   20% 74.56  vs tuned +16.09 [+13.37, +18.82] p=0.0000 wins 15/15   clean 81.05 (-0.55, lo -0.90)   PROMISING
+    cut0.9_deg    20% 66.54  vs tuned +8.07 [+4.57, +11.57] p=0.0002 wins 14/15   clean 81.13 (-0.48, lo -0.76)   PROMISING
+    cutsoft_node  20% 75.95  vs tuned +17.49 [+15.49, +19.48] p=0.0000 wins 15/15   clean 81.65 (+0.05, lo -0.03)   PROMISING
+    trust0.5      20% 61.24  vs tuned +2.77 [+0.65, +4.89] p=0.0141 wins 11/15   clean 81.71 (+0.10, lo -0.40)   PROMISING
+    trust1.0      20% 63.71  vs tuned +5.24 [+2.57, +7.91] p=0.0009 wins 14/15   clean 81.42 (-0.19, lo -0.63)   PROMISING
+    trust2.0      20% 66.26  vs tuned +7.79 [+5.55, +10.04] p=0.0000 wins 15/15   clean 80.83 (-0.78, lo -1.44)   PROMISING
+    cut_trust     20% 75.76  vs tuned +17.29 [+15.10, +19.48] p=0.0000 wins 15/15   clean 81.32 (-0.28, lo -0.77)   PROMISING
+  cosN: tuned clean 81.52  20% 57.47
+    cut0.5_node   20% 76.68  vs tuned +19.21 [+16.27, +22.16] p=0.0000 wins 15/15   clean 81.54 (+0.03, lo -0.21)   PROMISING
+    cut0.5_deg    20% 65.44  vs tuned +7.97 [+3.95, +11.99] p=0.0008 wins 13/15   clean 81.24 (-0.28, lo -0.58)   PROMISING
+    cut0.9_node   20% 71.65  vs tuned +14.18 [+10.47, +17.89] p=0.0000 wins 15/15   clean 81.22 (-0.29, lo -0.70)   PROMISING
+    cut0.9_deg    20% 59.81  vs tuned +2.34 [-0.26, +4.94] p=0.0738 wins 10/15   clean 81.02 (-0.50, lo -0.98)
+    cutsoft_node  20% 77.01  vs tuned +19.54 [+16.66, +22.43] p=0.0000 wins 15/15   clean 81.38 (-0.14, lo -0.38)   PROMISING
+    trust0.5      20% 60.28  vs tuned +2.82 [+0.91, +4.72] p=0.0067 wins 10/15   clean 81.71 (+0.20, lo -0.10)   PROMISING
+    trust1.0      20% 63.25  vs tuned +5.79 [+3.40, +8.17] p=0.0001 wins 15/15   clean 81.35 (-0.17, lo -0.61)   PROMISING
+    trust2.0      20% 66.70  vs tuned +9.24 [+6.33, +12.14] p=0.0000 wins 15/15   clean 80.93 (-0.59, lo -1.12)   PROMISING
+    cut_trust     20% 76.59  vs tuned +19.12 [+16.34, +21.90] p=0.0000 wins 15/15   clean 81.55 (+0.04, lo -0.21)   PROMISING
+  kept at P >= 0.5: cosB real 0.929 inserted 0.126 (clean graph real 1.000)
+  kept at P >= 0.9: cosB real 0.718 inserted 0.014 (clean graph real 0.975)
+  kept at P >= 0.5: cosN real 0.970 inserted 0.023 (clean graph real 0.999)
+  kept at P >= 0.9: cosN real 0.904 inserted 0.003 (clean graph real 0.972)
+
+citeseer: plain 20% 47.69  oracle oDeg 74.28  oNode 75.75  oTrust 75.78  (clean oTrust 75.61)
+  cosB: tuned clean 75.55  20% 67.77
+    cut0.5_node   20% 73.81  vs tuned +6.05 [+3.72, +8.38] p=0.0001 wins 15/15   clean 75.52 (-0.03, lo -0.14)   PROMISING
+    cut0.5_deg    20% 71.16  vs tuned +3.39 [+2.10, +4.68] p=0.0001 wins 15/15   clean 75.46 (-0.09, lo -0.26)   PROMISING
+    cut0.9_node   20% 73.38  vs tuned +5.61 [+2.99, +8.24] p=0.0004 wins 15/15   clean 74.98 (-0.57, lo -0.89)   PROMISING
+    cut0.9_deg    20% 72.02  vs tuned +4.25 [+2.17, +6.32] p=0.0006 wins 15/15   clean 74.84 (-0.71, lo -0.92)   PROMISING
+    cutsoft_node  20% 73.96  vs tuned +6.19 [+3.86, +8.53] p=0.0001 wins 15/15   clean 75.41 (-0.14, lo -0.38)   PROMISING
+    trust0.5      20% 70.23  vs tuned +2.46 [+0.33, +4.59] p=0.0268 wins 10/15   clean 75.49 (-0.05, lo -0.36)   PROMISING
+    trust1.0      20% 71.20  vs tuned +3.43 [+1.38, +5.49] p=0.0030 wins 11/15   clean 75.55 (+0.01, lo -0.26)   PROMISING
+    trust2.0      20% 72.44  vs tuned +4.67 [+2.28, +7.05] p=0.0009 wins 13/15   clean 75.25 (-0.30, lo -0.71)   PROMISING
+    cut_trust     20% 74.09  vs tuned +6.32 [+4.01, +8.63] p=0.0000 wins 15/15   clean 75.71 (+0.16, lo -0.14)   PROMISING
+  cosN: tuned clean 75.49  20% 71.06
+    cut0.5_node   20% 74.94  vs tuned +3.88 [+1.55, +6.20] p=0.0030 wins 13/15   clean 75.53 (+0.04, lo -0.18)   PROMISING
+    cut0.5_deg    20% 73.14  vs tuned +2.08 [+0.33, +3.82] p=0.0232 wins 12/15   clean 75.55 (+0.06, lo -0.15)   PROMISING
+    cut0.9_node   20% 74.61  vs tuned +3.55 [+1.19, +5.92] p=0.0062 wins 11/15   clean 74.97 (-0.52, lo -0.88)   PROMISING
+    cut0.9_deg    20% 73.93  vs tuned +2.87 [+0.29, +5.46] p=0.0319 wins 9/15   clean 74.93 (-0.56, lo -0.82)   PROMISING
+    cutsoft_node  20% 74.84  vs tuned +3.78 [+1.53, +6.03] p=0.0029 wins 13/15   clean 75.54 (+0.05, lo -0.20)   PROMISING
+    trust0.5      20% 71.34  vs tuned +0.28 [-1.80, +2.37] p=0.7749 wins 6/15   clean 75.60 (+0.11, lo -0.33)
+    trust1.0      20% 72.83  vs tuned +1.77 [-0.17, +3.71] p=0.0709 wins 9/15   clean 75.74 (+0.25, lo +0.02)
+    trust2.0      20% 73.92  vs tuned +2.86 [+0.74, +4.98] p=0.0119 wins 10/15   clean 75.22 (-0.27, lo -0.68)   PROMISING
+    cut_trust     20% 75.18  vs tuned +4.12 [+1.71, +6.53] p=0.0026 wins 12/15   clean 75.68 (+0.19, lo -0.14)   PROMISING
+  kept at P >= 0.5: cosB real 0.952 inserted 0.081 (clean graph real 0.996)
+  kept at P >= 0.9: cosB real 0.844 inserted 0.018 (clean graph real 0.980)
+  kept at P >= 0.5: cosN real 0.981 inserted 0.017 (clean graph real 0.995)
+  kept at P >= 0.9: cosN real 0.934 inserted 0.002 (clean graph real 0.978)
+
+## Check: largest |tuned - D3| test accuracy: {'cosB': 0.0, 'cosN': 0.0}
+hash d8391929c00ad639

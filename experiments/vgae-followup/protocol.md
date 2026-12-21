@@ -1178,3 +1178,69 @@ The oracle's remaining gap to clean has two possible sources:
 - Budget 0 rows show what the same controls cost on the clean graph.
 
 No reading is a robustness claim, and none changes a pre-registered verdict.
+
+## Diagnostic D5: two fixes for the mass bottleneck, written 2026-12-20 before any run
+
+**Why.** D3 showed the oracle's exact zeros gain 12.9 points on Cora from node normalisation, while soft label-free weights lose with it. Two candidate fixes come from that:
+- **(1) Hard cut:** the label-free version of the oracle. Edges below a P(real) cutoff get weight exactly 0.
+- **(2) Trust mass:** the neighbour volume depends on how much trusted weight a node has, not on its headcount: mass = S / (S + kappa), where S is the node's total weight after the global mean rescale (so S is roughly "how many trusted friends"). This is the `trust_budget` form in adaptive_robustness/models.py.
+
+**Learner decision.** Try both. No prediction was recorded before the run. The AI fixed the cutoffs and kappa values below before any run; none is tuned on these graphs.
+
+**Design.** `mass_fix.py`, descriptive and exploratory. Same 30 Metattack graphs at budgets 0 and 20% (60 CPU jobs), D3's seeds and scores. Bases cosB and cosN (text references, P(real) from their posteriors), all with cosB's tuned SAGE settings, not retuned.
+- **tuned:** the base as in D3 (must reproduce D3).
+- **cut{tau}_node / cut{tau}_deg:** w = 1 if P(real) >= tau else 0, node or degree normalisation; tau ∈ {0.5, 0.9}. 0.5 means "the model says more likely real than fake".
+  - As in every arm (and in the oracle oDeg), weights are divided by their global mean before training. Under degree normalisation, a cut arm's mass is therefore (node's kept fraction) / (graph-wide kept fraction), and can exceed 1 for lightly attacked nodes. This matches oDeg exactly, so cut{tau}_deg is oDeg's label-free counterpart. Under node normalisation, the rescale cancels.
+- **cutsoft_node:** the tuned soft weight where P(real) >= 0.5, else 0; node normalisation.
+- **trust{kappa}:** tuned soft weights with mass = S / (S + kappa); kappa ∈ {0.5, 1, 2}.
+- **cut_trust:** w = 1[P(real) >= 0.5] with mass = S / (S + 1).
+- **Reference (true flip records):** oTrust = inserted edges weighted 0, trust mass with kappa = 1, plain settings.
+
+**Readings (per dataset and base, at 20%, paired over 15 graphs).**
+- Each variant − tuned, with 95% CI, unadjusted, plus its budget-0 difference (clean cost).
+- A variant is **promising** if its 20% difference is ≥ +2 with lower CI > 0, and its clean difference has mean ≥ −1 with lower CI > −2.
+- With 9 variants × 2 bases × 2 datasets, a promising result is a lead for a pre-registered amendment with an adaptive attack, not a finding. A hard cutoff is a clear target for an attacker who knows it.
+- Descriptive: share of inserted and real edges kept by each cutoff.
+
+## Diagnostic D6: a plain cosine cutoff baseline for the hard cut, written 2026-12-20 before any run
+
+**Why.** In D5, a hard cut at P(real) >= 0.5 with node normalisation brought cosN to 76.68% on Cora at 20% (oracle oNode 76.51). Pruning low-similarity edges is the idea behind GCN-Jaccard and GNNGuard. cosB's P(real) is monotone in the cosine, so its cut is already a cosine threshold chosen by the model; only cosN (per-group shares) can cut in a different order from cosine. D6 asks whether either Bayesian model adds anything over a plain cosine cutoff.
+
+**Learner decision.** Run the plain cosine cutoff baseline before an adaptive attack. No prediction was recorded before the run. The cutoffs below were fixed by the AI before any run.
+
+**Design.** `cos_cut.py`, descriptive. Same 30 Metattack graphs at budgets 0 and 20% (60 CPU jobs), D3's seeds and scores. Every arm uses 0/1 weights, node normalisation, and cosB's tuned SAGE settings, so only the set of kept edges differs. Text references. Cosine arms rank edges by the raw (unclamped) cosine, the order cosB was fitted on; whether match_cosB equals cosB's cut is recorded per graph.
+- **q{5,10,15,20,25}:** drop the lowest q% of undirected edges by cosine (a model-free fixed fraction).
+- **t0.1:** drop edges with cosine < 0.1 (GNNGuard's default threshold, for reference).
+- **match_cosN / match_cosB:** drop the k lowest-cosine undirected edges, where k is the number cosN / cosB cut at P(real) < 0.5 on that graph.
+  - match_cosB should equal cosB's cut up to ties (check).
+  - cosN − match_cosN is the value of cosN choosing *which* edges at the same count, i.e. its training-node prior.
+- **References:** cosN and cosB cut at 0.5 with node normalisation, retrained in the same job. They must reproduce D5 exactly.
+- **Descriptive:** share of cut edges that are inserted, real edges kept, and overlap (Jaccard) between cosN's and match_cosN's cut sets.
+
+**Readings (per dataset, at 20%, paired over 15 graphs).**
+- **The Bayesian model adds over a plain cosine cutoff** if cosN's cut beats match_cosN *and* every q cutoff by ≥ +1 point with lower CI > 0, on both datasets.
+- **No added value** if match_cosN or some q cutoff is within 1 point (upper CI of cosN − it < +1) on a dataset.
+- Otherwise mixed.
+- Choosing the best q after the fact favours the baseline, so this reading is conservative towards the Bayesian claim. Clean (budget 0) differences are reported for every arm.
+
+## Diagnostic D7: does the cut adapt the count as the attack grows? Written 2026-12-20 before any run
+
+**Why.** In D6, the best fixed fraction (q25) came within about 1 point of cosN's cut at 20% but cost about 3 points clean, and q10 failed under attack. That suggests the Bayesian cut's value may lie in choosing *how many* edges to cut for the graph in front of it. D6 saw only two budgets, so it could not test this. D7 runs the same arms at every budget.
+
+**Learner decision.** Run the cut-versus-fixed-fraction comparison at every budget before an adaptive attack that knows the cutoff. The reading rules below were fixed by the AI before any run.
+
+**Design.** `cut_sweep.py`, descriptive. All of D3's 180 graphs: 30 Cora/Citeseer Metattack graphs × budgets 0, 5, 10, 15, 20, 25%, one CPU job each. D3's seeds and scores. Arms, settings and edge ranking are exactly D6's (`cos_cut.keep_sets`): 0/1 weights, node normalisation, cosB's tuned SAGE settings, and raw-cosine order. Text references.
+- **Arms:** q5–q25, match_cosN, cosN_cut, cosB_cut, with t0.1 and match_cosB carried along.
+- **References:** plain SAGE (saved victim runs) and the oracle oNode (D3) at every budget.
+- **Descriptive:** edges cosN cuts, inserted edges present, and inserted edges among cosN's cut, per budget.
+- **Checks:**
+  - Every job retrains tuned cosN with cosB's settings and must reproduce D3's run exactly.
+  - At 0 and 20%, every arm must reproduce D6 exactly.
+
+**Readings (per dataset, paired over 15 graphs, over budgets 0–25% including clean).**
+- **No added value** if some fixed fraction q is within 1 point at every budget, meaning the upper CI of (cosN_cut − q) < +1 at all six budgets.
+- **Adapts** if no q matches everywhere and every q trails cosN_cut at some *attacked* budget (5–25%): mean ≥ +1 with lower CI > 0. A clean-only loss does not count.
+- Otherwise **mixed**.
+- "The cut adapts the count" is claimed only if both datasets read **adapts**, and only relative to the tested fractions q5–q25.
+- The best q chosen after the fact per budget is reported for reference. It favours the baseline and is not part of the reading.
+- These are descriptive diagnostics with no multiplicity correction, against a non-adaptive Metattack on a surrogate GCN. An attacker who knows the cutoff is left to a later test.

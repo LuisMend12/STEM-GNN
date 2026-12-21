@@ -1,0 +1,93 @@
+/home/lam23005/stem-llm/STEM-GNN/scripts/llm_stem/run.py:30: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn import PRBCDAttack
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:438: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+/home/lam23005/stem-llm/STEM-GNN/scripts/stem_fixes/../../model/vq.py:623: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+## Diagnostic D4: order controls (points; paired over 15 graphs; random controls averaged over 3 repeats). hash 1b3d35811b4f8727
+O = real - within (order inside the average), M = within - global (per-node totals), U = global - plain
+
+cora cosN 0%: plain 81.78  real 81.52  within 81.58  global 81.50
+  O -0.07 [-0.34, +0.21] p=0.5995 wins 7/15
+  M +0.09 [-0.08, +0.25] p=0.2833 wins 9/15
+  U -0.29 [-0.61, +0.04] p=0.0772 wins 5/15
+
+cora cosN 20%: plain 48.60  real 57.34  within 48.82  global 47.95
+  O +8.52 [+6.53, +10.51] p=0.0000 wins 15/15
+  M +0.87 [-0.19, +1.93] p=0.1010 wins 10/15
+  U -0.65 [-1.36, +0.06] p=0.0696 wins 5/15
+
+cora cos 0%: plain 81.78  real 81.73  within 81.36  global 81.63
+  O +0.37 [-0.00, +0.74] p=0.0507 wins 11/15
+  M -0.27 [-0.49, -0.05] p=0.0192 wins 5/15
+  U -0.15 [-0.37, +0.07] p=0.1639 wins 7/15
+
+cora cos 20%: plain 48.60  real 57.01  within 50.11  global 48.82
+  O +6.90 [+4.50, +9.31] p=0.0000 wins 15/15
+  M +1.29 [+0.23, +2.35] p=0.0208 wins 12/15
+  U +0.22 [-1.12, +1.55] p=0.7323 wins 8/15
+
+citeseer cosN 0%: plain 75.89  real 75.49  within 75.52  global 75.42
+  O -0.03 [-0.22, +0.16] p=0.7293 wins 9/15
+  M +0.10 [-0.01, +0.21] p=0.0616 wins 10/15
+  U -0.47 [-0.97, +0.02] p=0.0592 wins 3/15
+
+citeseer cosN 20%: plain 47.69  real 71.06  within 54.21  global 47.78
+  O +16.85 [+13.31, +20.39] p=0.0000 wins 15/15
+  M +6.43 [+3.53, +9.33] p=0.0003 wins 13/15
+  U +0.09 [-2.53, +2.71] p=0.9406 wins 8/15
+
+citeseer cos 0%: plain 75.89  real 74.78  within 74.92  global 74.95
+  O -0.14 [-0.35, +0.07] p=0.1764 wins 5/15
+  M -0.04 [-0.48, +0.41] p=0.8631 wins 9/15
+  U -0.94 [-1.28, -0.60] p=0.0000 wins 1/15
+
+citeseer cos 20%: plain 47.69  real 70.64  within 55.45  global 51.23
+  O +15.19 [+12.90, +17.48] p=0.0000 wins 15/15
+  M +4.23 [+2.50, +5.95] p=0.0001 wins 15/15
+  U +3.54 [+0.94, +6.14] p=0.0112 wins 11/15
+
+## Dose-response at 20%: sigma, mean weight AUC (real vs inserted), mean accuracy, real - this (paired)
+
+cora cosN
+  real      auc 0.9959  acc 57.34
+  sigma 0.02 auc 0.9944  acc 57.27  real - this +0.07 [-0.41, +0.56] p=0.7500 wins 7/15
+  sigma 0.05 auc 0.9866  acc 56.35  real - this +1.00 [+0.13, +1.87] p=0.0274 wins 12/15
+  sigma 0.1  auc 0.9632  acc 54.02  real - this +3.32 [+1.94, +4.71] p=0.0001 wins 14/15
+  sigma 0.2  auc 0.9036  acc 51.36  real - this +5.98 [+4.53, +7.43] p=0.0000 wins 15/15
+  sigma 0.5  auc 0.7441  acc 49.21  real - this +8.13 [+6.33, +9.93] p=0.0000 wins 15/15
+  global    auc 0.5010  acc 47.95
+  reading (real - sigma 0.02 >= +1 with lower CI > 0): FLAT NEAR THE TOP
+
+cora cos
+  real      auc 0.9657  acc 57.01
+  sigma 0.02 auc 0.9643  acc 56.63  real - this +0.38 [-0.14, +0.90] p=0.1407 wins 8/15
+  sigma 0.05 auc 0.9572  acc 56.24  real - this +0.77 [+0.24, +1.30] p=0.0075 wins 12/15
+  sigma 0.1  auc 0.9365  acc 55.62  real - this +1.39 [+0.56, +2.22] p=0.0030 wins 12/15
+  sigma 0.2  auc 0.8803  acc 53.96  real - this +3.05 [+1.82, +4.28] p=0.0001 wins 13/15
+  sigma 0.5  auc 0.7315  acc 51.26  real - this +5.75 [+4.12, +7.38] p=0.0000 wins 15/15
+  global    auc 0.5021  acc 48.82
+  reading (real - sigma 0.02 >= +1 with lower CI > 0): FLAT NEAR THE TOP
+
+citeseer cosN
+  real      auc 0.9986  acc 71.06
+  sigma 0.02 auc 0.9972  acc 70.46  real - this +0.60 [+0.09, +1.11] p=0.0242 wins 11/15
+  sigma 0.05 auc 0.9895  acc 66.52  real - this +4.54 [+3.55, +5.54] p=0.0000 wins 15/15
+  sigma 0.1  auc 0.9667  acc 62.15  real - this +8.91 [+7.09, +10.73] p=0.0000 wins 15/15
+  sigma 0.2  auc 0.9060  acc 56.65  real - this +14.41 [+12.06, +16.76] p=0.0000 wins 15/15
+  sigma 0.5  auc 0.7471  acc 51.27  real - this +19.79 [+16.83, +22.74] p=0.0000 wins 15/15
+  global    auc 0.4993  acc 47.78
+  reading (real - sigma 0.02 >= +1 with lower CI > 0): FLAT NEAR THE TOP
+
+citeseer cos
+  real      auc 0.9836  acc 70.64
+  sigma 0.02 auc 0.9823  acc 70.38  real - this +0.26 [+0.04, +0.48] p=0.0248 wins 11/15
+  sigma 0.05 auc 0.9751  acc 70.04  real - this +0.60 [+0.16, +1.04] p=0.0110 wins 13/15
+  sigma 0.1  auc 0.9529  acc 68.48  real - this +2.16 [+1.53, +2.79] p=0.0000 wins 14/15
+  sigma 0.2  auc 0.8960  acc 65.69  real - this +4.95 [+3.85, +6.05] p=0.0000 wins 15/15
+  sigma 0.5  auc 0.7424  acc 58.48  real - this +12.17 [+10.10, +14.23] p=0.0000 wins 15/15
+  global    auc 0.4998  acc 51.23
+  reading (real - sigma 0.02 >= +1 with lower CI > 0): FLAT NEAR THE TOP
+
+## Check: largest |real - D3| test accuracy: 0.01886
+hash 1b3d35811b4f8727

@@ -1,0 +1,72 @@
+/home/lam23005/stem-llm/STEM-GNN/scripts/llm_stem/run.py:30: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+## Diagnostic D7: the cut vs fixed fractions at every budget (0/1 weights, node normalisation; points, paired over 15 graphs). hash 0fd40c1ef9fccd15
+
+cora: mean test accuracy
+  arm              0%      5%     10%     15%     20%     25%
+  plain         81.78   61.46   55.22   51.49   48.60   46.31
+  oNode         81.78   81.82   80.85   78.57   76.51   73.75
+  q5            80.81   77.25   62.73   56.56   51.71   47.64
+  q10           80.11   79.61   74.41   66.51   58.16   52.70
+  q15           79.36   79.51   77.69   73.82   69.56   61.55
+  q20           78.57   78.75   78.44   76.80   75.15   71.23
+  q25           78.53   78.27   77.05   76.70   75.82   74.58
+  t0.1          81.47   70.39   61.48   57.27   53.79   50.73
+  match_cosN    81.51   77.95   74.86   73.36   74.03   72.94
+  match_cosB    81.56   77.81   75.12   74.55   74.90   73.97
+  cosN_cut      81.54   80.82   79.22   77.79   76.68   73.77
+  cosB_cut      81.56   77.81   75.12   74.55   74.90   74.06
+  edges cut / inserted present / inserted among cosN's cut
+      0%  cosN cuts      7  inserted     0  inserted in cosN's cut     0  (0.1% of edges)
+      5%  cosN cuts    307  inserted   257  inserted in cosN's cut   244  (5.6% of edges)
+     10%  cosN cuts    587  inserted   504  inserted in cosN's cut   487  (10.2% of edges)
+     15%  cosN cuts    861  inserted   755  inserted in cosN's cut   734  (14.4% of edges)
+     20%  cosN cuts   1134  inserted  1000  inserted in cosN's cut   977  (18.2% of edges)
+     25%  cosN cuts   1393  inserted  1242  inserted in cosN's cut  1213  (21.6% of edges)
+  cosN_cut - arm, by budget
+    q5         0% +0.74 [+0.35, +1.12] p=0.0010 wins 13/15  5% +3.57 [+2.86, +4.27] p=0.0000 wins 15/15  10% +16.49 [+15.43, +17.56] p=0.0000 wins 15/15  15% +21.23 [+19.69, +22.78] p=0.0000 wins 15/15  20% +24.97 [+22.32, +27.61] p=0.0000 wins 15/15  25% +26.13 [+22.39, +29.87] p=0.0000 wins 15/15
+    q10        0% +1.43 [+1.13, +1.73] p=0.0000 wins 15/15  5% +1.20 [+0.64, +1.76] p=0.0004 wins 13/15  10% +4.81 [+3.41, +6.21] p=0.0000 wins 15/15  15% +11.28 [+9.32, +13.25] p=0.0000 wins 15/15  20% +18.52 [+16.41, +20.63] p=0.0000 wins 15/15  25% +21.07 [+17.88, +24.27] p=0.0000 wins 15/15
+    q15        0% +2.19 [+1.76, +2.61] p=0.0000 wins 15/15  5% +1.30 [+0.82, +1.78] p=0.0000 wins 14/15  10% +1.53 [+0.67, +2.39] p=0.0019 wins 12/15  15% +3.98 [+2.65, +5.30] p=0.0000 wins 15/15  20% +7.12 [+4.90, +9.34] p=0.0000 wins 15/15  25% +12.22 [+8.48, +15.96] p=0.0000 wins 14/15
+    q20        0% +2.98 [+2.51, +3.44] p=0.0000 wins 15/15  5% +2.07 [+1.49, +2.64] p=0.0000 wins 15/15  10% +0.79 [+0.23, +1.35] p=0.0092 wins 12/15  15% +1.00 [-0.06, +2.06] p=0.0636 wins 12/15  20% +1.53 [-0.18, +3.23] p=0.0749 wins 10/15  25% +2.53 [-0.56, +5.63] p=0.1010 wins 10/15
+    q25        0% +3.01 [+2.66, +3.37] p=0.0000 wins 15/15  5% +2.54 [+2.11, +2.97] p=0.0000 wins 15/15  10% +2.18 [+1.73, +2.62] p=0.0000 wins 15/15  15% +1.09 [+0.56, +1.63] p=0.0006 wins 13/15  20% +0.86 [-0.28, +1.99] p=0.1281 wins 12/15  25% -0.81 [-3.00, +1.39] p=0.4424 wins 6/15
+    match_cosN 0% +0.03 [-0.27, +0.33] p=0.8224 wins 6/15  5% +2.86 [+2.12, +3.60] p=0.0000 wins 15/15  10% +4.36 [+2.70, +6.02] p=0.0001 wins 15/15  15% +4.44 [+2.86, +6.02] p=0.0000 wins 14/15  20% +2.65 [+0.90, +4.41] p=0.0059 wins 14/15  25% +0.83 [-1.96, +3.62] p=0.5340 wins 9/15
+    cosB_cut   0% -0.02 [-0.20, +0.16] p=0.8226 wins 8/15  5% +3.00 [+1.98, +4.03] p=0.0000 wins 15/15  10% +4.10 [+2.58, +5.62] p=0.0000 wins 15/15  15% +3.24 [+1.91, +4.57] p=0.0001 wins 14/15  20% +1.78 [+0.13, +3.43] p=0.0368 wins 13/15  25% -0.29 [-2.93, +2.36] p=0.8193 wins 9/15
+  vs the best q chosen after the fact per budget (favours the baseline): 0% q5 +0.74 [+0.35, +1.12] p=0.0010 wins 13/15  5% q10 +1.20 [+0.64, +1.76] p=0.0004 wins 13/15  10% q20 +0.79 [+0.23, +1.35] p=0.0092 wins 12/15  15% q20 +1.00 [-0.06, +2.06] p=0.0636 wins 12/15  20% q25 +0.86 [-0.28, +1.99] p=0.1281 wins 12/15  25% q25 -0.81 [-3.00, +1.39] p=0.4424 wins 6/15
+
+citeseer: mean test accuracy
+  arm              0%      5%     10%     15%     20%     25%
+  plain         75.89   67.23   59.28   53.90   47.69   43.91
+  oNode         75.89   75.93   75.90   75.79   75.75   75.66
+  q5            74.67   74.81   71.10   62.90   55.16   48.52
+  q10           74.36   74.49   74.45   72.54   67.77   59.95
+  q15           73.68   74.40   74.39   74.27   73.65   70.25
+  q20           73.28   73.50   74.09   74.21   73.87   73.77
+  q25           72.82   73.08   73.28   73.82   74.05   73.97
+  t0.1          75.49   70.22   63.97   58.75   54.04   49.18
+  match_cosN    75.53   74.72   74.34   74.35   74.02   73.63
+  match_cosB    75.52   74.64   74.33   74.23   73.81   73.74
+  cosN_cut      75.53   75.34   75.31   75.03   74.94   74.57
+  cosB_cut      75.52   74.64   74.33   74.23   73.81   73.74
+  edges cut / inserted present / inserted among cosN's cut
+      0%  cosN cuts     21  inserted     0  inserted in cosN's cut     0  (0.5% of edges)
+      5%  cosN cuts    234  inserted   211  inserted in cosN's cut   195  (5.3% of edges)
+     10%  cosN cuts    461  inserted   421  inserted in cosN's cut   407  (9.9% of edges)
+     15%  cosN cuts    686  inserted   632  inserted in cosN's cut   618  (14.1% of edges)
+     20%  cosN cuts    907  inserted   841  inserted in cosN's cut   826  (17.9% of edges)
+     25%  cosN cuts   1127  inserted  1047  inserted in cosN's cut  1033  (21.4% of edges)
+  cosN_cut - arm, by budget
+    q5         0% +0.87 [+0.55, +1.18] p=0.0000 wins 15/15  5% +0.52 [-0.05, +1.10] p=0.0725 wins 9/15  10% +4.20 [+3.17, +5.24] p=0.0000 wins 15/15  15% +12.13 [+10.59, +13.68] p=0.0000 wins 15/15  20% +19.78 [+17.85, +21.72] p=0.0000 wins 15/15  25% +26.05 [+23.96, +28.14] p=0.0000 wins 15/15
+    q10        0% +1.17 [+0.71, +1.64] p=0.0001 wins 14/15  5% +0.84 [+0.51, +1.17] p=0.0001 wins 15/15  10% +0.85 [+0.40, +1.30] p=0.0012 wins 13/15  15% +2.49 [+1.20, +3.79] p=0.0010 wins 14/15  20% +7.17 [+5.95, +8.38] p=0.0000 wins 15/15  25% +14.62 [+13.08, +16.16] p=0.0000 wins 15/15
+    q15        0% +1.85 [+1.37, +2.33] p=0.0000 wins 15/15  5% +0.94 [+0.41, +1.47] p=0.0020 wins 11/15  10% +0.92 [+0.47, +1.37] p=0.0006 wins 14/15  15% +0.76 [+0.21, +1.31] p=0.0106 wins 12/15  20% +1.29 [+0.42, +2.15] p=0.0065 wins 13/15  25% +4.32 [+2.93, +5.71] p=0.0000 wins 15/15
+    q20        0% +2.26 [+1.71, +2.80] p=0.0000 wins 15/15  5% +1.84 [+1.27, +2.41] p=0.0000 wins 15/15  10% +1.21 [+0.94, +1.48] p=0.0000 wins 15/15  15% +0.82 [+0.35, +1.30] p=0.0023 wins 13/15  20% +1.07 [+0.41, +1.72] p=0.0035 wins 13/15  25% +0.80 [-0.07, +1.67] p=0.0682 wins 12/15
+    q25        0% +2.71 [+2.04, +3.39] p=0.0000 wins 15/15  5% +2.26 [+1.69, +2.83] p=0.0000 wins 15/15  10% +2.02 [+1.62, +2.42] p=0.0000 wins 15/15  15% +1.21 [+0.73, +1.69] p=0.0001 wins 14/15  20% +0.89 [+0.33, +1.46] p=0.0043 wins 11/15  25% +0.60 [-0.03, +1.23] p=0.0586 wins 10/15
+    match_cosN 0% +0.00 [+0.00, +0.00] p=1.0000 wins 0/15  5% +0.62 [+0.06, +1.18] p=0.0319 wins 10/15  10% +0.96 [+0.46, +1.46] p=0.0011 wins 14/15  15% +0.68 [+0.16, +1.21] p=0.0142 wins 12/15  20% +0.92 [+0.37, +1.47] p=0.0030 wins 12/15  25% +0.94 [+0.17, +1.70] p=0.0198 wins 11/15
+    cosB_cut   0% +0.01 [-0.01, +0.04] p=0.2377 wins 6/15  5% +0.70 [+0.16, +1.23] p=0.0149 wins 10/15  10% +0.98 [+0.48, +1.48] p=0.0009 wins 13/15  15% +0.80 [+0.23, +1.37] p=0.0095 wins 12/15  20% +1.12 [+0.55, +1.70] p=0.0009 wins 14/15  25% +0.83 [+0.31, +1.35] p=0.0041 wins 12/15
+  vs the best q chosen after the fact per budget (favours the baseline): 0% q5 +0.87 [+0.55, +1.18] p=0.0000 wins 15/15  5% q5 +0.52 [-0.05, +1.10] p=0.0725 wins 9/15  10% q10 +0.85 [+0.40, +1.30] p=0.0012 wins 13/15  15% q15 +0.76 [+0.21, +1.31] p=0.0106 wins 12/15  20% q25 +0.89 [+0.33, +1.46] p=0.0043 wins 11/15  25% q25 +0.60 [-0.03, +1.23] p=0.0586 wins 10/15
+
+## Pre-set reading (cosN_cut vs each fixed fraction q5..q25 across 0-25%)
+cora      ADAPTS (every tested fixed fraction trails by >= 1 point at some attacked budget)
+citeseer  ADAPTS (every tested fixed fraction trails by >= 1 point at some attacked budget)
+The cut adapts the count where a tested fixed fraction (q5-q25) cannot: YES
+
+## Check: largest |tuned cosN - D3| 0.0189; largest |arm - D6| at 0/20% 0.0092
+hash 0fd40c1ef9fccd15
