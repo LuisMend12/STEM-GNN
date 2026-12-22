@@ -411,6 +411,29 @@ Pre-set reading MIXED on both datasets; "Bayesian adds over a plain cosine cutof
 - **Codex NO-GO, fixes applied:** a selfcheck requiring at least one insertion in each short attack and dense/per-edge agreement to match; None filtering; non-exact reproductions listed; the protocol reading scoped to the two new arms. Rejected: "thresholds are in fractions" (`paired` multiplies by 100).
 - **Submitted:** hash b21ee655d0a0424c; selfcheck 35612286 → ordinary 35612287 (180) and attacks 35612288 (60) → victims 35612289 (30) → analysis 35612290.
 
+## 2026-12-21 Settings and evaluation gaps: plan, and Diagnostic D11 submitted
+- **Learner decisions:**
+  - Retune only after D10, and only the winning cut. Search SAGE settings plus the cut threshold, giving plain SAGE the same budget. Tune on held-out attack seeds (as in A18).
+  - Fill all three evaluation gaps: a pipeline-aware attacker, Pubmed attack graphs, and a confirmatory test, which runs last on fresh splits.
+  - Pipeline-aware attacker: evasion first. Gradients through a soft stand-in, refit between rounds. Pubmed by PRBCD evasion.
+  - **Prediction:** at 20%, the best cut is ahead of plain SAGE by ≥ 2 points on worst-node accuracy.
+- **D11 design:**
+  - `pipe_attack.py`; A16 Part A's 39 cells (Cora 15, Citeseer 15, Pubmed 9).
+  - Arms: plain, cosN_cut, agN_cut, ag_cut.
+  - Attacks: A16's four attacks through each wrapped model, hard and soft variants; two rounds for the refit cuts.
+  - Union worst-node accuracy; readings ahead / within / behind / unclear.
+- **Changes before any run:**
+  - My own catch: a straight-through soft variant divides by about 1e-9 at fully cut nodes, so the soft variant now attacks a smooth stand-in and every graph is scored on the hard cut.
+  - Refits are made canonical: the same edge set gives the same fit.
+- **Codex NO-GO; fixes applied:**
+  - a fatal check that each retrained model matches its attack job;
+  - a budget check on rebuilt graphs;
+  - device-safe tensors;
+  - the A16 check labelled as accuracy on regenerated graphs.
+  - Rejected: the device mismatch (all CPU) and asymmetric candidates (the scores are symmetric).
+- **Submitted:** hash cc714ce34add41cd. Selfcheck 35613512 → attacks 35613513 (156) → scores 35613514 (39) → analysis 35613515.
+- **Pending:** tuning (after D10) and the confirmatory test (last).
+
 ## 2026-12-21 Diagnostic D10 results: class agreement from a text-only MLP does not beat the cosine cut
 - **Run:** selfcheck passed (hash 24df10ce0c0f5223); 180 ordinary, 60 attacks and 30 victims done. 5 of 360 reproduction checks are not exact (largest 1.79 points on one graph). Their total is 2.75 points, so they move a dataset mean by at most about 0.18 points. The readings use the new arms.
 - **Pre-set readings:**
@@ -425,3 +448,28 @@ Pre-set reading MIXED on both datasets; "Bayesian adds over a plain cosine cutof
 - **Cut-aware:** ag_cut ends at 65.00 / 68.17, slightly below plain on the same graphs (−2.37 / −1.46, n.s.). That attack is weak against plain (plain rises 18.8 / 22.0 points), because only 4.6% / 6.2% of pairs are eligible. agN_cut ends above plain on its own graph (+4.62 / +3.48).
 - **Codex fact-check:** GO after revisions. The causal readings ("blunt MLP", "robustness from ignoring the graph") are now interpretations, not established results, and the reproduction bound was corrected to 0.18.
 - **Consequence for the plan:** the cosine cut stays the candidate for tuning; neither agreement arm wins. D11 still tests all three cuts.
+
+## 2026-12-22 Design decision: fix the fake-edge model by learning it from the attacked graph (option A)
+- **Problem framed:** f_fake is a KDE of random non-edge cosines, a fixed map the attacker can read. D8's attacker inserted only pairs at P ≥ 0.5, so 68–81% of its insertions passed the cut.
+- **Options offered:** A learn f_fake from the attacked graph (mixture, f_real pinned by trusted edges, f_fake free); B worst-case f_fake (highest-cosine non-edges); C f_fake fitted on simulated attack insertions (seed 0, test seeds 1–4); D joint f_fake over cosine plus structure features.
+- **Learner chose:** A, with a per-node cap as a backstop (recommended).
+- **Learner prediction:** against a D8-style attacker that knows and refits the new model, it wins back most of the collapse (over 10 of Cora's 20.3 points).
+- **Still open (before any code):** what counts as a trusted edge that pins f_real; how f_fake is constrained so the mixture stays identifiable; the cap's form. The evidence stays text cosine, so results are text references.
+- **Status:** design only; no protocol, script or run yet. D11 still running.
+- **Learner decision (2026-12-22):** pin f_real with same-label training edges.
+- **Feasibility count (cluster, clean graphs, read-only script scratch_checks/trust_count.py):** same-label edges between two training nodes: Cora 10/22/13 (splits 0/1/2), Citeseer 5/2/2, Pubmed 0/0/1. Too few to fit a curve, and the D8 attacker made most of its flips at training nodes, so it could also add such edges. Raised with the learner before any plan is written; alternative offered: same-label training *pairs* (text and labels only, not graph edges, so the attacker cannot change them; about 570–1330 per split, if each class has 20 training nodes), at the cost of a mismatch between same-class pairs and real edges.
+- **Learner decision (2026-12-22):** pin f_real with same-label training *pairs* (linked or not), not edges. Accepted cost: f_real sits somewhat lower than real-edge cosine; the clean guardrail will show it.
+- **Still open before a plan:** how f_fake is left free yet identifiable (for example, a monotone likelihood ratio or a shape limit); the per-node cap's form; whether f_real is per training-endpoint group or pooled.
+- **Learner decision (2026-12-22):** f_fake = the leftover at the smallest π that keeps it non-negative, plus a direction rule (the fake share may not rise with cosine). Reason given in the options: blocks the inversion that the pair-vs-edge cosine shift would cause; cost: the rule is readable, so a high-cosine attacker may still pass.
+- **Learner decisions (2026-12-22):** π and the leftover f_fake fitted per training-endpoint group (0/1/2), with one pooled f_real from same-label training pairs; per-node cap tested both ways (new model alone, and with a cap where no node loses more than half its edges, keeping its highest-P edges).
+- **Design complete; awaiting implementation approval** (protocol section D12, script, Codex review, cluster selfcheck).
+
+## 2026-12-22 Diagnostic D11 results: under pipeline-aware evasion, the cosine cut stays ahead of plain on all three datasets
+- **Run:** 156 attack jobs (6 preempted and rerun with --requeue), 39 score jobs, analysis; hash 171f4fb67d34cc6c. 96 of 234 A16 reproduction checks not exact (largest 0.87 points; accuracies on regenerated attack graphs). Attack-vs-score validation gap 0.
+- **Pre-set readings (worst-node, union, cut − plain):**
+  - cosN_cut AHEAD on all three: Cora +4.87 [+3.68, +6.05], Pubmed +6.46 [+5.16, +7.76], Citeseer +9.60 [+7.95, +11.25]; clean guardrail MET everywhere (−0.20, +0.12, −0.16).
+  - ag_cut AHEAD by the most (+31.55, +25.10, +25.43) but fails the clean guardrail on all three (−11.54, −3.44, −8.05).
+  - agN_cut UNCLEAR on Cora and Citeseer (CIs about ±12–13), AHEAD on Pubmed (+12.76); guardrail not met anywhere.
+- **Learner prediction (ahead by ≥ 2):** right in 7 of 9 cut–dataset pairs; wrong for agN_cut on Cora and Citeseer; right on all three for cosN_cut.
+- **Caveats:** cosN_cut's own-attack gain is smaller (Cora +2.25, Citeseer +3.50, Pubmed −2.42 n.s.). Soft stand-in attacks gave lower minima than hard ones on Pubmed and Citeseer (51.35 vs 56.15; 60.59 vs 68.56); minima from this suite, not a bound. Evasion, not poisoning, so D11 does not overturn D8.
+- **Codex fact-check:** GO after qualifying ag_cut's MLP explanation (interpretation), the union-vs-own inference, the soft-attack "upper bound" wording, and the threat-model causality.

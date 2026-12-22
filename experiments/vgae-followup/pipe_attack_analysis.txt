@@ -1,0 +1,154 @@
+/home/lam23005/stem-llm/STEM-GNN/scripts/llm_stem/run.py:30: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+## Diagnostic D11: pipeline-aware evasion at 20% (points, paired over cells). hash 171f4fb67d34cc6c
+A16 reproduction of plain (validation, clean, and accuracy on the regenerated A16 attack graphs; A16 saved accuracies, not graphs): 96 of 234 checks not exact  INSPECT BEFORE READING
+  not exact: cora_s0_0 prbcd_lr1 gap 0.0019
+  not exact: cora_s0_0 prbcd_lr10 gap 0.0005
+  not exact: cora_s0_1 clean gap 0.0019
+  not exact: cora_s0_1 prbcd_lr1 gap 0.0024
+  not exact: cora_s0_1 prbcd_lr10 gap 0.0039
+  not exact: cora_s0_1 prbcd_tanh gap 0.0044
+  not exact: cora_s0_1 greedy gap 0.0024
+  not exact: cora_s0_2 prbcd_lr1 gap 0.0053
+  not exact: cora_s0_2 prbcd_tanh gap 0.0024
+  not exact: cora_s0_3 prbcd_lr1 gap 0.0019
+  not exact: cora_s0_3 prbcd_lr10 gap 0.0005
+  not exact: cora_s0_3 prbcd_tanh gap 0.0048
+  not exact: cora_s0_4 prbcd_lr1 gap 0.0029
+  not exact: cora_s0_4 prbcd_lr10 gap 0.0005
+  not exact: cora_s0_4 prbcd_tanh gap 0.0029
+  not exact: cora_s1_0 prbcd_lr1 gap 0.0005
+  not exact: cora_s1_0 prbcd_lr10 gap 0.0029
+  not exact: cora_s1_0 prbcd_tanh gap 0.0019
+  not exact: cora_s1_1 prbcd_lr1 gap 0.0019
+  not exact: cora_s1_1 prbcd_lr10 gap 0.0005
+  not exact: cora_s1_1 prbcd_tanh gap 0.0024
+  not exact: cora_s1_2 prbcd_lr1 gap 0.0058
+  not exact: cora_s1_2 prbcd_lr10 gap 0.0010
+  not exact: cora_s1_2 prbcd_tanh gap 0.0005
+  not exact: cora_s1_3 prbcd_lr1 gap 0.0005
+  not exact: cora_s1_3 prbcd_lr10 gap 0.0005
+  not exact: cora_s1_3 prbcd_tanh gap 0.0034
+  not exact: cora_s1_4 prbcd_lr1 gap 0.0058
+  not exact: cora_s1_4 prbcd_lr10 gap 0.0019
+  not exact: cora_s1_4 prbcd_tanh gap 0.0005
+  not exact: cora_s2_0 prbcd_lr1 gap 0.0015
+  not exact: cora_s2_0 prbcd_tanh gap 0.0087
+  not exact: cora_s2_1 prbcd_lr1 gap 0.0019
+  not exact: cora_s2_1 prbcd_lr10 gap 0.0005
+  not exact: cora_s2_1 prbcd_tanh gap 0.0010
+  not exact: cora_s2_2 prbcd_lr1 gap 0.0024
+  not exact: cora_s2_2 prbcd_lr10 gap 0.0005
+  not exact: cora_s2_2 prbcd_tanh gap 0.0019
+  not exact: cora_s2_3 prbcd_lr1 gap 0.0063
+  not exact: cora_s2_3 prbcd_lr10 gap 0.0005
+  not exact: cora_s2_3 prbcd_tanh gap 0.0029
+  not exact: cora_s2_4 prbcd_lr1 gap 0.0039
+  not exact: cora_s2_4 prbcd_tanh gap 0.0024
+  not exact: pubmed_s0_0 prbcd_lr1 gap 0.0001
+  not exact: pubmed_s0_0 prbcd_lr10 gap 0.0001
+  not exact: pubmed_s0_0 prbcd_tanh gap 0.0006
+  not exact: pubmed_s0_1 prbcd_lr1 gap 0.0001
+  not exact: pubmed_s0_1 prbcd_lr10 gap 0.0003
+  not exact: pubmed_s0_1 prbcd_tanh gap 0.0001
+  not exact: pubmed_s0_2 prbcd_tanh gap 0.0002
+  not exact: pubmed_s1_0 prbcd_lr10 gap 0.0009
+  not exact: pubmed_s1_0 prbcd_tanh gap 0.0005
+  not exact: pubmed_s1_1 prbcd_lr1 gap 0.0002
+  not exact: pubmed_s1_1 prbcd_tanh gap 0.0017
+  not exact: pubmed_s1_2 prbcd_lr1 gap 0.0002
+  not exact: pubmed_s1_2 prbcd_lr10 gap 0.0008
+  not exact: pubmed_s1_2 prbcd_tanh gap 0.0001
+  not exact: pubmed_s2_0 prbcd_lr1 gap 0.0002
+  not exact: pubmed_s2_0 prbcd_lr10 gap 0.0001
+  not exact: pubmed_s2_0 prbcd_tanh gap 0.0002
+  not exact: pubmed_s2_1 prbcd_lr1 gap 0.0002
+  not exact: pubmed_s2_1 prbcd_lr10 gap 0.0001
+  not exact: pubmed_s2_2 prbcd_lr10 gap 0.0001
+  not exact: pubmed_s2_2 prbcd_tanh gap 0.0001
+  not exact: citeseer_s0_0 prbcd_lr1 gap 0.0016
+  not exact: citeseer_s0_0 prbcd_tanh gap 0.0031
+  not exact: citeseer_s0_1 prbcd_lr1 gap 0.0023
+  not exact: citeseer_s0_1 prbcd_tanh gap 0.0027
+  not exact: citeseer_s0_2 prbcd_lr1 gap 0.0008
+  not exact: citeseer_s0_2 prbcd_tanh gap 0.0004
+  not exact: citeseer_s0_3 prbcd_lr1 gap 0.0047
+  not exact: citeseer_s0_3 prbcd_lr10 gap 0.0004
+  not exact: citeseer_s0_3 prbcd_tanh gap 0.0016
+  not exact: citeseer_s0_4 prbcd_lr1 gap 0.0027
+  not exact: citeseer_s0_4 prbcd_tanh gap 0.0031
+  not exact: citeseer_s1_0 prbcd_lr1 gap 0.0004
+  not exact: citeseer_s1_0 prbcd_tanh gap 0.0019
+  not exact: citeseer_s1_1 prbcd_lr1 gap 0.0008
+  not exact: citeseer_s1_1 prbcd_tanh gap 0.0031
+  not exact: citeseer_s1_2 prbcd_lr1 gap 0.0016
+  not exact: citeseer_s1_3 prbcd_lr1 gap 0.0023
+  not exact: citeseer_s1_3 prbcd_tanh gap 0.0004
+  not exact: citeseer_s1_4 prbcd_lr1 gap 0.0043
+  not exact: citeseer_s1_4 prbcd_lr10 gap 0.0043
+  not exact: citeseer_s1_4 prbcd_tanh gap 0.0023
+  not exact: citeseer_s2_0 prbcd_lr1 gap 0.0008
+  not exact: citeseer_s2_0 prbcd_lr10 gap 0.0008
+  not exact: citeseer_s2_0 prbcd_tanh gap 0.0008
+  not exact: citeseer_s2_1 prbcd_lr1 gap 0.0027
+  not exact: citeseer_s2_1 prbcd_tanh gap 0.0035
+  not exact: citeseer_s2_2 prbcd_lr1 gap 0.0004
+  not exact: citeseer_s2_2 prbcd_tanh gap 0.0004
+  not exact: citeseer_s2_3 prbcd_lr10 gap 0.0004
+  not exact: citeseer_s2_4 prbcd_lr1 gap 0.0008
+  not exact: citeseer_s2_4 prbcd_lr10 gap 0.0058
+  not exact: citeseer_s2_4 prbcd_tanh gap 0.0016
+largest attack-job vs score-job validation gap 0.00e+00
+
+# cora (15 cells)   mean accuracy (%): clean / worst-node (union) / worst_own
+  plain       81.91   36.60   42.93
+  cosN_cut    81.71   41.47   45.18
+  agN_cut     75.64   31.34   34.55
+  ag_cut      70.36   68.15   68.50
+  cosN_cut - plain: worst +4.87 [+3.68, +6.05] p=0.0000 wins 15/15 -> AHEAD; worst_own +2.25 [+0.46, +4.05] p=0.0177 wins 12/15; clean -0.20 [-0.77, +0.38] p=0.4731 wins 6/15 guardrail MET
+  agN_cut - plain: worst -5.26 [-18.03, +7.52] p=0.3923 wins 7/15 -> UNCLEAR; worst_own -8.38 [-20.74, +3.97] p=0.1677 wins 7/15; clean -6.26 [-7.91, -4.62] p=0.0000 wins 0/15 guardrail NOT MET
+  ag_cut - plain: worst +31.55 [+28.21, +34.88] p=0.0000 wins 15/15 -> AHEAD; worst_own +25.57 [+22.39, +28.76] p=0.0000 wins 15/15; clean -11.54 [-13.72, -9.37] p=0.0000 wins 0/15 guardrail NOT MET
+  strongest attack on each arm (mean accuracy over cells, %), and hard vs soft on own attacks:
+    plain     lowest  55.40 (plain/r0/prbcd_lr10/hard)
+    cosN_cut  lowest  56.22 (cosN_cut/r1/prbcd_lr10/soft); own hard min  56.36, own soft min  56.22
+    agN_cut   lowest  51.67 (agN_cut/r0/greedy/hard); own hard min  51.67, own soft min  54.79
+    ag_cut    lowest  69.78 (ag_cut/r0/greedy/soft); own hard min  69.84, own soft min  69.78
+
+# pubmed (9 cells)   mean accuracy (%): clean / worst-node (union) / worst_own
+  plain       78.14   32.84   42.32
+  cosN_cut    78.25   39.29   39.90
+  agN_cut     77.23   45.60   50.25
+  ag_cut      74.69   57.94   59.96
+  cosN_cut - plain: worst +6.46 [+5.16, +7.76] p=0.0000 wins 9/9 -> AHEAD; worst_own -2.42 [-5.83, +1.00] p=0.1411 wins 4/9; clean +0.12 [-0.65, +0.89] p=0.7355 wins 6/9 guardrail MET
+  agN_cut - plain: worst +12.76 [+3.46, +22.07] p=0.0133 wins 9/9 -> AHEAD; worst_own +7.93 [-2.31, +18.16] p=0.1120 wins 6/9; clean -0.91 [-2.64, +0.82] p=0.2610 wins 4/9 guardrail NOT MET
+  ag_cut - plain: worst +25.10 [+18.44, +31.76] p=0.0000 wins 9/9 -> AHEAD; worst_own +17.63 [+13.30, +21.97] p=0.0000 wins 9/9; clean -3.44 [-5.42, -1.46] p=0.0039 wins 0/9 guardrail NOT MET
+  strongest attack on each arm (mean accuracy over cells, %), and hard vs soft on own attacks:
+    plain     lowest  49.76 (plain/r0/prbcd_lr10/hard)
+    cosN_cut  lowest  51.35 (cosN_cut/r0/prbcd_lr10/soft); own hard min  56.15, own soft min  51.35
+    agN_cut   lowest  59.67 (agN_cut/r1/prbcd_lr10/soft); own hard min  62.36, own soft min  59.67
+    ag_cut    lowest  67.78 (ag_cut/r0/prbcd_tanh/hard); own hard min  67.78, own soft min  68.18
+
+# citeseer (15 cells)   mean accuracy (%): clean / worst-node (union) / worst_own
+  plain       75.90   37.68   45.47
+  cosN_cut    75.74   47.28   48.97
+  agN_cut     71.58   33.45   37.26
+  ag_cut      67.84   63.10   63.79
+  cosN_cut - plain: worst +9.60 [+7.95, +11.25] p=0.0000 wins 15/15 -> AHEAD; worst_own +3.50 [+0.85, +6.16] p=0.0132 wins 11/15; clean -0.16 [-0.76, +0.45] p=0.5913 wins 6/15 guardrail MET
+  agN_cut - plain: worst -4.23 [-16.73, +8.27] p=0.4796 wins 8/15 -> UNCLEAR; worst_own -8.21 [-21.80, +5.38] p=0.2159 wins 9/15; clean -4.32 [-6.86, -1.77] p=0.0027 wins 3/15 guardrail NOT MET
+  ag_cut - plain: worst +25.43 [+20.25, +30.61] p=0.0000 wins 15/15 -> AHEAD; worst_own +18.32 [+13.11, +23.52] p=0.0000 wins 14/15; clean -8.05 [-11.82, -4.28] p=0.0004 wins 0/15 guardrail NOT MET
+  strongest attack on each arm (mean accuracy over cells, %), and hard vs soft on own attacks:
+    plain     lowest  55.44 (plain/r0/prbcd_tanh/hard)
+    cosN_cut  lowest  60.59 (cosN_cut/r0/greedy/soft); own hard min  68.56, own soft min  60.59
+    agN_cut   lowest  56.29 (agN_cut/r1/greedy/soft); own hard min  56.50, own soft min  56.29
+    ag_cut    lowest  66.03 (ag_cut/r0/greedy/hard); own hard min  66.03, own soft min  66.50
+
+## Pre-set reading (ahead: mean >= +2, lower CI > 0; behind: upper CI < 0; within: CI inside (-2, +2))
+cora      cosN_cut  AHEAD   learner's prediction (ahead by >= 2): RIGHT
+cora      agN_cut   UNCLEAR   learner's prediction (ahead by >= 2): WRONG
+cora      ag_cut    AHEAD   learner's prediction (ahead by >= 2): RIGHT
+pubmed    cosN_cut  AHEAD   learner's prediction (ahead by >= 2): RIGHT
+pubmed    agN_cut   AHEAD   learner's prediction (ahead by >= 2): RIGHT
+pubmed    ag_cut    AHEAD   learner's prediction (ahead by >= 2): RIGHT
+citeseer  cosN_cut  AHEAD   learner's prediction (ahead by >= 2): RIGHT
+citeseer  agN_cut   UNCLEAR   learner's prediction (ahead by >= 2): WRONG
+citeseer  ag_cut    AHEAD   learner's prediction (ahead by >= 2): RIGHT
+hash 171f4fb67d34cc6c

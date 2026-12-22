@@ -1404,3 +1404,61 @@ A cut that holds because the restricted attack is weak against every model is a 
 - Within each 100-flip chunk, agN_cut's mask is stale (as in D8). ag_cut's mask is exact.
 - The MLP's errors are correlated across an edge's endpoints, so s is not a calibrated probability.
 - Metattack on GPU is not bit-deterministic.
+
+
+## Diagnostic D11: a pipeline-aware evasion attack on the hard cuts, three datasets, written 2026-12-21 before any run
+
+**Why.** Every attack on the cuts so far (D3–D10) was a Metattack aimed at a surrogate GCN; the cut acted only as a restriction. Pubmed had no attacked graphs. D11 closes two evaluation gaps: an attacker that optimises through the defence itself (cut + SAGE), and Pubmed. Settings are not retuned here: the learner chose to retune only the winning cut, after D10, on held-out attack seeds. A confirmatory test on fresh splits comes last.
+
+**Learner decisions (2026-12-21).**
+- Evasion first: reuse A16 Part A's weight-aware PRBCD/GRBCD suite.
+- Gradients through the hard cut: a soft stand-in for the attacker, with graphs scored on the real hard cut; refit between rounds for the cuts that depend on the graph.
+- Pubmed: the same evasion suite.
+- **Prediction:** at 20%, the best cut is ahead of plain SAGE by ≥ 2 points on worst-node accuracy.
+
+**Cells.** A16 Part A's 39 cells: (dataset, split, training seed); Cora 15, Citeseer 15, Pubmed 9. Same seeds (`seed_of("adapt", …)`), cell construction and settings (`best_settings`). Budget: 20% of undirected edges.
+
+**Arms** (each trained once on the clean graph with its cut computed on the clean graph):
+- **plain:** A16's plain SAGE (it must reproduce A16).
+- **cosN_cut:** keep a pair if the per-node Bayesian P(real) on the text cosine is ≥ 0.5.
+- **agN_cut:** the same with D10's class agreement.
+- **ag_cut:** keep a pair if agreement ≥ 0.5.
+
+The cut arms use node normalisation and cosB's settings, as in D6–D10. The MLP follows D10's recipe, with seed base 57,000,000 + the cell seed. All three cuts read text, so they are labelled text references. The per-node model is refit on any graph the defence receives, at test time. Its seeds are a deterministic function of the graph's edge set, so the attacker can simulate the defence exactly (white-box).
+
+**Attacks** (`pipe_attack.py`; CPU):
+- Each arm is wrapped so its cut is recomputed for any candidate edge list. The attack's edge mask m multiplies the 0/1 cut.
+  - **Hard variant:** coefficient = cut × m.
+  - **Soft variant:** the attacker optimises a smooth stand-in, coefficient = σ((score − 0.5)/0.05) × m (score = P(real) for cosN/agN, agreement for ag), which gives it a signal near the threshold. Every resulting graph is scored on the real hard cut. (A straight-through version, with the hard forward pass and a soft backward pass, was dropped before any run: at nodes whose every edge is cut, its gradient divides by about 1e-9.)
+- A16's four attacks (PRBCD lr 1, PRBCD lr 10, PRBCD tanh margin, GRBCD) in both variants are aimed at each cut arm.
+  - **cosN_cut and agN_cut:** two rounds. Round 0 attacks the cut fitted on the clean graph. Round 1 attacks the cut refit on round 0's most damaging graph, judged by the defence's own refit and the test accuracy the attacker can see. That's 16 attacks each.
+  - **ag_cut:** its mask doesn't depend on the graph, so one round of 8 attacks.
+  - **plain:** A16's four attacks with A16's seeds.
+- Every attack must stay within budget.
+
+**Scoring.** On the clean graph and on every attack graph aimed at any arm (union), each arm runs with the defence refit on that graph. **Worst-node accuracy** = the share of test nodes still right on the clean graph and on every graph, as in A16. Also reported:
+- worst_own (only the arm's own attacks);
+- clean accuracy;
+- accuracy per attack;
+- whether the hard or the soft variant was stronger.
+
+**Checks.**
+- plain's validation and clean test accuracy, and its accuracy on its own four attack graphs, are compared with A16. Gaps are counted, not fatal.
+- Each wrapped cut model must match its trained model on the clean graph (gap < 1e-4).
+- The score job's retrained models must match the attack job's validation accuracy.
+- The selfcheck tests that the hard variant gives cut edges zero gradient and the soft stand-in a finite, nonzero one.
+
+**Readings (per dataset and cut, paired over cells).** Δ = cut − plain on worst-node accuracy.
+- **Ahead:** mean ≥ +2 and lower CI > 0.
+- **Behind:** upper CI < 0.
+- **Within:** the CI lies inside (−2, +2).
+- Otherwise **unclear**.
+
+The learner's prediction is scored per cut and dataset (right if ahead). No cut is named "best" after the fact. Descriptive: Δ on worst_own and on clean accuracy (the A13 guardrail).
+
+**Limits.**
+- Evasion only: the model is trained on the clean graph. D3–D10 were poisoning, so the numbers aren't directly comparable.
+- Descriptive, with no multiplicity correction. Text references. The settings are borrowed (cosB's), not retuned.
+- The refit is outside the attacker's gradient. It enters only through rounds, and two rounds may not be enough.
+- PRBCD's relaxation is not a certificate: a stronger attack could exist.
+- Pubmed has 9 cells, not 15.
