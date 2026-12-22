@@ -1,0 +1,97 @@
+## Diagnostic D12: a fake-edge model learned from the attacked graph (points, paired over 15 graphs). hash 6954fb5297b37bbc
+Anchor calibration on pubmed (same in every job: True): {"k": 1, "ks": {"1": 0.27447840663307027, "2": 0.3625594359693318, "3": 0.41871405954855506, "5": 0.497764239496903}, "splits": [0, 1, 2]}
+Reproduction: 3 of 150 checks not exact  INSPECT BEFORE READING
+  not exact: cora_s2_a1 d8aware:cosN_cut_vs_d8 gap 0.0092
+  not exact: cora_s2_a3 meta:plain_vs_a16 gap 0.0005
+  not exact: cora_s2_a4 meta:cosN_cut_vs_d7 gap 0.0044
+
+# cora   anchor pairs 115
+mean test accuracy (%)
+  arm              clean       meta    d8aware  aware_lpN  aware_cap
+  plain            81.78      48.60      51.45      54.21      52.69
+  oNode            81.78      76.51      73.91      69.21      73.37
+  cosN_cut         81.54      76.65      56.44      55.62      58.32
+  lpN_cut          79.76      76.00      72.75      63.49      69.61
+  lpN_cap          80.79      55.99      58.41      57.69      54.17
+detection (cut edges / inserted surviving / real kept):
+  clean      cosN_cut        7     nan   0.999
+  clean      lpN_cut       737     nan   0.860
+  clean      lpN_cap       526     nan   0.900
+  meta       cosN_cut     1134   0.023   0.970
+  meta       lpN_cut      1806   0.015   0.843
+  meta       lpN_cap      1081   0.407   0.906
+  d8aware    cosN_cut      350   0.681   0.993
+  d8aware    lpN_cut      1788   0.032   0.840
+  d8aware    lpN_cap      1073   0.437   0.901
+  aware_lpN  cosN_cut       41   0.969   0.997
+  aware_lpN  lpN_cut      1976   0.407   0.720
+  aware_lpN  lpN_cap      1209   0.684   0.820
+  aware_cap  cosN_cut      321   0.705   0.994
+  aware_cap  lpN_cut      1765   0.090   0.832
+  aware_cap  lpN_cap       940   0.637   0.888
+fitted fake share per group (0/1/2 training endpoints), mean over graphs:
+  clean      0.165 0.171 0.179
+  meta       0.167 0.717 0.729
+  d8aware    0.177 0.698 0.745
+  aware_lpN  0.202 0.431 0.642
+  aware_cap  0.179 0.665 0.786
+  lpN_cut: win-back = own cut-aware - cosN_cut on D8's cut-aware +7.05 [+3.62, +10.48] p=0.0006 wins 13/15 -> SOME
+    ordinary - own cut-aware +12.51 [+10.03, +14.99] p=0.0000 wins 15/15 -> COLLAPSES
+    own cut-aware - plain +9.28 [+7.24, +11.31] p=0.0000 wins 15/15; ordinary - cosN_cut -0.65 [-1.62, +0.31] p=0.1695 wins 5/15
+    clean guardrail vs plain -2.02 [-2.52, -1.53] p=0.0000 wins 0/15 -> NOT MET
+    attacker: insertions eligible when made 1.000; eligible pair share (first refit) 0.156; flips at training nodes 754
+  lpN_cap: win-back = own cut-aware - cosN_cut on D8's cut-aware -2.27 [-4.44, -0.10] p=0.0413 wins 4/15 -> LITTLE
+    ordinary - own cut-aware +1.81 [-0.37, +4.00] p=0.0963 wins 11/15 -> UNCLEAR
+    own cut-aware - plain +1.49 [+0.51, +2.47] p=0.0058 wins 11/15; ordinary - cosN_cut -20.66 [-23.18, -18.15] p=0.0000 wins 0/15
+    clean guardrail vs plain -1.00 [-1.53, -0.47] p=0.0013 wins 2/15 -> MET
+    attacker: insertions eligible when made 1.000; eligible pair share (first refit) 0.199; flips at training nodes 969
+
+# citeseer   anchor pairs 92
+mean test accuracy (%)
+  arm              clean       meta    d8aware  aware_lpN  aware_cap
+  plain            75.89      47.69      56.87      59.75      55.50
+  oNode            75.89      75.75      74.82      71.31      74.80
+  cosN_cut         75.53      74.94      58.05      60.95      71.37
+  lpN_cut          75.37      74.62      72.12      68.49      72.57
+  lpN_cap          75.44      63.67      65.12      64.48      57.92
+detection (cut edges / inserted surviving / real kept):
+  clean      cosN_cut       21     nan   0.995
+  clean      lpN_cut        36     nan   0.991
+  clean      lpN_cap        21     nan   0.995
+  meta       cosN_cut      907   0.017   0.981
+  meta       lpN_cut       876   0.050   0.982
+  meta       lpN_cap       508   0.437   0.992
+  d8aware    cosN_cut      171   0.809   0.997
+  d8aware    lpN_cut       797   0.137   0.979
+  d8aware    lpN_cap       467   0.490   0.989
+  aware_lpN  cosN_cut       83   0.902   0.999
+  aware_lpN  lpN_cut       786   0.285   0.947
+  aware_lpN  lpN_cap       439   0.602   0.970
+  aware_cap  cosN_cut      713   0.200   0.987
+  aware_cap  lpN_cut       778   0.166   0.978
+  aware_cap  lpN_cap       336   0.655   0.988
+fitted fake share per group (0/1/2 training endpoints), mean over graphs:
+  clean      0.019 0.013 0.020
+  meta       0.023 0.704 0.665
+  d8aware    0.039 0.635 0.593
+  aware_lpN  0.046 0.437 0.711
+  aware_cap  0.030 0.629 0.810
+  lpN_cut: win-back = own cut-aware - cosN_cut on D8's cut-aware +10.43 [+8.25, +12.61] p=0.0000 wins 15/15 -> MOST
+    ordinary - own cut-aware +6.13 [+4.36, +7.90] p=0.0000 wins 14/15 -> DROPS
+    own cut-aware - plain +8.74 [+6.63, +10.85] p=0.0000 wins 15/15; ordinary - cosN_cut -0.32 [-0.95, +0.30] p=0.2887 wins 6/15
+    clean guardrail vs plain -0.52 [-1.04, -0.01] p=0.0469 wins 2/15 -> MET
+    attacker: insertions eligible when made 1.000; eligible pair share (first refit) 0.556; flips at training nodes 661
+  lpN_cap: win-back = own cut-aware - cosN_cut on D8's cut-aware -0.14 [-2.28, +2.01] p=0.8925 wins 7/15 -> LITTLE
+    ordinary - own cut-aware +5.75 [+3.13, +8.37] p=0.0003 wins 14/15 -> DROPS
+    own cut-aware - plain +2.42 [+0.90, +3.94] p=0.0042 wins 11/15; ordinary - cosN_cut -11.27 [-12.58, -9.97] p=0.0000 wins 0/15
+    clean guardrail vs plain -0.46 [-0.99, +0.07] p=0.0862 wins 4/15 -> MET
+    attacker: insertions eligible when made 1.000; eligible pair share (first refit) 0.586; flips at training nodes 797
+
+## Pre-set reading: win-back (MOST: > +10, lower CI > 0; SOME: +3..+10, lower CI > 0; LITTLE: upper CI < +3)
+cora      lpN_cut  SOME
+cora      lpN_cap  LITTLE
+citeseer  lpN_cut  MOST
+citeseer  lpN_cap  LITTLE
+Learner's prediction (Cora wins back most), lpN_cut: WRONG
+Learner's prediction (Cora wins back most), lpN_cap: WRONG
+hash 6954fb5297b37bbc

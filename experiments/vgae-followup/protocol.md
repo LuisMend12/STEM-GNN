@@ -1462,3 +1462,86 @@ The learner's prediction is scored per cut and dataset (right if ahead). No cut 
 - The refit is outside the attacker's gradient. It enters only through rounds, and two rounds may not be enough.
 - PRBCD's relaxation is not a certificate: a stronger attack could exist.
 - Pubmed has 9 cells, not 15.
+
+## Diagnostic D12: a fake-edge model learned from the attacked graph, written 2026-12-22 before any run
+
+**Why.** In D8 the cosine cut collapsed (Cora −20.30, Citeseer −16.88 points) against a Metattack that knew the 0.5 rule. Its fake side, f_fake, is a KDE of random non-edge cosines: a fixed curve the attacker can read. D12 replaces it with one learned from the graph the defence receives, and anchors the real side with data the attacker cannot touch.
+
+**Learner decisions (2026-12-22).**
+- Learn f_fake from the attacked graph (option A of four), with a per-node cap as a backstop.
+- f_real is pinned by **same-label training pairs** (every two training nodes with the same label, linked or not). A count showed same-label training *edges* are too few (Cora 10–22, Citeseer 2–5, Pubmed 0–1 per split).
+- f_fake is the **leftover** at the smallest share π that keeps it non-negative, with a **direction rule**: the fake share may not rise with cosine.
+- π and the leftover are fitted per training-endpoint group (0, 1, 2), with one pooled f_real.
+- The cap is tested both ways: the new cut alone, and with the cap.
+- **Prediction:** against a cut-aware attacker that knows and refits the new model, the fix wins back most of the collapse (more than 10 of Cora's 20.3 points).
+
+**Text exception.** Cosine reads node text, as in D3–D11. Every arm is a labelled text reference; no structure-only claim rests on D12.
+
+**The model** (`leftover_cut.py`; it never reads flip records, and reads labels only for training nodes).
+- Reference set R: the cosines of all same-label training pairs (i < j). It depends only on text and training labels, so it is identical on every version of a graph.
+- For edge group g, pool the group's undirected edge cosines E_g (label 1, weight 1/|E_g|) with R (label 0, weight 1/|R|). Fit c(s) = P(edge | s), non-increasing in s, by weighted pool-adjacent-violators on unique cosines (ties pooled first).
+- h(s) = (1 − c)/c, clipped to c ∈ [1e-6, 1 − 1e-6]. With balanced weights, c/(1 − c) = g_g(s)/f_real(s), where g_g = (1 − π_g)·f_real + π_g·f_fake is the density of the group's received edges (real and inserted mixed). So h estimates f_real/g_g, P(real | s) = (1 − π_g)·h(s), and h is non-decreasing (the direction rule: the fake share 1 − P does not rise with cosine). The smallest π_g keeping P ≤ 1 everywhere gives P = h / max h.
+- P(real | s) = min(1, h(s) / h_95), where h_95 is h at the 95th percentile of the group's edge cosines. This is the smallest-π estimate with a finite-sample guard: the exact version divides by max h, and a top block holding only a few edges could push every other edge's P toward zero. So the top 5% of edges by cosine get P = 1 by construction. The reported fake share is π_g = mean of 1 − P over the group's edges.
+- A group with fewer than 20 edges uses the pooled fit over all edges. Defence and attacker read the same curves, interpolated at a pair's cosine (computed from the same dense cosine matrix). The fit is deterministic: no seeds, no random pairs.
+- Expected behaviour, stated before any run: real edges have higher cosine than same-label pairs, so on a clean graph the direction rule should flatten c and cut few edges. Insertions that add mass at low cosine relative to R raise c there and get low P.
+
+**Arms** (0/1 weights, node normalisation, cosB's settings, D3's training seeds, as D6–D10):
+- **lpN_cut:** keep an edge if P(real) ≥ 0.5.
+- **lpN_cap:** the same, but each node may lose at most ⌊deg/2⌋ of its edges, using degree in the received graph. Its allowed cuts are its lowest-P edges with P < 0.5. An edge is cut only if both endpoints allow it, so no node loses more than half its edges. A node's allowance is consumed in one total order, (P, cosine, pair id), by every candidate whether or not the other endpoint allows it; the attacker's eligibility rule uses the same order.
+- **References:** plain SAGE; oracle oNode; cosN_cut (D7 and D8).
+
+**Attacks (Cora, Citeseer; D8's 30 graphs, 20%).**
+- **Ordinary:** D7's Metattack graph at 20%, plus the clean graph.
+- **Cut-aware (GPU), once against each new arm (60 attacks):** D8's loop. A16's Metattack, restricted only by the survival mask, as in D8 (D8 did not bar training nodes; R is built from pairs, so edits at training nodes cannot change it). Every 100 flips the attacker refits the new model on its current graph (exact: the fit is deterministic) and may insert only pairs that would survive.
+  - Against lpN_cut: P ≥ 0.5.
+  - Against lpN_cap: P ≥ 0.5, or the cap at either endpoint would restore the pair. That is, its rank among that endpoint's sub-0.5 edges, after insertion, is at or above ⌊(deg + 1)/2⌋.
+  - Deletions are always allowed. The mask is stale within each chunk, as in D8.
+- **Victims (CPU, 30 jobs):** every arm on the clean graph, the ordinary 20% graph and both cut-aware graphs.
+
+**Checks.**
+- Selfcheck on synthetic data: weighted PAVA is non-increasing, ties share a value, and block means are preserved. With f_real ~ N(0.6, 0.1²) and 20% fakes at N(0.2, 0.1²), P is non-decreasing with a maximum of 1, and the fitted fake share is within 0.1 of 0.2.
+- On a real graph:
+  - The attacker's dense P matches the defence's per-edge P.
+  - The cap never removes more than half a node's edges, and keeps a superset of lpN_cut's edges.
+  - Single-pair insertions that the cap-aware eligibility rule passes really survive the refit cap.
+- Reproduction:
+  - plain must match A16 and cosN_cut must match D7 on the ordinary 20% graph.
+  - cosN_cut on D8's cut-aware graph must match D8's saved accuracy.
+  - Gaps are counted, not fatal.
+- Short attacks (200 flips) against both arms must make at least one insertion, each eligible when made.
+
+**Readings (per dataset and new arm, paired over 15 graphs).**
+- **Win-back** W = the arm on its own cut-aware graph − cosN_cut on D8's cut-aware graph (same base graph).
+  - MOST: mean > +10 and lower CI > 0.
+  - SOME: +3 ≤ mean ≤ +10 and lower CI > 0.
+  - LITTLE: upper CI < +3.
+  - Otherwise UNCLEAR.
+- **The learner's prediction** is scored on Cora for each arm: right if MOST.
+- **Descriptive:**
+  - D8's hold / drop / collapse rule on Δ = ordinary 20% − own cut-aware.
+  - The clean guardrail vs plain (mean ≥ −1, lower CI > −2).
+  - Each arm − cosN_cut on the ordinary 20% graph.
+  - Each arm − plain on its own cut-aware graph.
+  - Detection: inserted edges surviving, real edges kept, edges cut.
+  - Fitted π per group.
+  - The attacker's eligible pair share.
+
+**Limits.**
+- Descriptive, with no multiplicity correction. Text references.
+- One attack family: meta-gradients on a surrogate GCN, with the cut acting only as a restriction (as D8).
+- The cap-aware rule ignores within-chunk interactions (several insertions at one node).
+- Fakes that look exactly like same-label pairs are undetectable by design. The direction rule lets high-cosine fakes pass, and this test measures how much that costs.
+- R is small on Pubmed (about 570 pairs), and Pubmed is not tested here.
+- Metattack on GPU is not bit-deterministic.
+
+### D12 amendment A (2026-12-22, before any full run): a nearest-neighbour anchor for f_real
+**Why.** The D12 selfcheck and a read-only check on all 30 graphs (clean and D7's ordinary 20% graphs only, no attacks run) showed the all-pairs anchor sits far below real edges. Median real-edge cosine exceeds the same-label pairs' median by +0.17 (Cora) and +0.29 (Citeseer). On the ordinary 20% graphs, 35% / 48% of insertions survived the cut (cosN about 2%). No cut-aware attack had been run.
+
+**Learner decisions (2026-12-22).**
+- Anchor R = for each training node, the cosine to its k most similar same-label training nodes; pairs deduplicated, ties broken by node index. Text and training labels only.
+- k ∈ {1, 2, 3, 5} is chosen on **Pubmed's** three clean graphs (Pubmed is not in D12's test): the k with the smallest mean two-sample KS statistic between R's cosines and all real-edge cosines, ties to the smaller k. The learner first chose calibration on attack seed 0, then switched to Pubmed after the leak was raised (all attack seeds of a split share one clean graph).
+- The calibration is recomputed deterministically in every job and recorded. One k serves both Cora and Citeseer.
+- **Prediction (descriptive, scored per dataset):** on D7's ordinary 20% graphs, 5–20% of inserted edges survive lpN_cut.
+- Everything else in D12 is unchanged: model, arms, attacks, readings, and the MOST/SOME/LITTLE win-back prediction.
+
+**Limits.** k is fitted on a different dataset (60 training nodes, 3 classes), so it may not transfer. The anchor still comes from 20 training nodes per class.

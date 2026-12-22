@@ -473,3 +473,55 @@ Pre-set reading MIXED on both datasets; "Bayesian adds over a plain cosine cutof
 - **Learner prediction (ahead by ≥ 2):** right in 7 of 9 cut–dataset pairs; wrong for agN_cut on Cora and Citeseer; right on all three for cosN_cut.
 - **Caveats:** cosN_cut's own-attack gain is smaller (Cora +2.25, Citeseer +3.50, Pubmed −2.42 n.s.). Soft stand-in attacks gave lower minima than hard ones on Pubmed and Citeseer (51.35 vs 56.15; 60.59 vs 68.56); minima from this suite, not a bound. Evasion, not poisoning, so D11 does not overturn D8.
 - **Codex fact-check:** GO after qualifying ag_cut's MLP explanation (interpretation), the union-vs-own inference, the soft-attack "upper bound" wording, and the threat-model causality.
+
+## 2026-12-22 Diagnostic D12 written: leftover fake-edge model (protocol, script, Codex review, selfcheck submitted)
+- **Learner approved** writing the script and running the selfcheck.
+- **Protocol:** D12 section in protocol.md, written before any run. Win-back W = new arm on its own cut-aware graph − cosN_cut on D8's cut-aware graph; MOST > +10, SOME +3..+10, LITTLE upper CI < +3. Prediction scored on Cora (right if MOST).
+- **Fixed before any run:** P = min(1, h / h_95), a finite-sample guard for smallest-π; groups under 20 edges use the pooled fit. D8 did not bar training nodes, and the protocol now says so (R is pairs, so it is unaffected).
+- **Codex NO-GO; verified fixes applied:** one total order (P, cosine, pair id) shared by the cap and the attacker's rule; the cap check must test at least one pair; a synthetic comparison with the true posterior; a hand-worked PAVA case. The protocol now defines g_g as the received-edge mixture density.
+- **Rejected:** "h estimates the wrong ratio" (Codex read g_g as the fake density; with balanced weights h = f_real/g_g and P = h/max h follows from the mixture); "the cap should count only actual cuts" (the pre-registered rule counts every candidate, which keeps the attacker's rule exact).
+- **Submitted:** selfcheck 35652003 (GPU), hash de5c5d4bf9b145ef. The full jobs wait for the learner after the selfcheck.
+- **Selfcheck PASSED** (35652003, run hash 69e318b08b116c74, file hash de5c5d4bf9b145ef; 151 s). Every check passed, including exact reproduction of D7, D8 and A16 on cora_s0_a0, a synthetic posterior error of 0.012, and 100/100 cap-only insertions surviving.
+- **One-graph anecdote (cora_s0_a0; not a result):**
+  - Clean: lpN cuts 0 edges (fitted fake share 0 in every group); accuracy 82.01 vs cosN_cut 82.11 vs plain 83.37.
+  - Ordinary 20%: lpN cuts 610 edges vs cosN's 1106; 39.7% of insertions survive (cosN 2.3%); accuracy 68.42 vs cosN_cut 78.00; the cap 54.69. Group 0 (no training endpoint) gets fake share 0.
+  - D8's cut-aware graph: lpN cuts 12 edges and 98.8% of insertions survive; 53.19 vs cosN_cut 69.78.
+  - The short attacks found every pair eligible at the first refit.
+- **Hypothesis (unverified):** same-label training pairs spread to lower cosine than real edges, so the direction rule flattens the fit and the leftover finds little, especially in group 0. Raised with the learner before the full run.
+- **Learner decision (2026-12-22):** measure the shift before any full run.
+- **Shift check (read-only, CPU, all 30 graphs, scratch_checks/shift_check.py; Codex-checked, wording corrected):**
+  - The shift is confirmed and large. Median real-edge cosine exceeds the same-label pairs' median by +0.171 (Cora) and +0.292 (Citeseer); only 13.1% / 2.7% of real edges fall below the pairs' median.
+  - Inserted-edge medians (0.11–0.18) lie in the lower part of R (R's 10th–25th percentiles are 0.11–0.21). Interpretation: relative to R, many fakes look like ordinary same-label pairs.
+  - Ordinary Metattack's insertions are mostly in group 1 (one training endpoint): 947 of 999 per graph on Cora, 813 of 841 on Citeseer. Group 0 gets 12–14, so its fake share of 0 had little to find.
+  - Fitted fake share on the 20% graphs, group 1: 0.376 / 0.337. Across all insertions, 34.9% / 48.0% survive (cosN about 2%).
+  - Real-edge 10th percentiles sit at or above inserted-edge 90th percentiles in every group except Cora group 2.
+  - Clean graphs: fake share 0 and nothing cut in every group.
+- **Status:** the anchor as designed fails on ordinary Metattack before any adaptive attack. The full D12 run is not submitted; the learner chooses the next step.
+- **Learner decision (2026-12-22):** try a nearest-neighbour anchor: each training node's k most similar same-label training nodes. The learner chose to calibrate k on attack seed 0; I raised that every attack seed of a split shares one clean graph, so that leaks; the learner switched to calibrating on **Pubmed** (not in D12's test), using the smallest mean KS statistic over k ∈ {1, 2, 3, 5}.
+- **Learner prediction:** 5–20% of ordinary insertions survive the new cut at 20%.
+- **Built:** protocol "D12 amendment A"; leftover_cut.py edited in place (no results had been saved under the old version). Codex NO-GO; accepted: a hand-built k-NN case (tie, self, other class, dedup) and a Pubmed-split check. Rejected: "dense 19,717² matrix" (reference() uses training nodes only, 60×60 on Pubmed).
+- **Submitted:** selfcheck 35652701 (GPU) and the read-only detection check 35652702 (CPU, clean and ordinary 20% graphs only); hash 7f844e6187824574.
+- **Selfcheck PASSED** (35652701, run hash 6954fb5297b37bbc). Pubmed calibration picked **k = 1** (mean KS 0.274 vs 0.363 / 0.419 / 0.498 for k = 2 / 3 / 5). Codex fact-check: GO after qualifying the clean-cost explanation.
+- **Detection check (30 graphs, read-only):**
+  - Anchor median 0.507 (Cora) / 0.512 (Citeseer) vs real-edge median 0.488 / 0.588; about 115 / 92 pairs per graph.
+  - Inserted edges surviving lpN_cut on the ordinary 20% graphs: **Cora 1.5%, Citeseer 5.0%** (all-pairs anchor 34.9% / 48.0%).
+  - **Learner prediction (5–20%):** Cora below the range (better than predicted); Citeseer at the lower boundary.
+  - Clean graphs: Cora cuts 737 edges (fake share about 0.17 in every group); Citeseer 36 (about 0.02). Interpretation: the Pubmed-picked k sits slightly above Cora's real edges, which puts Cora's clean guardrail at risk.
+- **One-graph anecdote (cora_s0_a0):**
+  - Clean: 80.61 lpN vs 82.11 cosN vs 83.37 plain.
+  - Ordinary 20%: 78.63 vs 78.00.
+  - D8's graph (aimed at cosN): lpN lets 2.9% through (cosN 50.9%), 71.13 vs 69.78.
+  - Short attacks: eligible pair share at the first refit 16% (lpN) / 20% (cap), vs 100% with the all-pairs anchor. The cap lets 41% of ordinary insertions survive.
+- **Pending:** the learner's go/no-go on the 60 GPU attacks and 30 victims.
+- **Learner approved the full D12 run (2026-12-22).** Hash 7f844e6187824574 (same as the passed selfcheck). Attacks 35653952 (60 GPU, 10 at a time, --requeue) → victims 35653953 (30 CPU) → analysis 35653954 (writes experiments/vgae-followup/leftover_cut_analysis.txt). The watcher alerts on failure, timeout or a dependency that can never be met.
+
+## ✦ Result: D12 leftover fake-edge model (2026-12-22)
+---
+- All 90 jobs completed (run hash 6954fb5297b37bbc, file 7f844e6187824574). Analysis: experiments/vgae-followup/leftover_cut_analysis.txt. Codex fact-check: no wrong numbers; causal wording softened, cap survival range corrected to 41-49%.
+- Win-back (lpN_cut own cut-aware - cosN_cut on D8 graph): Cora +7.05 [+3.62,+10.48] SOME; Citeseer +10.43 [+8.25,+12.61] MOST. lpN_cap LITTLE on both.
+- Learner prediction (MOST on Cora): WRONG (SOME).
+- lpN_cut under its own cut-aware attack: Cora 76.00 -> 63.49 (COLLAPSES), Citeseer 74.62 -> 68.49 (DROPS); still +9.28 / +8.74 over plain.
+- Ordinary Metattack: lpN_cut ties cosN_cut (-0.65, -0.32).
+- Clean guardrail: Cora NOT MET (-2.02; 737 edges cut, fitted fake share ~0.17 on clean graph); Citeseer MET (-0.52).
+- lpN_cap is a loophole (41-49% of insertions survive; -20.66 / -11.27 vs cosN_cut under ordinary attack). Drop it.
+- Reproduction 3/150 not exact, largest 0.0092 points.
