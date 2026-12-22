@@ -525,3 +525,82 @@ Pre-set reading MIXED on both datasets; "Bayesian adds over a plain cosine cutof
 - Clean guardrail: Cora NOT MET (-2.02; 737 edges cut, fitted fake share ~0.17 on clean graph); Citeseer MET (-0.52).
 - lpN_cap is a loophole (41-49% of insertions survive; -20.66 / -11.27 vs cosN_cut under ordinary attack). Drop it.
 - Reproduction 3/150 not exact, largest 0.0092 points.
+
+## ✦ Decision: group-0 anchor for f_real (2026-12-22)
+---
+- Learner chose: try the group-0 anchor first (over randomised cut and Gibbs hybrid).
+- Shift check first (read-only, no training): group-0 edges vs true real edges in groups 1-2, fakes inside group 0, preview cut with g0 anchor vs k-NN anchor, on clean/meta/d8aware/aware_lpN graphs.
+- Anchor set: all group-0 edges as received (no trimming).
+- Prediction: Cora lpN_cut clean cost passes the guardrail with the group-0 anchor.
+- Expected design consequence to watch: with the anchor equal to group 0's own edges, group 0's curve is near flat, so group 0 is almost never cut.
+
+## ✦ Result: group-0 shift check (2026-12-22)
+---
+- Read-only (job 35659713, leftover_cut.py 7f844e6187824574). Script and output: scratchpad g0_check.py / g0_out.txt.
+- Group-0 edges match true real edges of groups 1-2: median gap -0.001..+0.013, mean KS 0.05-0.09 on all four graph types, both datasets.
+- Clean: g0 anchor cuts 3 (Cora) / 0 (Citeseer) edges, real kept 0.999 / 1.000 (k-NN anchor: 737 / 36).
+- Metattack: inserted surviving 5.4% / 4.4% (k-NN 1.5% / 5.0%); real kept 0.984 / 0.993 (k-NN 0.843 / 0.982).
+- D8 graph: surviving 11.5% / 13.4% (k-NN 3.2% / 13.7%).
+- Blind spot: group 0's fitted fake share is 0.000 (anchor = group 0's own edges), so essentially no group-0 edge is cut; all cuts fall in groups 1-2. Attackers already put 7-10% (D8) and 23-32% (lpN-aware) of fakes in group 0; anchor contamination up to 5.9%.
+- Codex: claim "group 0 never cut" was flagged WRONG citing total cut counts; rejected after checking (cut counts are totals over all groups; a mean fake share < 0.0005 allows at most a handful of group-0 cuts). Softened "nothing is cut / attacker can" to an untested risk.
+- Prediction (Cora clean passes guardrail): cut preview strongly favours it (3 edges cut); accuracy not yet measured.
+
+## ✦ Result: pooled curve for group 0, preview (2026-12-22)
+---
+- Learner chose option A (pooled curve for group-0 edges). Read-only preview (scratchpad g0p_check.py / g0p_out.txt).
+- Clean unchanged: 3 / 0 edges cut, 0 group-0 cuts.
+- Metattack: cuts 184 (Cora) / 122 (Citeseer) group-0 edges. Cora real kept 0.984 -> 0.951; Cora group-0 fakes are ~12 per graph (1.2% of ~1000), so at least ~170 of the 184 cuts are real edges. Citeseer survival 4.4% -> 2.8%, real kept 0.993 -> 0.967.
+- D8 graph: Cora 4 group-0 cuts, 97.4% of group-0 fakes survive; Citeseer 406 cuts, 3.5% survive, overall real kept 0.987 -> 0.911.
+- lpN-aware graph: ~100% of group-0 fakes survive on both.
+- Codex: flagged claim 3 (cuts mostly real) WRONG; rejected after arithmetic (≤ ~12 group-0 fakes vs 184 cuts; real-kept drop matches ~170 real edges). Softened interpretation: consistent with the pooled curve cutting low-cosine group-0 edges, cosines of cut edges not printed.
+- Reading: option A does not close the group-0 blind spot against the cut-aware attackers (Cora D8, lpN-aware) and adds real-edge loss elsewhere. Decision pending.
+
+## ✦ Decision: D13 design (2026-12-22)
+---
+- Learner chose: run D13 with the group-0 anchor, no pooled curve for group 0.
+- Graphs: reuse D12 (clean, meta, d8aware, aware_lpN) + new g0-aware attack (30 GPU jobs). Primary reading: clean guardrail.
+- Predictions: Cora clean guardrail passes; g0-aware attacker puts under 30% of fresh insertions in group 0.
+- Protocol section written in protocol.md before any run. Script group0_cut.py (hash 18cf4016f32c8a7a). Codex review: GO, no findings. Selfcheck job 35659918 submitted.
+- D13 full run submitted: attacks 35659989 (30), victims 35659990, analysis 35659991 (selfcheck PASSED, run hash afccdf906c496d9a).
+
+## ✦ Decision: parallel work while D13 runs (2026-12-22)
+---
+- MLP accuracy already known from D10 (same 30 graphs): Cora 70.04, Citeseer 68.62, identical on every edge-attacked graph. Above lpN_cut under its own aware attack on Cora (63.49), about equal on Citeseer (68.49).
+- Running read-only checks: per-node GNN vs MLP check (job 35660299) and a validation-chosen global mix (job 35660541).
+- Learner prediction (global mix): beats lpN_cut alone by 1+ point on ordinary Metattack graphs.
+- D12 slide (leftovercut) and updated next slide added to the deck (version 1797976522-b3f4); Codex check: one wording fix applied ("running" -> "submitted"), one claim rejected (41%/44% are the ordinary-graph values).
+- D14 skeleton mix_cut.py written (reusable parts only; gate, attack and readings left to the learner).
+
+## ✦ Decision: pseudo-label check (2026-12-22)
+---
+- New approach from the evidence: learn from the nearly clean region (group-0 edges) with MLP pseudo-labels, since Metattack works through training nodes.
+- Learner chose: group-0 edges only (train and predict); MLP-confidence cutoff 0.5/0.7/0.9 chosen on validation (ties: higher). Prediction: on D8's graphs the pseudo-label GNN lands above the MLP.
+- Read-only check (scratchpad pl_check.py), array 35661118 + report 35661119 -> scratch_checks/pl_report.txt. Arms: g0_only (control), pl_g0, pl_full; references from D12's saved accuracies.
+- Codex review NO-GO: test nodes can get pseudo-labels (kept: transductive self-training, true labels never used; disclosed in the report); report crash on empty selections (fixed before the report runs).
+
+## ✦ Result: pseudo-label check (2026-12-22)
+---
+- Read-only, 30 graphs (scratchpad pl_report.txt). pl_g0 is flat across graph types: Cora 75.27-75.63, Citeseer 73.61-73.96 (clean, Metattack, D8, lpN-aware).
+- Prediction (pl_g0 above the MLP on D8's graphs): RIGHT, +5.42 Cora / +5.02 Citeseer (14/15 wins each).
+- vs cuts: ties under ordinary Metattack; D8 graph +2.71/+1.52 over lpN_cut, +19.0/+15.6 over cosN_cut; lpN-aware graph +11.78/+5.13 over lpN_cut.
+- Clean cost vs plain: -6.15 Cora, -1.93 Citeseer.
+- g0_only (no pseudo-labels) 72.6/72.4 on every graph; pseudo-labels add ~2.8/1.5. pl_full (pseudo-labels, full graph) 61.65/62.74 under Metattack (interpretation, not isolated: dropping training-node edges matters).
+- No attack here knew pl_g0 (all graphs predate it). Test nodes can get MLP pseudo-labels (transductive).
+- Codex fact-check applied (softened causal claim 6).
+
+## ✦ Result: prior-art check on the pseudo-label approach (2026-12-22)
+---
+- Nearest prior work: STRG (Li et al., ICLR 2023, App. A.8): MLP top-m pseudo-labels, GCN trained where structure is clean, same motivation (Metattack concentrates at training nodes). Non-adaptive only.
+- Tip 6 (same paper): Jaccard/GNNGuard on training-node structure only beats the full versions.
+- Gosch et al. NeurIPS 2023: self-training drives transductive robustness; warns about leakage via pseudo-labels on clean test nodes -> run an inductive variant.
+- beta-GNN: global GNN/MLP mix; per-node gate not found in this pass. No adaptive evaluation of any of these found.
+- Brief: reports/pseudo_label_defence.md; notes research_notes/pseudo_label_defence/prior-art.md; papers in papers/pseudo_label_defence/ (gitignored, per learner's request). Rigor review running.
+
+## ✦ Result: global GNN/MLP mix check (2026-12-22)
+---
+- Read-only (scratchpad gmix_check.py / gmix_out.txt); one MLP weight per graph chosen on validation nodes (which the models also early-stop on).
+- Prediction (mix beats lpN_cut by 1+ point on ordinary Metattack): WRONG, +0.48 Cora [+0.02, +0.94], +0.37 Citeseer [-0.22, +0.96].
+- Clean: no change (mean differences -0.02..+0.23). Attacked graphs where cuts fail: mix lifts every arm to at or above the MLP (70.04 / 68.62), e.g. lpN_cut +2.00/+1.57 (D8), +7.53/+2.80 (lpN-aware). Chosen MLP weight rises on attacked graphs (Cora plain 0.11 clean -> 0.87-0.94).
+- Best mix on lpN-aware graphs (lpN_cut+mix 71.02 / 71.29) stays below pl_g0 (75.27 / 73.61). Fixed 50/50 worse than chosen weight everywhere. 1/180 reproduction checks not exact (0.005).
+- Codex fact-check: softened "tracks damage" to an association; noted CIs on claim 1.
+- Rigor review done (Claude + Codex, reviews in reports/reviews/pseudo_label_defence_review_*.md). Verified and applied: STRG code drops training labels from the GCN loss, pseudo-labels only test nodes, keeps all edges, and scores pseudo-labelled test nodes against MLP guesses (utils.py line 30); 95% corrected to 98.8% / 98.3% touching a training node; tables split into published vs in-repo; SimP-GCN added (not read in full); Gosch leakage reframed (evasion setting; ours is transductive); absence claims scoped. Next per brief: STRG replica arms with true-label scoring, inductive variant, PR-BCD / Metacon attacks.

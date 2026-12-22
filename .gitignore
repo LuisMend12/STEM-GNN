@@ -4,3 +4,6 @@ data/
 ckpts/
 logs/
 cache_data/
+
+# Downloaded papers for reading (not tracked)
+papers/

@@ -1545,3 +1545,24 @@ The learner's prediction is scored per cut and dataset (right if ahead). No cut 
 - Everything else in D12 is unchanged: model, arms, attacks, readings, and the MOST/SOME/LITTLE win-back prediction.
 
 **Limits.** k is fitted on a different dataset (60 training nodes, 3 classes), so it may not transfer. The anchor still comes from 20 training nodes per class.
+
+## Diagnostic D13: the group-0 anchor for f_real, written 2026-12-22 before any run
+
+**Why.** D12's k-NN anchor (k = 1 same-label training pairs, chosen on Pubmed) made the model believe about 17% of clean Cora edges are fake, so lpN_cut failed the clean guardrail on Cora (−2.02). A read-only check (no training, run before this section was written; script `scratch_checks/g0_check.py`) found that edges with no training endpoint ("group 0") look like the true real edges of groups 1–2 (median gap −0.001..+0.013, mean KS 0.05–0.09 on clean, Metattack, D8 and lpN-aware graphs) and that ordinary attacks put few fakes there (1–2%). A second preview of a pooled curve for group 0 added real-edge loss and caught almost no group-0 fakes on the cut-aware graphs, so the learner chose to run without it.
+
+**Learner decisions.** Anchor = all group-0 edges of the received graph, as received (no trimming). No special curve for group 0. Graphs: reuse D12's clean, Metattack (20%), D8 cut-aware and lpN-aware graphs, plus a new cut-aware attack against the g0 rule. Primary reading: the clean guardrail. Predictions: Cora's clean guardrail passes; the g0-aware attacker puts under 30% of its inserted edges in group 0.
+
+**Model (g0_cut).** On the received graph, R = the text cosines of all undirected edges with 0 training endpoints. Everything else is D12's model unchanged (`leftover_cut.fit_model`: per-group weighted PAVA of P(edge | s) against R, h = (1 − c)/c, P = min(1, h/h_95), groups with fewer than 20 edges use the pooled curve). Keep edges with P ≥ 0.5; 0/1 weights, node normalisation, cosB's settings, D3's seeds. Known by construction: group 0's own curve compares group 0 with itself, so its edges get P ≈ 1 and are essentially never cut (fitted group-0 fake share 0.000 in the check). If a graph has fewer than 20 group-0 edges the job stops.
+
+**Arms.** plain, oNode, cosN_cut, lpN_cut (D12, k-NN anchor; references), g0_cut.
+
+**Graphs.** clean; meta (D7's ordinary 20%); d8aware (D8's cut-aware graph); aware_lpN (D12's attack on lpN_cut); aware_g0 (new): D8's loop against g0_cut: Metattack (DeepRobust, 20% budget, same surrogate and seeds as D12), the attacker refits the g0 model on its current graph every 100 flips and may only insert pairs whose dense P ≥ 0.5 (deletions unrestricted; training nodes not barred, as in D8 and D12). 30 graphs (15 Cora, 15 Citeseer), 30 GPU attack jobs, 30 CPU victim jobs.
+
+**Checks (selfcheck, before submitting).** The anchor equals the group-0 edge cosines; dense P equals per-edge P; the fit is deterministic; on graph 0 the reference arms reproduce D12's saved victim values on clean, meta, d8aware and aware_lpN (within `oc.EXACT`); a 200-flip g0-aware attack makes at least one insertion and every insertion is eligible when made. Full run: the same reproduction on every graph; any non-exact check is printed before the readings.
+
+**Readings.**
+- Primary, per dataset: clean guardrail g0_cut − plain on clean graphs, MET if mean ≥ −1 and lower CI > −2 (`be.guardrail`).
+- Secondary: win-back = g0_cut on aware_g0 − cosN_cut on d8aware (MOST > +10 with lower CI > 0; SOME +3..+10 with lower CI > 0; LITTLE upper CI < +3; else UNCLEAR); ordinary − own aware with D8's rule (HOLDS hi < 2; COLLAPSES mean > 10; DROPS 2..10 with lo > 0); own aware − plain; g0_cut − lpN_cut on clean and meta.
+- Descriptive: detection (edges cut, inserted surviving, real kept) for the cut arms on every graph; share of the attacker's fresh insertions with 0 training endpoints for meta, d8aware, aware_lpN and aware_g0 (prediction scored on aware_g0 per dataset: under 30%).
+
+**Limits.** Text cosine is a reference score (approved exception), not structure-only. Descriptive diagnostic on 15 graphs per dataset; Pubmed not tested. The anchor is computed from the attacked graph, so an attacker can contaminate it; aware_g0 measures that only for a Metattack-style attacker with refits every 100 flips.
