@@ -1,0 +1,147 @@
+NOTE (2026-12-25): the abst/abstV/abst_val/strgA05/strgAval rows are VOID (absolute 0.5 cutoff selected 0 nodes on near-flat graphs; see rank_abstention_analysis.txt). The Cora Qwen rows (mlpQ, strgQ_ens, voteQ) are valid.
+
+Abstain on MLP-unsure nodes (A) and Qwen-augmented MLP on Cora (B). TRUE test labels; no test-label tuning (t = 0.5 fixed; strgAval's t on validation). Tables on the 12 non-seed-0 graphs per dataset, as before. B is not adaptive.
+
+# cora: 12 evaluation graphs
+  arm         clean   meta    sa1    sa2   rand   st80  stall   vatk   worst (kind)
+  mlp         69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87    69.87 (meta)
+  strg_ens    79.06  79.23  79.24  78.43  78.41  75.73  75.99  75.42    75.42 (vatk)
+  strgA05     50.81  50.48  50.74  50.23  50.19  48.67  49.23  48.40    48.40 (vatk)
+  strgAval    79.03  78.65  78.54  77.95  78.15  75.84  75.66  74.69    74.69 (vatk)
+  voteC       80.11  79.34  79.43  78.90  79.24  76.88  77.74  76.29    76.29 (vatk)
+  voteD       80.22  79.63  79.57  79.11  79.49  76.99  77.69  76.62    76.62 (vatk)
+  abst        51.10  50.56  50.75  50.40  50.44  48.88  49.73  48.79    48.79 (vatk)
+  abstV       75.39  74.48  74.56  73.25  74.64  72.88  73.25  71.85    71.85 (vatk)
+  abst_old    79.44  79.35  79.27  78.61  78.60  76.01  76.54  75.76    75.76 (vatk)
+  abst_val    79.22  78.65  78.54  78.10  78.24  76.04  76.05  74.93    74.93 (vatk)
+  mlpQ        72.76  72.76  72.76  72.76  72.76  72.76  72.76  72.76    72.76 (meta)
+  strgQ_ens   79.94  79.50  79.83  78.80  79.36  77.14  77.10  76.31    76.31 (vatk)
+  voteQ       80.61  79.88  80.02  79.13  79.73  77.72  78.54  77.34    77.34 (vatk)
+  paired differences (12 graphs):
+    clean  abst     - voteC    -29.00 [-48.09, -9.92] p=0.0065 wins 2/12
+    meta   abst     - voteC    -28.77 [-47.42, -10.13] p=0.0060 wins 1/12
+    sa1    abst     - voteC    -28.68 [-47.40, -9.96] p=0.0062 wins 1/12
+    sa2    abst     - voteC    -28.50 [-47.12, -9.88] p=0.0063 wins 2/12
+    rand   abst     - voteC    -28.80 [-47.48, -10.11] p=0.0060 wins 2/12
+    st80   abst     - voteC    -28.00 [-45.55, -10.45] p=0.0049 wins 1/12
+    stall  abst     - voteC    -28.01 [-45.91, -10.11] p=0.0055 wins 1/12
+    vatk   abst     - voteC    -27.50 [-44.96, -10.04] p=0.0053 wins 3/12
+    clean  abstV    - voteC    -4.71 [-7.89, -1.53] p=0.0075 wins 2/12
+    meta   abstV    - voteC    -4.86 [-8.06, -1.66] p=0.0066 wins 1/12
+    sa1    abstV    - voteC    -4.87 [-8.08, -1.67] p=0.0065 wins 1/12
+    sa2    abstV    - voteC    -5.66 [-9.56, -1.76] p=0.0086 wins 3/12
+    rand   abstV    - voteC    -4.59 [-7.62, -1.57] p=0.0065 wins 2/12
+    st80   abstV    - voteC    -4.00 [-6.55, -1.45] p=0.0055 wins 2/12
+    stall  abstV    - voteC    -4.49 [-7.52, -1.47] p=0.0074 wins 2/12
+    vatk   abstV    - voteC    -4.44 [-7.34, -1.53] p=0.0064 wins 3/12
+    clean  abst_old - voteC    -0.66 [-1.11, -0.22] p=0.0075 wins 3/12
+    meta   abst_old - voteC    +0.02 [-0.04, +0.08] p=0.5603 wins 2/12
+    sa1    abst_old - voteC    -0.16 [-0.54, +0.22] p=0.3694 wins 4/12
+    sa2    abst_old - voteC    -0.29 [-0.58, -0.00] p=0.0470 wins 5/12
+    rand   abst_old - voteC    -0.63 [-1.15, -0.11] p=0.0211 wins 2/12
+    st80   abst_old - voteC    -0.87 [-1.46, -0.28] p=0.0081 wins 3/12
+    stall  abst_old - voteC    -1.20 [-2.09, -0.32] p=0.0123 wins 0/12
+    vatk   abst_old - voteC    -0.52 [-0.97, -0.08] p=0.0245 wins 3/12
+    clean  abst_val - voteC    -0.88 [-1.89, +0.12] p=0.0798 wins 3/12
+    meta   abst_val - voteC    -0.69 [-1.52, +0.14] p=0.0953 wins 4/12
+    sa1    abst_val - voteC    -0.89 [-1.76, -0.02] p=0.0454 wins 2/12
+    sa2    abst_val - voteC    -0.81 [-1.63, +0.01] p=0.0533 wins 3/12
+    rand   abst_val - voteC    -1.00 [-1.92, -0.08] p=0.0364 wins 3/12
+    st80   abst_val - voteC    -0.84 [-1.63, -0.05] p=0.0383 wins 4/12
+    stall  abst_val - voteC    -1.69 [-2.98, -0.40] p=0.0150 wins 3/12
+    vatk   abst_val - voteC    -1.35 [-2.67, -0.04] p=0.0450 wins 2/12
+    clean  strgA05  - strg_ens -28.25 [-47.11, -9.39] p=0.0071 wins 3/12
+    meta   strgA05  - strg_ens -28.75 [-47.41, -10.09] p=0.0060 wins 1/12
+    sa1    strgA05  - strg_ens -28.49 [-47.22, -9.77] p=0.0065 wins 1/12
+    sa2    strgA05  - strg_ens -28.20 [-46.81, -9.59] p=0.0066 wins 3/12
+    rand   strgA05  - strg_ens -28.22 [-46.57, -9.86] p=0.0061 wins 2/12
+    st80   strgA05  - strg_ens -27.06 [-44.36, -9.76] p=0.0055 wins 2/12
+    stall  strgA05  - strg_ens -26.76 [-44.44, -9.09] p=0.0067 wins 1/12
+    vatk   strgA05  - strg_ens -27.02 [-44.30, -9.74] p=0.0055 wins 2/12
+    clean  mlpQ     - mlp      +2.89 [+1.69, +4.09] p=0.0002 wins 11/12
+    meta   mlpQ     - mlp      +2.89 [+1.69, +4.09] p=0.0002 wins 11/12
+    sa1    mlpQ     - mlp      +2.89 [+1.69, +4.09] p=0.0002 wins 11/12
+    sa2    mlpQ     - mlp      +2.89 [+1.69, +4.09] p=0.0002 wins 11/12
+    rand   mlpQ     - mlp      +2.89 [+1.69, +4.09] p=0.0002 wins 11/12
+    st80   mlpQ     - mlp      +2.89 [+1.69, +4.09] p=0.0002 wins 11/12
+    stall  mlpQ     - mlp      +2.89 [+1.69, +4.09] p=0.0002 wins 11/12
+    vatk   mlpQ     - mlp      +2.89 [+1.69, +4.09] p=0.0002 wins 11/12
+    clean  voteQ    - voteC    +0.50 [-0.06, +1.06] p=0.0740 wins 8/12
+    meta   voteQ    - voteC    +0.55 [-0.19, +1.28] p=0.1281 wins 8/12
+    sa1    voteQ    - voteC    +0.59 [-0.25, +1.43] p=0.1485 wins 7/12
+    sa2    voteQ    - voteC    +0.23 [-0.44, +0.90] p=0.4653 wins 9/12
+    rand   voteQ    - voteC    +0.49 [-0.26, +1.25] p=0.1802 wins 9/12
+    st80   voteQ    - voteC    +0.84 [-0.11, +1.79] p=0.0785 wins 10/12
+    stall  voteQ    - voteC    +0.80 [-0.03, +1.63] p=0.0567 wins 10/12
+    vatk   voteQ    - voteC    +1.06 [+0.28, +1.83] p=0.0118 wins 10/12
+  clean  t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.5, 0.7, 0.7, 0.9]; selected at t=0.5: 782 of 2068 test nodes
+  meta   t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.9, 0.9, 0.9, 0.9]; selected at t=0.5: 782 of 2068 test nodes
+  sa1    t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 0.7, 0.9, 0.9, 0.9]; selected at t=0.5: 782 of 2068 test nodes
+  sa2    t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 0.9, 0.9]; selected at t=0.5: 782 of 2068 test nodes
+  rand   t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 0.7, 0.9, 0.9]; selected at t=0.5: 782 of 2068 test nodes
+  st80   t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 0.7, 0.7, 0.7]; selected at t=0.5: 782 of 2068 test nodes
+  stall  t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 0.7, 0.9, 0.9, 0.9]; selected at t=0.5: 782 of 2068 test nodes
+  vatk   t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 0.7, 0.7, 0.9, 0.9]; selected at t=0.5: 782 of 2068 test nodes
+  Learner's prediction (Cora vatk abst - voteC: Gain > +1): -27.50 [-44.96, -10.04] p=0.0053 wins 3/12 -> Worse -> WRONG
+
+# citeseer: 12 evaluation graphs
+  arm         clean   meta    sa1    sa2   rand   st80  stall   vatk   worst (kind)
+  mlp         68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65    68.65 (meta)
+  strg_ens    75.89  75.44  75.13  75.17  74.53  73.50  72.34  70.88    70.88 (vatk)
+  strgA05     48.49  47.47  47.76  47.26  47.61  47.95  47.13  46.00    46.00 (vatk)
+  strgAval    74.92  74.28  73.91  73.95  73.49  73.22  72.21  70.01    70.01 (vatk)
+  voteC       76.09  75.64  75.20  75.24  74.62  73.94  72.65  70.91    70.91 (vatk)
+  voteD       76.39  75.68  75.51  75.39  74.79  74.44  73.13  71.33    71.33 (vatk)
+  abst        48.55  47.57  47.68  47.22  47.56  47.95  47.10  45.96    45.96 (vatk)
+  abstV       72.08  71.38  71.28  69.97  70.92  70.48  69.99  68.34    68.34 (vatk)
+  abst_old    76.03  75.60  75.18  75.14  74.52  73.50  72.56  70.89    70.89 (vatk)
+  abst_val    74.98  74.38  73.86  73.89  73.48  73.18  72.25  69.91    69.91 (vatk)
+  paired differences (12 graphs):
+    clean  abst     - voteC    -27.55 [-46.46, -8.64] p=0.0084 wins 5/12
+    meta   abst     - voteC    -28.07 [-46.84, -9.29] p=0.0072 wins 4/12
+    sa1    abst     - voteC    -27.52 [-46.18, -8.86] p=0.0078 wins 5/12
+    sa2    abst     - voteC    -28.02 [-47.01, -9.04] p=0.0077 wins 4/12
+    rand   abst     - voteC    -27.06 [-45.54, -8.58] p=0.0081 wins 4/12
+    st80   abst     - voteC    -25.99 [-44.07, -7.91] p=0.0090 wins 4/12
+    stall  abst     - voteC    -25.56 [-43.39, -7.72] p=0.0092 wins 5/12
+    vatk   abst     - voteC    -24.95 [-42.40, -7.50] p=0.0093 wins 5/12
+    clean  abstV    - voteC    -4.01 [-7.14, -0.88] p=0.0166 wins 5/12
+    meta   abstV    - voteC    -4.26 [-7.18, -1.33] p=0.0084 wins 3/12
+    sa1    abstV    - voteC    -3.92 [-6.85, -0.98] p=0.0136 wins 3/12
+    sa2    abstV    - voteC    -5.27 [-9.19, -1.36] p=0.0128 wins 3/12
+    rand   abstV    - voteC    -3.70 [-6.57, -0.83] p=0.0162 wins 4/12
+    st80   abstV    - voteC    -3.46 [-6.55, -0.38] p=0.0312 wins 3/12
+    stall  abstV    - voteC    -2.66 [-5.23, -0.10] p=0.0432 wins 5/12
+    vatk   abstV    - voteC    -2.57 [-4.96, -0.18] p=0.0376 wins 5/12
+    clean  abst_old - voteC    -0.07 [-0.19, +0.05] p=0.2317 wins 1/12
+    meta   abst_old - voteC    -0.04 [-0.15, +0.08] p=0.5215 wins 5/12
+    sa1    abst_old - voteC    -0.02 [-0.06, +0.02] p=0.3388 wins 2/12
+    sa2    abst_old - voteC    -0.10 [-0.39, +0.19] p=0.4666 wins 5/12
+    rand   abst_old - voteC    -0.10 [-0.20, +0.01] p=0.0607 wins 2/12
+    st80   abst_old - voteC    -0.44 [-0.94, +0.07] p=0.0845 wins 1/12
+    stall  abst_old - voteC    -0.09 [-0.24, +0.05] p=0.1836 wins 2/12
+    vatk   abst_old - voteC    -0.02 [-0.11, +0.08] p=0.7131 wins 5/12
+    clean  abst_val - voteC    -1.11 [-2.46, +0.23] p=0.0963 wins 3/12
+    meta   abst_val - voteC    -1.26 [-2.44, -0.08] p=0.0384 wins 4/12
+    sa1    abst_val - voteC    -1.34 [-2.40, -0.28] p=0.0180 wins 3/12
+    sa2    abst_val - voteC    -1.36 [-2.70, -0.02] p=0.0475 wins 5/12
+    rand   abst_val - voteC    -1.14 [-2.39, +0.11] p=0.0703 wins 5/12
+    st80   abst_val - voteC    -0.75 [-2.22, +0.71] p=0.2811 wins 2/12
+    stall  abst_val - voteC    -0.41 [-1.67, +0.86] p=0.4952 wins 5/12
+    vatk   abst_val - voteC    -1.00 [-2.53, +0.53] p=0.1790 wins 5/12
+    clean  strgA05  - strg_ens -27.40 [-46.36, -8.45] p=0.0087 wins 5/12
+    meta   strgA05  - strg_ens -27.97 [-46.72, -9.22] p=0.0073 wins 3/12
+    sa1    strgA05  - strg_ens -27.38 [-46.11, -8.65] p=0.0082 wins 5/12
+    sa2    strgA05  - strg_ens -27.91 [-46.75, -9.08] p=0.0076 wins 3/12
+    rand   strgA05  - strg_ens -26.91 [-45.36, -8.46] p=0.0083 wins 4/12
+    st80   strgA05  - strg_ens -25.55 [-43.41, -7.68] p=0.0093 wins 2/12
+    stall  strgA05  - strg_ens -25.22 [-43.16, -7.27] p=0.0102 wins 4/12
+    vatk   strgA05  - strg_ens -24.88 [-42.33, -7.43] p=0.0094 wins 5/12
+  clean  t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.5, 0.7, 0.9]; selected at t=0.5: 1163 of 2566 test nodes
+  meta   t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.9, 0.9, 0.9]; selected at t=0.5: 1163 of 2566 test nodes
+  sa1    t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.7, 0.7, 0.9]; selected at t=0.5: 1163 of 2566 test nodes
+  sa2    t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.5, 0.5]; selected at t=0.5: 1163 of 2566 test nodes
+  rand   t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.7, 0.9, 0.9, 0.9]; selected at t=0.5: 1163 of 2566 test nodes
+  st80   t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.9]; selected at t=0.5: 1163 of 2566 test nodes
+  stall  t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.5, 0.5, 0.5, 0.9]; selected at t=0.5: 1163 of 2566 test nodes
+  vatk   t_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 0.7, 0.9]; selected at t=0.5: 1163 of 2566 test nodes

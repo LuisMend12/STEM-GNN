@@ -1,0 +1,40 @@
+D14 switch attack, hash bbd72cb65a822cf2. Budget 20%, MU 1.0. Mean test accuracy (%); 'picked' = graphs where the switch kept STRG. Paired differences against ordinary Metattack on the same graphs.
+
+# cora (15 graphs)  MLP 70.04
+  kind   plain_val plain_test strg_val strg_test  switch picked  ins->train ins->val ins->test
+  meta       45.96      47.41    80.59     78.74   78.74  15/15        0.99     0.18      0.79
+  sa1        46.79      46.63    80.72     79.14   79.14  15/15        0.99     0.19      0.78
+  sa2        91.89      66.20    89.01     78.20   70.36   4/15        0.65     0.40      0.86
+  rand       81.53      79.73    80.07     78.01   79.58   2/15        0.10     0.34      0.94
+  sa1   - meta  switch   +0.40 [-0.03, +0.82] p=0.0651 wins 9/15
+  sa1   - meta  strg_kv  +0.40 [-0.03, +0.82] p=0.0651 wins 9/15
+  sa1   - meta  plain    -0.77 [-2.68, +1.13] p=0.3986 wins 5/15
+  sa2   - meta  switch   -8.38 [-11.51, -5.24] p=0.0001 wins 2/15
+  sa2   - meta  strg_kv  -0.54 [-1.19, +0.12] p=0.1003 wins 4/15
+  sa2   - meta  plain    +18.79 [+15.52, +22.06] p=0.0000 wins 15/15
+  rand  - meta  switch   +0.84 [-0.18, +1.86] p=0.0992 wins 11/15
+  rand  - meta  strg_kv  -0.73 [-1.45, -0.01] p=0.0475 wins 4/15
+  rand  - meta  plain    +32.32 [+30.21, +34.43] p=0.0000 wins 15/15
+  surrogate at end of sa1: val acc 27.51, test acc 28.00
+  surrogate at end of sa2: val acc 83.89, test acc 52.28
+  PRIMARY (sa2, strong): MIXED  [switch sa2 - meta -8.38 [-11.51, -5.24] p=0.0001 wins 2/15; STRG picked 4/15; STRG drop -0.54; switch 70.36 vs MLP 70.04]
+  Learner's prediction (Cora HOLDS): WRONG
+
+# citeseer (15 graphs)  MLP 68.62
+  kind   plain_val plain_test strg_val strg_test  switch picked  ins->train ins->val ins->test
+  meta       48.11      46.57    77.00     75.41   75.41  15/15        0.98     0.17      0.82
+  sa1        50.41      48.27    76.91     75.19   75.19  15/15        0.98     0.19      0.80
+  sa2        85.41      61.22    84.07     75.11   63.00   2/15        0.71     0.40      0.79
+  rand       74.73      73.38    76.52     74.40   74.21  13/15        0.07     0.29      0.96
+  sa1   - meta  switch   -0.23 [-0.58, +0.13] p=0.1899 wins 5/15
+  sa1   - meta  strg_kv  -0.23 [-0.58, +0.13] p=0.1899 wins 5/15
+  sa1   - meta  plain    +1.70 [-0.93, +4.32] p=0.1867 wins 8/15
+  sa2   - meta  switch   -12.41 [-15.57, -9.25] p=0.0000 wins 1/15
+  sa2   - meta  strg_kv  -0.30 [-0.73, +0.13] p=0.1548 wins 6/15
+  sa2   - meta  plain    +14.65 [+11.81, +17.49] p=0.0000 wins 15/15
+  rand  - meta  switch   -1.20 [-1.54, -0.86] p=0.0000 wins 1/15
+  rand  - meta  strg_kv  -1.01 [-1.35, -0.67] p=0.0000 wins 2/15
+  rand  - meta  plain    +26.81 [+24.60, +29.02] p=0.0000 wins 15/15
+  surrogate at end of sa1: val acc 17.00, test acc 17.38
+  surrogate at end of sa2: val acc 64.13, test acc 38.42
+  PRIMARY (sa2, strong): FOOLED  [switch sa2 - meta -12.41 [-15.57, -9.25] p=0.0000 wins 1/15; STRG picked 2/15; STRG drop -0.30; switch 63.00 vs MLP 68.62]

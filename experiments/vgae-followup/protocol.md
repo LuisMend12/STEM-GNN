@@ -1566,3 +1566,207 @@ The learner's prediction is scored per cut and dataset (right if ahead). No cut 
 - Descriptive: detection (edges cut, inserted surviving, real kept) for the cut arms on every graph; share of the attacker's fresh insertions with 0 training endpoints for meta, d8aware, aware_lpN and aware_g0 (prediction scored on aware_g0 per dataset: under 30%).
 
 **Limits.** Text cosine is a reference score (approved exception), not structure-only. Descriptive diagnostic on 15 graphs per dataset; Pubmed not tested. The anchor is computed from the attacked graph, so an attacker can contaminate it; aware_g0 measures that only for a Metattack-style attacker with refits every 100 flips.
+
+## Diagnostic D14: an adaptive attack on the plain/STRG validation switch, written 2026-12-23 before any run
+
+**Question.** Does the validation switch between plain GraphSAGE and STRG survive a Metattack that spares validation?
+
+**Background (read-only checks, scratch_checks/sw_report.txt and par_report.txt).**
+- The switch keeps plain or STRG (k chosen on validation from 20/40/80/160/all), whichever has the higher TRUE validation accuracy (tie → plain).
+- On ordinary Metattack it picked STRG on 15/15 graphs per dataset; switch with tuned k: Cora 78.71, Citeseer 75.41.
+- Ordinary Metattack's objective covers every non-training node, validation included (`metattack_sage.build_attack`, `idx_unlabeled = ~train`).
+
+**Design (script `switch_attack.py`, a wrapper; no hashed file edited).**
+- Graphs: D12's 30 (15 Cora, 15 Citeseer); budget `ms.PRIMARY` = 20%; Amendment 16's surrogate, seeds and inner training (training labels only).
+- Attacks, each a subclass of the vendored Metattack with only `attack_loss` replaced:
+  - **sa1:** loss on test nodes only (surrogate self-training labels).
+  - **sa2 (primary, strong attacker):** test-node loss minus MU × validation loss with the TRUE validation labels; MU = 1, fixed.
+  - **rand:** random node-pair flips at the same budget (control; seed 47,000,000 + graph index).
+- The attacker never sees test labels. SA-3 (no flips at validation nodes), the weak attacker and an MU sweep are not run (learner's choices).
+- Victims (CPU, D3-style seeds as in the read-only checks): plain, STRG at every k, k chosen on validation, the switch; on meta, sa1, sa2 and rand graphs of the same graph index. Also recorded: the share of inserted edges touching training, validation and test nodes, and the surrogate's validation/test accuracy at the end of each attack.
+
+**Readings (per dataset, primary = sa2; d = switch on sa2 − switch on ordinary Metattack, paired over 15 graphs, `an.paired`).**
+- **FOOLED:** the switch keeps plain on ≥ 8/15 graphs and its mean accuracy is below the text MLP's.
+- **STRG HIT:** the switch keeps STRG on ≥ 8/15 and STRG's mean drops by more than 2 points (paired, sa2 − meta).
+- **HOLDS:** mean d > −2 and the interval's lower end > −4.
+- Checked in that order; otherwise **MIXED**.
+
+**Learner's prediction (2026-12-23, before any run):** Cora HOLDS.
+
+**Limits.** One budget; exact Metattack only (Cora, Citeseer); the attack uses Metattack's linearised GCN surrogate, not the GraphSAGE victims; validation labels are also used for early stopping; descriptive, not a confirmatory test.
+
+## Diagnostic D15: an attack aimed directly at STRG, written 2026-12-23 before any run
+
+**Question.** D14 showed that STRG barely moves when the attack targets the switch. Does STRG hold when the attacker optimises against STRG's own training set?
+
+**Threat model (strong, white-box on the defence).** The attacker knows that STRG trains GraphSAGE only on the text MLP's top-k pseudo-labels per predicted class among test nodes. It can recompute the exact MLP probabilities (`class_cut.class_probs`; text features are public), and so the exact pseudo-labelled set. It never sees test labels.
+
+**Design (script `strg_attack.py`, a wrapper around D14's `switch_attack.py`; no hashed file edited).**
+- Graphs: the same 30 (15 Cora, 15 Citeseer). Budget `ms.PRIMARY` = 20%. Amendment 16's surrogate and seeds.
+- Each attack is a subclass of the vendored Metattack with `attack_loss` replaced:
+  - **Inner training:** the linearised surrogate trains on STRG's set: test nodes selected by the MLP, labelled with the MLP's predictions. Training labels are not used, which matches STRG.
+  - **Outer loss:** nll on all test nodes against the clean surrogate's predictions. This is Metattack's self-training label; the surrogate was fit on the true training labels.
+  - **st80:** k = 80 per class.
+  - **stall (primary):** k = all, i.e. every test node carries its MLP label. Validation picks k = all most often.
+- Label vector given to the attack: surrogate predictions everywhere, true labels on training nodes, MLP predictions on the selected nodes. No true test or validation label enters.
+- Victims (CPU), each on the meta, st80 and stall graphs of the same graph index, exactly as in D14:
+  - the text MLP;
+  - plain;
+  - STRG at every k;
+  - k chosen on validation (strg_kv);
+  - the switch.
+- Also recorded:
+  - the share of insertions that touch training, validation, test and selected nodes;
+  - the surrogate's end-of-attack accuracy.
+
+**Readings (per dataset; primary = stall; d = strg_kv on stall − strg_kv on Metattack, paired over 15 graphs).** Checked in this order:
+- **BROKEN:** strg_kv's mean is below the text MLP's mean.
+- **HIT:** mean d < −2.
+- **HOLDS:** mean d > −2 and the lower end of the interval > −4.
+- Otherwise **MIXED**.
+
+st80 and the switch are reported but not read.
+
+**Learner's prediction (2026-12-23, given while the selfcheck was queued, before any result):** Cora HOLDS.
+
+**Limits.**
+- One budget only.
+- The surrogate is Metattack's linear GCN, not GraphSAGE.
+- Hard pseudo-labels are fixed during the attack, so the MLP cannot be attacked by edge flips.
+- The attacker does not mimic the validation choice of k.
+- Descriptive.
+
+## Diagnostic D16: an adaptive attack on the 3-way vote, written 2026-12-24 before any run
+
+**Question.** The 3-way vote has the best worst case among the combination rules on both datasets (Cora 76.60, Citeseer 72.63; worst kind st80/stall). Does it hold against an attacker who knows the vote?
+
+**Threat model (white-box on the defence).**
+- The attacker knows the rule: per test node, majority of plain GraphSAGE, STRG and the text MLP; if all three differ, STRG.
+- It knows the MLP's exact predictions: text features are public and edge flips cannot change them.
+- It never sees test or validation labels. It uses the clean surrogate's predictions (LS) as its guess of the truth, as Metattack does.
+
+**Why this objective.**
+- The vote returns STRG's label unless plain and the MLP agree against STRG.
+- On a test node where the MLP is wrong, the vote is wrong as soon as STRG is wrong, and no rescue is possible. Making STRG copy the MLP's wrong label also lines it up with plain whenever plain copies the MLP.
+- On a node where the MLP is right, the vote fails only if STRG is wrong and plain does not agree with the MLP.
+
+**Design (script `vote_attack.py`, a wrapper around D15's `strg_attack.py`; no hashed file edited).**
+- Graphs: the same 30 (15 Cora, 15 Citeseer). Budget `ms.PRIMARY` = 20%. Amendment 16's surrogate and seeds.
+- **Inner training:** as D15 stall. The linear surrogate trains on STRG's set: every test node, labelled with the MLP's prediction.
+- **Outer loss (maximised):** a sum over test nodes, divided by the number of test nodes.
+  - Nodes where MLP = LS (R): + nll against LS, which pushes STRG off the likely truth.
+  - Nodes where MLP ≠ LS (W): − nll against the MLP label, which pulls STRG onto the MLP's likely-wrong label.
+- **Victims:** computed by the read-only check `scratch_checks/abc_check.py` (kind `vatk`), so the vote and the new A/B/C rules share one code path with the other attack kinds.
+  - Members: plain, STRG (k on validation), the MLP, the vote.
+  - Also reported: the ensemble votes (B, C) and label-free λ (A) on the same flips.
+
+**Readings (per dataset; d = vote on vatk − vote on stall, paired over 15 graphs).** Checked in this order:
+- **BROKEN:** the vote's mean is below the text MLP's mean.
+- **HIT:** mean d < −2.
+- **HOLDS:** mean d > −2 and the lower end of the interval > −4.
+- Otherwise **MIXED**.
+
+The vote against st80, STRG alone and plain are reported but not read.
+
+**Learner's prediction (2026-12-24, given while the selfcheck was queued, before any result):** Cora HOLDS.
+
+**Limits.**
+- One budget and one objective.
+- The surrogate is Metattack's linear GCN, not GraphSAGE.
+- The attacker does not model plain separately: one surrogate, trained on STRG's set.
+- LS is only a proxy for the truth.
+- Descriptive.
+
+## Diagnostic D17: an adaptive attack on voteD (the 5-seed-MLP vote), written 2026-12-24 before any run
+
+**Question.**
+- voteD = vote(joint_ens, strgD_ens, mlpD), where mlpD is the mean of 5 text MLPs.
+- It had the best Citeseer worst case in the post-D16 check: vatk 71.33 vs voteC 70.91, +0.42 [+0.03, +0.81].
+- That attack was built against the original single MLP. Does the gain survive an attacker who knows mlpD?
+
+**Threat model and design (script `d17_attack.py`, a wrapper around D16's `vote_attack.py`; no hashed file edited).**
+- **Same as D16 (vatk), except the MLP is replaced by mlpD everywhere:**
+  - mlpD is recomputed exactly as in `scratch_checks/def_check.mlp_ensemble`: `stage2.fit_mlp`, seeds `52_000_000 + ai + 1_000_003 s` for s = 0..4, mean softmax, training nodes one-hot.
+  - The inner training labels on every test node are mlpD's predictions.
+  - M = mlpD's predictions.
+  - R and W are split by mlpD against LS.
+- Graphs, budget (`ms.PRIMARY` = 20%) and the surrogate are the same as D16. No true test or validation label enters the attack.
+- **Victims:** scored by `scratch_checks/d17_check.py`, which runs `def_check.one_task` unchanged on the new flips (kind `datk`). Every post-D16 arm is therefore scored by the same code.
+
+**Readings (per dataset; d = voteD on datk − voteD on vatk, paired over 15 graphs).** Checked in this order:
+- **BROKEN:** voteD's mean is below mlpD's mean.
+- **HIT:** mean d < −2.
+- **HOLDS:** mean d > −2 and the lower end of the interval > −4.
+- Otherwise **MIXED**.
+
+Also reported:
+- voteD − voteC on datk;
+- the other arms.
+
+**Learner's prediction:** not asked. The learner predicted the abstention check run alongside this one.
+
+**Limits.**
+- One budget, one objective, the linear surrogate. These are D16's limits.
+- The attack does not target strgD_ens's seed ensemble beyond the shared labels.
+- Descriptive.
+
+**D17 amendment, 2026-12-25, before any attack ran.** The first selfcheck (job 35918874) crashed before producing any output: the selfcheck's reference MLP was fitted inside `torch.no_grad()`. The fix fits it (and, defensively, each mlpD member) under `torch.enable_grad()`. The method, seeds and reading are unchanged; the file sha changes from 9e92df17375d7226. The attack outputs carry the runtime hash of the fixed file.
+
+## Finding, 2026-12-25: the text MLP's confidence is not comparable across graphs
+On 16 of the 30 graphs the text MLP's softmax is near flat (every test node's top probability is below 0.5) while its argmax stays accurate; the checkpoint picked on validation is an early epoch there. Consequences: abst_check's t = 0.5 selection kept 0 test nodes on those graphs and its STRG trained label-free (that abstention result is void); the post-D16 confidence-bin breakdown and the gate's c* mixed flat and peaked graphs. Shares based on the MLP's argmax (85–90% of net extra errors on MLP-wrong nodes) are unaffected. Rerun with a within-graph confidence rank: scratch_checks/rank_check.py (X = 0.5 fixed; learner's prediction for Cora vatk abstR − voteC, recorded before the run: "Gain > +1").
+
+## Diagnostic D18: an adaptive attack on voteQ (the Qwen-feature vote), written 2026-12-25 before any run
+**Question.** abst_check found voteQ (vote(joint_ens, strgQ_ens, mlpQ), with mlpQ the text MLP on [text features, L2-normalised Qwen2.5-1.5B features]) above voteC on Cora under D16's attack. D16 aimed at the plain MLP. Does voteQ's advantage survive an attacker who aims at mlpQ?
+**Attack.** `d18_attack.py`: D16's vote-aware Metattack (same surrogate, budget, outer loss) with mlpQ's predictions as the inner labels on every test node and as M; R / W split by mlpQ. No true test or validation label enters. Qwen features enter only through mlpQ; the graph is never built from text. Cora first (15 graphs); Citeseer only if its Qwen features show a non-adaptive gain (qwen_check.py).
+**Victims.** `scratch_checks/d18_check.py`: def_check.one_task unchanged plus mlpQ / strgQ_ens on the attacked graph.
+**Reading.** d = voteQ(qatk) − voteQ(vatk), paired over the 15 graphs. BROKEN if voteQ(qatk) < mlpQ(qatk); HIT if mean d < −2; HOLDS if mean d > −2 and the lower end > −4; else MIXED. Also reported: voteQ − voteC under qatk.
+
+**Correction, 2026-12-25 (after rank_check).** The finding above said 16 of 30 graphs; the strict count (every test node's top probability below 0.5) is 11 of 30 (5 Cora, 6 Citeseer). Four more graphs have at most 26 test nodes above 0.5, which is why the absolute cutoff failed on about half of them.
+**rank_check result.** Cora vatk abstR − voteC +0.47 [−0.57, +1.52], 7/12 wins: the learner's "Gain > +1" is WRONG (band "Small"). No abstention variant beats voteC reliably on either dataset; on Citeseer abstR is below voteC under every kind (only meta's interval excludes zero). The rank gate on Cora (g* 0.4) gives clean +1.22, vatk +0.48, sa2 −1.25; on Citeseer g* = 0 (same as voteC). The vote's net extra errors under vatk vs stall sit in the less-confident half of nodes: 82.9% (Cora), 97.1% (Citeseer). Full report: rank_abstention_analysis.txt.
+
+**D17 result, 2026-12-25.** HOLDS on both datasets: d = voteD(datk) − voteD(vatk) = +0.28 [−0.14, +0.70] (Cora), −0.18 [−0.52, +0.17] (Citeseer). voteD − voteC: Cora +0.47 [+0.10, +0.85] under vatk vs +0.13 [−0.11, +0.37] under datk; Citeseer +0.24 [−0.15, +0.64] vs −0.29 [−0.66, +0.09]. The 5-seed MLP's small edge does not survive an attack aimed at it, but the vote's level does not fall either. Under datk voteC, voteD and voteLP span 76.75–76.95 (Cora) and 70.97–71.26 (Citeseer). Full report: d17_attack_analysis.txt.
+
+**Qwen features, non-adaptive result, 2026-12-25.** Citeseer: mlpQ − mlp +0.95 [−0.23, +2.14] (Cora +2.89 [+1.69, +4.09]). voteQ − voteC crosses zero under every kind except vatk: Citeseer +1.27 [+0.37, +2.16], Cora +1.06 [+0.28, +1.83]. Worst case Citeseer voteQ 72.18 vs voteC 70.91. Hypothesis to be tested by D18, not shown: D16 pulls the GNN toward the plain MLP's mistakes, so a different text member may escape that targeting. Reports: abst_qwen_cora_analysis.txt, qwen_citeseer_analysis.txt.
+
+**D18 result, 2026-12-25 (Cora).** HOLDS: d = voteQ(qatk) − voteQ(vatk) = −0.71 [−1.52, +0.09], 3/15 wins; voteQ(qatk) 76.62 vs mlpQ 72.86. voteQ − voteC falls from +1.21 [+0.49, +1.92] (vatk) to +0.30 [−0.25, +0.84] (qatk); voteC is unchanged (+0.20 [−0.50, +0.89]). Most of the Qwen vote's non-adaptive edge came from the attack not being aimed at mlpQ. In both D17 and D18 the variant's edge over voteC is smaller under the attack aimed at its text member (voteD's level rose 76.61 → 76.88; voteQ's fell 77.34 → 76.62). Citeseer D18 not run. Full report: d18_attack_analysis.txt.
+
+## Checks after D18, written 2026-12-26 before any run (scratch_checks/robust_check.py, budget_check.py)
+**Why.** Every vote variant ends at about 76–77 (Cora) and 71 (Citeseer) once attacked; the damage reaches the GNN members through inserted edges on the MLP's least-confident nodes. These checks change how the GNN members use structure, not the combination rule.
+- **A. Fixed-share SAGE (structure only).** Each layer h' = W[(1 − B) h_i + B · mean of neighbours] with one shared W, B = 0.5 fixed: neighbours carry at most half of each layer's input however many edges are inserted. The learner chose a structure-only aggregator over Soft Median / trimmed mean, because those set neighbour influence from text-derived embeddings (against the standing no-text-edge-weights rule). Learner's prediction, recorded before the run: the vote's worst case on Cora under an attack built against it → "Gain > +1". Interim reading: vote_fs − voteC under vatk (vatk is not aimed at fs; an fs-aware attack follows only if fs helps).
+- **B. Random edge-drop at inference.** Unchanged training and checkpointing (full graph); the k / (k, λ) choice and all reported predictions use the mean softmax over 30 random subgraphs keeping each undirected edge with probability 0.5 (fixed).
+- **C. Smoothed pseudo-labels.** On selected test nodes in the MLP's less-confident half (within-graph rank), target (1 − E) one-hot + E / C, E = 0.5 fixed.
+- **D. Budget sweep.** def_check victims on the first 5% and 10% of flips of the 20% meta, sa2, stall and vatk attacks. All pick flips greedily one at a time, so these are prefixes of the 20% runs, not separately optimised smaller attacks.
+All members are rebuilt as def_check (k and (k, λ) on validation, 5 seeds); reported on the 12 non-seed-0 graphs per dataset. Text is model input only.
+
+**Results, 2026-12-26 (Codex fact-checked).**
+- **A fixed-share SAGE:** worse. Cora vote_fs − voteC −0.84 (st80), −0.77 (stall), −0.69 [−1.17, −0.20] (vatk); Citeseer stall −1.31. Learner's prediction "Gain > +1" WRONG (interim reading; no fs-aware attack run since fs does not help).
+- **B edge-drop at inference:** better on both, no clean cost. Cora st80 +0.52, stall +0.59, vatk +0.44 (intervals above zero), clean −0.03; worst 76.72 vs 76.29. Citeseer clean +0.28, vatk +1.44 [+0.72, +2.16], stall +1.13; worst 72.35 vs 70.91. Not adaptive: no attack has yet modelled the random edge-drop.
+- **C smoothed pseudo-labels:** small; only Cora stall +0.53 and Citeseer vatk +0.79 exclude zero. Worst 76.68 / 71.70.
+- **D budget sweep (prefixes):** at 5–10% the stall / vatk prefixes barely move plain GraphSAGE on Cora, and voteC is not reliably above plain there (it costs 1.6 on clean Cora); voteC's large margins at small budgets come from Metattack and sa2. On Citeseer voteC stays about 1 point above plain under stall / vatk at 10%.
+Reports: robust_members_analysis.txt, budget_sweep_analysis.txt.
+
+## D19 and the edge-drop follow-up (written before the run, 2026-12-26)
+
+**Why.** Edge-drop at inference (robust_check B) was the only member change that helped (Citeseer vatk +1.44 over
+voteC), but no attack so far knew about the random drops. Randomised defences are known to look stronger until the
+attacker optimises against their expected output (EOT, Athalye et al. 2018), so B is not counted until it faces one.
+
+**A. D19 attack** (`STEM-GNN/scripts/vgae_weighting/drop_attack.py`, sha256 prefix cb26251971054690 before the selfcheck). D16's
+vote-aware Metattack (same M, R, W, LS, stall inner training, 20% budget, linearised GCN surrogate) with one change: the
+outer loss uses the mean softmax over 8 random subgraphs of the modified graph, drawn fresh for every flip, each keeping
+every node pair with probability 0.5 (symmetric dense mask, so an inserted edge survives as often as a real one).
+Inner training stays on the full graph, as in the defence. Kind "eatk"; 30 graphs.
+Reading (as D16-D18, all 15 graphs per dataset): d = vote_drop05(eatk) - vote_drop05(vatk); BROKEN if vote_drop05 falls
+below the MLP under eatk; HIT if mean d < -2; HOLDS if mean d > -2 and lower end > -4; else MIXED.
+Learner's prediction (Citeseer, vote_drop05 - voteC under eatk, 12 evaluation graphs): "Shrinks to 0 to +1".
+
+**B. Edge-drop tuning** and **C. edge-drop + Qwen**, in `scratch_checks/drop_check.py` (30 graphs x 9 kinds, TRUE test
+labels, tables on the 12 non-seed-0 graphs):
+- drop05: robust_check's drop member, reproduced (the report counts differing predictions; expected 0).
+- dropV: same trained models; (k, lam, keep) chosen together on validation, keep in {0.3, 0.5, 0.7}; tie -> 0.5.
+- dropTr: DropEdge during training (fresh keep-0.5 subgraph each epoch), checkpoint on full-graph validation,
+  smoothed keep-0.5 prediction.
+- voteQd = vote(joint_drop05, strgQ_drop, mlpQ), strgQ_drop = STRG on mlpQ pseudo-labels with drop05 inference;
+  compared with voteQ and vote_drop05.
+Only D19 (eatk) is adaptive, and only to vote_drop05; dropV, dropTr and voteQd under eatk are transfer results.
+Text is model input only; no edge weight comes from text.

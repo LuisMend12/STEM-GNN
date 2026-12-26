@@ -1,0 +1,45 @@
+Budget sweep (prefixes of the 20% attacks; see docstring). TRUE test labels; 12 non-seed-0 graphs per dataset.
+
+# cora (12 graphs); columns: budget 5% / 10% / 20% per attack
+  arm         clean                 meta                  sa2                stall                 vatk
+  mlp         69.87   69.9 /  69.9 /  69.9   69.9 /  69.9 /  69.9   69.9 /  69.9 /  69.9   69.9 /  69.9 /  69.9
+  plain       81.74   61.9 /  54.7 /  46.9   80.4 /  76.2 /  66.3   79.6 /  78.3 /  75.8   79.1 /  77.4 /  75.0
+  strg_ens    79.06   79.1 /  79.3 /  79.2   79.3 /  78.9 /  78.4   78.2 /  77.4 /  76.0   77.6 /  76.5 /  75.4
+  joint_ens   81.71   79.3 /  79.3 /  79.3   81.9 /  80.0 /  76.2   80.3 /  79.0 /  77.5   79.6 /  77.9 /  76.5
+  vote        80.27   77.3 /  77.3 /  77.2   80.3 /  79.4 /  78.2   79.2 /  78.5 /  77.5   78.6 /  77.5 /  76.3
+  voteC       80.11   79.3 /  79.3 /  79.3   80.6 /  79.8 /  78.9   79.3 /  78.6 /  77.7   78.7 /  77.5 /  76.3
+  voteC - plain and voteC - strg_ens (paired, 12 graphs):
+    meta@05   voteC-plain +17.46 [+16.21, +18.70] p=0.0000 wins 12/12 | voteC-strg +0.26 [-0.07, +0.60] p=0.1119 wins 9/12
+    meta@10   voteC-plain +24.61 [+22.47, +26.75] p=0.0000 wins 12/12 | voteC-strg +0.00 [-0.09, +0.10] p=0.9265 wins 3/12
+    meta      voteC-plain +32.45 [+28.99, +35.90] p=0.0000 wins 12/12 | voteC-strg +0.11 [-0.15, +0.37] p=0.3764 wins 2/12
+    sa2@05    voteC-plain +0.21 [-0.61, +1.04] p=0.5801 wins 6/12 | voteC-strg +1.27 [+0.87, +1.67] p=0.0000 wins 12/12
+    sa2@10    voteC-plain +3.62 [+2.86, +4.37] p=0.0000 wins 12/12 | voteC-strg +0.90 [+0.55, +1.26] p=0.0002 wins 11/12
+    sa2       voteC-plain +12.58 [+10.50, +14.65] p=0.0000 wins 12/12 | voteC-strg +0.48 [+0.18, +0.78] p=0.0050 wins 9/12
+    stall@05  voteC-plain -0.25 [-1.22, +0.71] p=0.5752 wins 5/12 | voteC-strg +1.19 [+0.61, +1.77] p=0.0009 wins 12/12
+    stall@10  voteC-plain +0.31 [-1.07, +1.69] p=0.6304 wins 7/12 | voteC-strg +1.25 [+0.75, +1.74] p=0.0002 wins 12/12
+    stall     voteC-plain +1.89 [+0.78, +3.01] p=0.0033 wins 9/12 | voteC-strg +1.75 [+0.88, +2.62] p=0.0010 wins 12/12
+    vatk@05   voteC-plain -0.42 [-1.32, +0.47] p=0.3220 wins 5/12 | voteC-strg +1.08 [+0.55, +1.62] p=0.0010 wins 11/12
+    vatk@10   voteC-plain +0.15 [-0.95, +1.25] p=0.7650 wins 7/12 | voteC-strg +1.03 [+0.60, +1.47] p=0.0003 wins 11/12
+    vatk      voteC-plain +1.31 [-0.16, +2.78] p=0.0748 wins 8/12 | voteC-strg +0.86 [+0.42, +1.31] p=0.0014 wins 11/12
+
+# citeseer (12 graphs); columns: budget 5% / 10% / 20% per attack
+  arm         clean                 meta                  sa2                stall                 vatk
+  mlp         68.65   68.6 /  68.6 /  68.6   68.6 /  68.6 /  68.6   68.6 /  68.6 /  68.6   68.6 /  68.6 /  68.6
+  plain       75.47   67.2 /  58.4 /  46.5   74.2 /  69.4 /  60.8   74.4 /  72.9 /  70.5   74.1 /  72.3 /  69.8
+  strg_ens    75.89   75.7 /  75.6 /  75.4   75.8 /  75.5 /  75.2   74.9 /  74.2 /  72.3   74.9 /  73.2 /  70.9
+  joint_ens   76.12   75.7 /  75.4 /  75.4   75.9 /  74.5 /  71.7   75.1 /  74.2 /  72.6   75.1 /  73.3 /  71.0
+  vote        76.29   75.1 /  74.9 /  74.3   76.0 /  75.5 /  74.5   75.4 /  74.4 /  72.6   74.9 /  73.0 /  70.9
+  voteC       76.09   75.8 /  75.7 /  75.6   76.2 /  75.8 /  75.2   75.0 /  74.3 /  72.7   75.0 /  73.3 /  70.9
+  voteC - plain and voteC - strg_ens (paired, 12 graphs):
+    meta@05   voteC-plain +8.64 [+7.39, +9.89] p=0.0000 wins 12/12 | voteC-strg +0.12 [-0.15, +0.39] p=0.3531 wins 5/12
+    meta@10   voteC-plain +17.24 [+15.17, +19.32] p=0.0000 wins 12/12 | voteC-strg +0.07 [-0.06, +0.21] p=0.2362 wins 5/12
+    meta      voteC-plain +29.13 [+26.25, +32.00] p=0.0000 wins 12/12 | voteC-strg +0.20 [+0.05, +0.35] p=0.0157 wins 7/12
+    sa2@05    voteC-plain +1.95 [+0.76, +3.14] p=0.0042 wins 10/12 | voteC-strg +0.35 [+0.03, +0.67] p=0.0362 wins 9/12
+    sa2@10    voteC-plain +6.36 [+5.28, +7.43] p=0.0000 wins 12/12 | voteC-strg +0.30 [+0.02, +0.58] p=0.0375 wins 9/12
+    sa2       voteC-plain +14.43 [+12.73, +16.13] p=0.0000 wins 12/12 | voteC-strg +0.07 [-0.29, +0.43] p=0.6707 wins 7/12
+    stall@05  voteC-plain +0.66 [-0.14, +1.46] p=0.0964 wins 9/12 | voteC-strg +0.14 [-0.07, +0.35] p=0.1707 wins 3/12
+    stall@10  voteC-plain +1.39 [+0.69, +2.09] p=0.0012 wins 11/12 | voteC-strg +0.08 [-0.12, +0.28] p=0.3962 wins 3/12
+    stall     voteC-plain +2.13 [+1.19, +3.07] p=0.0004 wins 11/12 | voteC-strg +0.31 [-0.12, +0.74] p=0.1397 wins 6/12
+    vatk@05   voteC-plain +0.90 [+0.33, +1.46] p=0.0051 wins 11/12 | voteC-strg +0.13 [+0.04, +0.22] p=0.0079 wins 8/12
+    vatk@10   voteC-plain +0.98 [+0.35, +1.62] p=0.0057 wins 10/12 | voteC-strg +0.16 [-0.03, +0.35] p=0.0867 wins 7/12
+    vatk      voteC-plain +1.14 [+0.35, +1.93] p=0.0089 wins 10/12 | voteC-strg +0.03 [-0.14, +0.21] p=0.6898 wins 4/12

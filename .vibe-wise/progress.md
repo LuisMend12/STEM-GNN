@@ -604,3 +604,281 @@ Pre-set reading MIXED on both datasets; "Bayesian adds over a plain cosine cutof
 - Best mix on lpN-aware graphs (lpN_cut+mix 71.02 / 71.29) stays below pl_g0 (75.27 / 73.61). Fixed 50/50 worse than chosen weight everywhere. 1/180 reproduction checks not exact (0.005).
 - Codex fact-check: softened "tracks damage" to an association; noted CIs on claim 1.
 - Rigor review done (Claude + Codex, reviews in reports/reviews/pseudo_label_defence_review_*.md). Verified and applied: STRG code drops training labels from the GCN loss, pseudo-labels only test nodes, keeps all edges, and scores pseudo-labelled test nodes against MLP guesses (utils.py line 30); 95% corrected to 98.8% / 98.3% touching a training node; tables split into published vs in-repo; SimP-GCN added (not read in full); Gosch leakage reframed (evasion setting; ours is transductive); absence claims scoped. Next per brief: STRG replica arms with true-label scoring, inductive variant, PR-BCD / Metacon attacks.
+
+## ✦ Result: D13 group-0 anchor (2026-12-22)
+---
+- All 60 jobs completed (run hash afccdf906c496d9a). Analysis: experiments/vgae-followup/group0_cut_analysis.txt. Codex fact-check: all claims supported; "costs" wording kept as observed paired differences.
+- PRIMARY clean guardrail MET on both: g0_cut - plain -0.26 [-0.74, +0.21] Cora, -0.39 [-0.82, +0.05] Citeseer. Prediction (Cora passes): RIGHT.
+- Win-back over cosN_cut on D8's graph: MOST on both (+13.23 Cora, +10.58 Citeseer).
+- Own g0-aware attack: DROPS (7.89 / 6.32); g0_cut 69.67 / 68.63 under it (oracle 69.85 / 71.22; +16.35 / +10.73 over plain).
+- vs lpN_cut: clean Cora +1.79; lpN-aware graph +6.14 / +2.14.
+- Prediction (under 30% of g0-aware fresh insertions in group 0): WRONG, 30.3% Cora / 44.3% Citeseer; anchor contamination 5.6% / 8.0%. Group 0 never cut (0 in every row).
+- Reproduction 4/480 not exact (max 0.0053).
+
+## ✦ Decision: STRG comparison (2026-12-22)
+---
+- Learner chose: STRG cells + inductive (strg exact replica, strg_g0, pl_g0_topm, pl_g0_ind), all scored on true test labels. Prediction: STRG higher than pl_g0 on Cora ordinary Metattack (by more than 1 point).
+- Read-only check strg_check.py, array 35662536 + report 35662537.
+
+## ✦ Result: STRG comparison (read-only check, 2026-12-22)
+
+---
+
+- Jobs 35662536 (30 cells) + 35662537 (report), all COMPLETED. Report: scratch_checks/strg_report.txt. Codex reviewed the script (GO) and fact-checked the reading (claims 3, 4, 5 corrected; 8 and 10 kept with reasons).
+- Learner's prediction (STRG > pl_g0 by more than 1 point on Cora meta): RIGHT, +2.39 [+0.75, +4.03].
+- Citeseer: STRG vs pl_g0 between +0.22 and +0.84 on every graph kind, all CIs cross 0.
+- STRG flat: Cora 77.09-78.28, Citeseer 74.06-74.80, on the full poisoned graph. Beats lpN_cut on d8aware/aware_lpN (Cora +4.95/+13.59, Citeseer +1.99/+5.72). Clean cost vs plain (unpaired means): -3.50 / -1.09.
+- strg_g0 - strg: no clear gap except Citeseer meta +0.83 [+0.41, +1.25]; Cora points <=0.23 but CIs up to about ±0.7.
+- pl_g0_topm vs strg_g0: clearly positive only on aware_lpN (Cora +0.57, Citeseer +0.22).
+- pl_g0_ind not testable: 0 candidates (every node is train/val/test in these splits).
+- No attack targeted STRG or pl_g0; adaptive robustness untested.
+
+## ✦ Decision: validation switch between plain GraphSAGE and STRG (2026-12-22)
+
+---
+
+- Learner chose the validation switch (keep whichever of plain / STRG scores higher on true validation labels; tie -> plain) to attack STRG's clean cost (-3.50 Cora).
+- Prediction: "Most (>2.5)" of the clean Cora gap won back (switch - strg on clean Cora > 2.5).
+- Read-only check scratch_checks/switch_check.py, Codex GO (caveat: validation labels drive both early stopping and the switch; disclose). Jobs 35663303 (30 cells) + 35663304 (report -> scratch_checks/sw_report.txt).
+
+## ✦ Result: validation switch plain / STRG (2026-12-23)
+
+---
+
+- Jobs 35663303 + 35663304 COMPLETED (watcher's ssh dropped, exit 4; fetched manually). Report scratch_checks/sw_report.txt. Codex fact-check: claims 3, 5, 7 corrected.
+- Prediction "Most (>2.5)" RIGHT: clean Cora switch - strg +3.44 [+2.72, +4.15] = 100% of the gap; plain picked 15/15 (switch 81.74 = plain).
+- Every attacked graph, both datasets: STRG picked 15/15 (switch = STRG: Cora 77.09-77.83, Citeseer 74.06-74.20).
+- Cora: switch > lpN_cut on clean +1.98 (15/15), meta +1.83 (13/15), d8aware +4.95, aware_lpN +13.59.
+- Citeseer clean: validation can't separate (76.21 vs 76.59), STRG picked 9/15, switch - plain -0.27 [-0.85, +0.31]. Citeseer meta vs lpN_cut -0.56 (CI crosses 0).
+- Plain reproduction drifts up to about 1.4 points vs earlier reference (Cora clean exact-ish 81.74 vs 81.78).
+- No attack targeted the switch, STRG or the validation set.
+
+## ✦ Decision: second STRG round (iterated pseudo-labels) (2026-12-23)
+
+---
+
+- Learner chose iterated STRG: round r re-picks top-80 per class among test nodes from round r-1's GraphSAGE predictions; 3 rounds; switch_r = plain vs round r by true validation.
+- Prediction: "More than 2" points gain of round 2 over round 1 on Cora ordinary Metattack (round 1 = 77.83).
+- Read-only check scratch_checks/round_check.py, Codex GO. Jobs 35696710 (30 cells) + 35696711 (report -> scratch_checks/rd_report.txt).
+
+## ✦ Decision: parallel checks A/B/C + adaptive-attack design D (2026-12-23)
+
+---
+
+- Learner chose all four: A (k for STRG, chosen on validation), B (STRG on lpN-cut and group-0-cut graphs), C (5-MLP ensemble as label source), D (write the adaptive attack on the switch; run after rounds).
+- Prediction (B): edge cuts add nothing to STRG on Cora meta (both within ±0.5).
+- Script scratch_checks/par_check.py. Codex NO-GO on ranking by probability instead of raw logit: rejected (same deliberate choice as strg_check; switching would break comparison with strg_ref); tie rule now stated. Jobs 35696848 + 35696849 (report -> scratch_checks/par_report.txt).
+- D: design draft written at experiments/vgae-followup/d14_switch_attack_design.md (SA-0..SA-3 + random control; strong/weak label access). Codex reviewed (12 findings); verified ones applied (label sources, softened claims, per-dataset paired readings, controls). Open choices for the learner: strong vs weak primary, SA-3 or not, mu=1 vs sweep.
+- E: per-node mix check (job 35660299) read: per-node "either" ceiling Cora clean 86.54 / meta (plain) 78.65; the 50/50 mix sits below the GNN when the GNN is healthy. Superseded by the switch.
+
+## ✦ Result: STRG rounds + parallel checks A/B/C (2026-12-23)
+
+---
+
+- Reports scratch_checks/rd_report.txt and par_report.txt; Codex fact-check: all 8 claims supported (scope notes applied).
+- Rounds: re-picking from STRG's own GNN HURTS. r2 - r1 -1.78 to -3.16, r3 - r1 -3.25 to -4.25, all CIs < 0, though r2 labels are more accurate (Cora meta 89.6 -> 94.9%). Learner's prediction (>+2) WRONG: -1.81.
+- A (k chosen on validation): helps everywhere, Cora +0.55 to +1.05, Citeseer +1.02 to +1.35, all CIs > 0. Switch with tuned k: Cora 81.74/78.71/78.25/78.14, Citeseer 75.96/75.41/75.46/75.22. Validation often picks k=all (labels 70% correct).
+- B (cuts inside STRG): learner's prediction (both within ±0.5 on Cora meta) WRONG: lpN -0.97 (loss), group-0 +0.31. lpN hurts STRG on Cora everywhere (-0.97 to -1.58); group-0 within ±0.31. Citeseer meta small gains (+0.55 / +0.68).
+- C (5-MLP ensemble): no detected effect (MLP 69.94 / 68.83; STRG CIs cross 0).
+
+## ✦ Decision: D14 adaptive attack on the switch + soft-label check (2026-12-23)
+
+---
+
+- Learner chose D14 + soft labels in parallel; D14 primary = strong attacker (true validation labels); prediction: Cora HOLDS. SA-3, weak variant and MU sweep not run; MU = 1.
+- Soft-label check (scratch_checks/soft_check.py; Codex NO-GO on model construction rejected: identical to sg.fit's tw.train with normalise=True and ei=graph; missing switch_soft_tr comparison added). Jobs 35697643 + 35697644.
+- D14: protocol section written before any run; script STEM-GNN/scripts/vgae_weighting/switch_attack.py (wrapper, hash 203f8091f387d063 file sha). Codex: GO (one low note: sa2-vs-sa1 difference only printed). Chain: selfcheck 35697788 → attacks 35697789 (60, GPU) → victims 35697790 (30) → analysis 35697791 → experiments/vgae-followup/switch_attack_analysis.txt.
+
+## ✦ Result: soft pseudo-labels (2026-12-23)
+
+---
+
+- Report scratch_checks/soft_report.txt; Codex fact-check: claims 1-3 supported (its range note on 3 covered one arm only; my ranges span both soft arms), 4 reworded as a decision.
+- Soft labels have lower point estimates than hard STRG with k on validation on every kind, both datasets: soft_all -6.11 to -6.65 (Cora, all CIs cross 0, half-widths ~7), -2.72 to -3.08 (Citeseer); soft_tr -2.24 to -5.34 / -1.85 to -3.40.
+- Inside the switch: tie on clean (CIs cross 0), lower under attack (Cora -4.29 to -5.48, Citeseer -2.24 to -3.31).
+- Decision (AI recommendation): keep hard top-k with k on validation; soft labels not pursued.
+
+## ✦ Result: D14 adaptive attack on the switch (2026-12-23)
+
+---
+
+- Selfcheck passed (hash bbd72cb65a822cf2); 60/60 attacks, 30 victims, analysis saved to experiments/vgae-followup/switch_attack_analysis.txt. Codex fact-check: 8/8 supported (its caveat on claim 3 misread 'picked' = STRG count).
+- PRIMARY (sa2, strong): Cora MIXED (switch 70.36, only 0.32 above the MLP 70.04, kept plain 11/15), Citeseer FOOLED (63.00 < 68.62, kept plain 13/15). Learner's prediction (Cora HOLDS) WRONG.
+- switch sa2 - meta: -8.38 [-11.51, -5.24] / -12.41 [-15.57, -9.25].
+- Mechanism: sa2 lifts plain's validation accuracy (45.96 -> 91.89; 48.11 -> 85.41), above STRG's (89.01 / 84.07), while plain's test stays low (66.20 / 61.22). 40% of insertions touch validation nodes (17-18% under Metattack).
+- STRG itself barely moves under sa2 (-0.54 / -0.30, CIs cross 0): fixed STRG 78.20 / 75.11. The weak point is the validation switch, not STRG.
+- sa1 (test-only objective) does not fool it (+0.40 / -0.23). Random flips: plain recovers to 79.73 / 73.38.
+
+## ✦ Decision: agreement switch + parallel STRG improvements (2026-12-23)
+
+---
+
+- Learner chose B (agreement switch: trust plain only when plain and the text MLP agree on validation above τ). Prediction: Cora SA-2 agreement switch lands near STRG (77-79). τ is tuned on attack-seed-0 graphs (clean + meta) using their test labels; disclosed, and scored only on the other graphs. Jobs 35704848 + 35704849 (scratch_checks/agree_report.txt).
+- In parallel the learner chose: #2 noise-robust loss (GCE q=0.7, label smoothing 0.1) + #4 per-class k fraction + #3 tuned text MLP (more_check, jobs 35705033 + 35705034); #1 Optuna tuning of STRG settings on validation only (tune_check, 35705216 → 35705217 → 35705218; prediction: Cora meta tuned − default < 0.5; Codex NO-GO on hidden test computation fixed with val_only); #5 attack STRG directly (D15, protocol written before any run).
+- D15 (attack aimed at STRG): protocol section written before any run; script STEM-GNN/scripts/vgae_weighting/strg_attack.py (wrapper over switch_attack.py; file sha 93de7451945d9260). Codex: GO (one low note on selfcheck coverage, applied: train-label and LS assertions, one graph per dataset). Chain: selfcheck 35705501 → attacks 35705502 (60, GPU) → victims 35705503 (30) → analysis 35705504 → experiments/vgae-followup/strg_attack_analysis.txt. Learner's prediction still to record.
+- Learner's prediction for D15 (before results): Cora HOLDS (within 2 points).
+
+## ✦ Result: agreement switch, STRG variants, STRG tuning, D15 (2026-12-23)
+
+---
+
+- Reports: scratch_checks/ag_report.txt, more_report.txt, tune_report.txt; experiments/vgae-followup/strg_attack_analysis.txt (D15). Codex fact-check: 5/9 claims supported, 4 overstated; wording fixed (its claim-8 plain number for Cora stall corrected: 75.84, not 75.90).
+- Agreement switch: under sa2 it matches STRG (Cora 78.04, Citeseer 75.02), +7.88 / +11.98 over the validation switch, kept plain 0/12. Learner's prediction (77-79) RIGHT. Cost: clean Cora −1.99 vs the validation switch (keeps plain 6/12); Citeseer clean tie. τ tuned on 3 calibration graphs per dataset using their test labels.
+- Variants: GCE q=0.7 is the only one with CIs > 0 on both datasets for clean and meta (Cora +0.69/+0.72, Citeseer +0.53/+0.37); sa2 Cora +0.13 (crosses 0), Citeseer +0.58. Label smoothing and tuned MLP: no reliable gain. Per-class fraction: one gain (Citeseer clean +0.44, CI lower end 0.00). Loop check exact except Cora meta (max |diff| 0.73, cause not established).
+- Tuning: Cora +0.81/+0.89/+0.98 (clean/meta/sa2, CIs > 0, 12 eval graphs); Citeseer no gain (meta −0.40, crosses 0). Learner's prediction (<0.5) WRONG on Cora.
+- D15 (attack aimed at STRG, primary stall): HIT on both. strg_kv 78.75 → 75.90 (−2.86) Cora, 75.41 → 72.07 (−3.34) Citeseer; still above the MLP (70.04 / 68.62). Learner's prediction (Cora HOLDS) WRONG. The attack moves insertions off training nodes (3% touch training, 100% touch test), so plain recovers (Cora 75.84, Citeseer 70.40); Cora switch keeps plain 15/15 (75.84). Fixed k=80 is fragile under st80 (−11.32 / −5.53); k on validation limits it (−3.31 / −1.88).
+
+## ✦ Decision: combine the models + worst-case table (2026-12-23)
+
+---
+
+- Learner chose all four in parallel: A per-node 3-way vote (plain, STRG, text MLP); B stack GCE + tuned settings + k on validation; C hybrid switch (plain only if validation prefers it AND agreement ≥ τ); D worst-case table over clean, meta, sa2, rand, D15 stall/st80 for every rule.
+- Prediction: Cora 3-way vote worst case across attacks below 75.
+- Combined check submitted: scratch_checks/vote_check.py (Codex GO; two low fixes applied: argument check, missing-result check). Jobs 35730927 (30, CPU) + 35730928 (report → scratch_checks/vote_report.txt).
+- 2026-12-24: combined check had sat PENDING (PartitionTimeLimit: asked 16h, general max 12h); lowered to 12h with scontrol, now running. A duplicate submission I made by mistake (35785571/35785572) was cancelled before it ran.
+
+## ✦ Decision: STRG + true labels, seed ensemble, attack the best rule (2026-12-24)
+
+---
+
+- Learner chose A (joint loss: MLP pseudo-labels at selected test nodes + λ × true training labels; λ and k on validation), B (5-seed GraphSAGE ensemble of STRG), C (D16: adaptive attack on the winning combination rule, protocol first, after the vote results).
+- Prediction for A: Cora Metattack, joint − STRG < −0.5 ("Hurts").
+- A+B check submitted: scratch_checks/joint_check2.py (Codex GO; fixes applied: code-hash on each result, loop check also compares validation). 210 tasks (graph × kind), jobs 35785816 + 35785817 (→ scratch_checks/joint2_report.txt). C (D16) waits for the vote results.
+
+## ✦ Result: STRG + true labels (A) and seed ensemble (B) (2026-12-24)
+
+---
+
+- Report scratch_checks/joint2_report.txt (local copy in scratchpad); Codex fact-check: 3 supported, 4 overstated, wording fixed (Citeseer fixed λ=0.1 still loses on sa2; validation-inflation mechanism is a link to D14, not shown in this report; loop check rounds to 0.00; joint_ens positive in all 7 Cora kinds, CIs > 0 in 5).
+- A, joint: clean Cora +2.15 (78.99 → 81.14, closes ~78% of the gap to plain 81.74; 14/15); Citeseer clean −0.04. Metattack: Cora +0.14 (crosses 0), Citeseer −0.18. Learner's prediction ("Hurts") WRONG: no change.
+- A loses under sa2: Cora −2.13, Citeseer −4.35; validation picks λ 1–3 there. Helps under D15 on Cora (st80 +1.52; stall +0.67, crosses 0); Citeseer ~0.
+- B, ensembles: strg_ens Cora meta +0.47, sa2 +0.35 (CIs > 0), Citeseer sa2 +0.16; joint_ens − joint positive in all 7 Cora kinds (CIs > 0 in 5).
+- Worst attacked-kind mean: Cora strg 75.44 / strg_ens 75.88 / joint 76.07 / joint_ens 76.24; Citeseer 72.07 / 72.24 / 70.76 / 71.44.
+
+## ✦ Result: 3-way vote, hybrid switch, GCE + tuning, worst-case table (2026-12-24)
+
+---
+
+- Report scratch_checks/vote_report.txt (local copy in scratchpad); 12 evaluation graphs per dataset. Codex fact-check: 5 supported, 2 overstated, 1 wrong (stack's means exceed GCE alone and tuned CE alone, CIs cross 0); wording fixed.
+- Vote worst case: Cora 76.60 (st80), learner's prediction (<75) WRONG. Vote variants have the best worst case of the listed rules on both datasets (Cora 76.60/76.61 vs agree 74.81/74.56, val_switch 70.16/70.37; Citeseer 72.63 vs agree 72.31, val_switch 63.04); on Cora above every STRG option's worst case (best strg_ce_tuned 76.12).
+- Vote cost: below STRG on Metattack/sa1 (Cora −1.51/−1.97, Citeseer −1.17/−1.09, CIs < 0); clean Cora −1.51 vs val_switch (80.27 vs 81.78) but +1.36 vs STRG; clean Citeseer +0.45 vs val_switch. sa2: ≈ STRG; stall Cora +1.63 vs STRG.
+- Hybrid = agree switch (except Cora rand −0.20): dropped.
+- GCE + tuned: Cora +1.07/+0.94/+0.68 vs base (clean/meta/sa1); vs each component alone not reliable; st80 −1.87 vs tuned CE (CI < 0). Citeseer clean +0.53.
+- agree/gce_tuned ties best Cora clean/meta (81.78/79.64), sa2 78.76, worst 74.56 (st80).
+
+## ✦ Decision: A + B + C + D16 together (2026-12-24)
+---
+- Evidence: joint (STRG + true labels) gained +2.15 on clean Cora but lost 2.1 / 4.4 under sa2, because validation chose lambda 1-3. Label-free signals (agreement) held under sa2.
+- Learner chose all four:
+  - A: label-free lambda, the largest lambda whose test predictions agree with STRG on at least tau of the nodes. tau is calibrated on the seed-0 graphs.
+  - B: vote(plain, strg_ens, MLP).
+  - C: vote(joint_ens, strg_ens, MLP).
+  - D16: an adaptive attack on the vote (target chosen by me as the best-worst-case rule). The loss pushes STRG off LS where MLP = LS and pulls it onto the MLP label where MLP != LS.
+- Learner's prediction for A (Cora sa2, A - strg): Matches (within 0.5). D16 prediction (Cora vote): HOLDS (within 2 pts).
+- Scripts: vote_attack.py (new wrapper) and scratch abc_check.py, both Codex GO. Jobs: abc 35843307, d16_self 35843308, d16_atk 35843309, vatk 35843310, report 35843311.
+
+## ✦ Result: partial A/B/C (7 kinds, 12 evaluation graphs, Codex fact-checked) (2026-12-24)
+---
+- voteC = vote(joint_ens, strg_ens, MLP) beats the base vote under meta/sa1/sa2 on both datasets, with intervals above zero (Cora +2.18/+2.26/+0.74, Citeseer +1.35/+1.28/+0.69). Clean cost: Cora -0.36, Citeseer -0.20 (interval crosses zero). Worst cases are essentially unchanged: Cora 76.85 vs 76.60, Citeseer 72.65 vs 72.63.
+- voteB (strg_ens in the vote): only Cora meta +0.39 and clean -0.27 exclude zero.
+- A (label-free lambda): the learner's prediction "Matches" was RIGHT (Cora sa2 A - strg -0.29 [-1.07, +0.50]). A beats joint under sa2 (+1.67 / +3.96), but on Cora it loses to strg under meta/sa1 (-1.20/-1.64). Cora worst 75.98, below every vote.
+- D16 attacks queued; widened to a30 GPUs with throttle 30 so all tasks can run at once.
+
+## ✦ Result: D16 adaptive attack on the vote (Codex fact-checked, 8/8 supported) (2026-12-24)
+---
+- Reading HOLDS on both datasets (vote vatk - stall: Cora -1.41 [-2.11, -0.71], Citeseer -1.54 [-2.04, -1.04]; 15 graphs). The learner's prediction (Cora HOLDS) was RIGHT.
+- The damage is still real: intervals exclude zero, wins 2/15 and 0/15, Citeseer -3.21 vs st80. vatk is now the worst kind for every vote variant. On Citeseer the vote (70.85) sits only 2.23 above the MLP (68.62).
+- Under vatk the vote variants converge (voteC - vote -0.04 / +0.01). Worst cases are flat within 0.2 across the vote and joint arms: Cora about 76.1-76.25, Citeseer about 71.0.
+- Saved: experiments/vgae-followup/vote_attack_analysis.txt.
+
+## ✦ Decision: post-D16 A + B + C + D (2026-12-24)
+---
+- Evidence: under D16 every vote variant falls to the same floor (Cora ~76.2, Citeseer ~71.0). All three members either are the MLP or learn from its labels.
+- Learner chose all four:
+  - A: damage breakdown.
+  - B: confidence-gated vote (low MLP confidence -> joint_ens).
+  - C: label-propagation member.
+  - D: 5-seed MLP (not adaptive).
+- Learner's prediction: Most (> 60%) of the vote's net extra errors under vatk vs stall fall on MLP-wrong nodes.
+- Script: scratch def_check.py (Codex GO; low fix applied: unrounded confidence). Jobs: def 35904427 (240 tasks, no throttle), report 35904428.
+
+## ✦ Result: post-D16 A/B/C/D (Codex fact-checked; wording fixes applied) (2026-12-24)
+---
+- A: the learner's prediction "Most (> 60%)" was RIGHT. Net extra errors of the vote under vatk vs stall fall on MLP-wrong nodes: Cora 84.9%, Citeseer 89.5% (voteC 76.9% / 77.3%). For the vote, about two thirds sit on nodes with MLP confidence < 0.5.
+- B gate: Cora c* = 0.9 -> clean +1.63 (12/12), sa2 -2.20, worst 76.66 vs 76.29. Citeseer c* = 0, so it is the same as voteC.
+- C: lp alone collapses (about -17 / -15 under meta). voteLP on Cora: clean +1.14, rand/st80/vatk small gains, sa2 -1.13. On Citeseer it is about the same as voteC. voteL2 is worse.
+- D: 5-seed MLP shows no reliable gain over the single MLP. voteD: Citeseer st80 +0.51 and vatk +0.42 (above zero), worst 71.33 vs 70.91. On Cora every interval crosses zero. Not adaptive.
+- Run-to-run noise is about 0.1 on recomputed arms. The Cora worst-case gains (+0.33 to +0.37) are small.
+- Saved: experiments/vgae-followup/post_d16_analysis.txt.
+
+## ✦ Decision: abstention + Qwen features + D17 + write-up (2026-12-24)
+---
+- Evidence: two thirds of the D16 damage sits on MLP-unsure nodes (confidence < 0.5). Re-weighting the vote moved the worst case by only about 0.35.
+- Learner chose all four:
+  - A: abstain on unsure nodes (t = 0.5 fixed).
+  - B: Qwen-augmented MLP on Cora.
+  - C: D17, an adaptive attack on voteD.
+  - D: write-up.
+- Learner's prediction: A gains more than +1 over voteC under vatk on Cora.
+- Scripts: d17_attack.py (repo, new wrapper), scratch abst_check.py and d17_check.py. All Codex GO.
+- Jobs: abst 35918872 / report 35918873; d17 self 35918874, attacks 35918875, victims 35918876, report 35918877.
+- Write-up (D): reports/advisor_update_2026-12-24.md drafted. Codex fact-check took two passes:
+  - first pass: scope (12 vs 15 graphs) and overclaims fixed; the encoding complaint was a false alarm (file is valid UTF-8);
+  - second pass: wording only.
+  The section 4 results are pending. The Claude Doc update is planned once A/B/D17 land.
+
+## ✦ Finding: abstention check (A) invalid — MLP confidence not comparable across graphs (2026-12-25)
+On 16/30 graphs the text MLP's softmax is near-flat (max < 0.5 on every test node) though argmax accuracy is fine (validation picks an early epoch). The t = 0.5 filter kept 0 nodes there, strgA05 trained label-free and collapsed to one class (~50% overall). abst − voteC = −27.5 is a pipeline artifact; the "Gain > +1" prediction is untested. Also contaminates: post-D16 "two thirds of damaged nodes have conf < 0.5" and the gate's c*. The 85–90% MLP-wrong share (argmax-based) stands. Qwen (Cora): mlpQ +2.89 over mlp; voteQ − voteC vatk +1.06 [+0.28, +1.83] (not Codex-checked yet, not adaptive).
+---
+
+## ✦ Decision: run all four — fair abstention rerun, Qwen on Citeseer, attack voteQ (D18), recheck confidence claims (2026-12-25)
+Prediction (learner, recorded before results): fair abstention vs voteC on Cora under vatk → "Gain > +1" (kept).
+---
+
+## ✦ Status: four checks submitted + D17 unblocked (2026-12-25)
+- D17 selfcheck had crashed (reference MLP fitted inside torch.no_grad) and Slurm held it; fixed in d17_attack.py (selfcheck only + defensive enable_grad), amendment noted in protocol.md, job released.
+- A+D: scratch_checks/rank_check.py (within-graph confidence rank; X = 0.5 fixed) — jobs 36008399 / report 36008445.
+- B: qwen_features_cs.py (Citeseer Qwen features, GPU 36008446) → qwen_check.py (36008447 / 36008448).
+- C: D18 = d18_attack.py (vote-aware attack aimed at mlpQ, Cora) — selfcheck 36008449 → attacks 36008450 → victims 36008451 → report 36008452. Protocol D18 written before any run.
+- All new code Codex-reviewed (one MEDIUM: rank ties → fixed with average ranks).
+---
+
+## ✦ Result: fair (rank-based) abstention — prediction "Gain > +1" WRONG (2026-12-25)
+Cora vatk abstR − voteC +0.47 [−0.57, +1.52], 7/12 wins → "Small". No abstention variant beats voteC reliably; Citeseer abstR is below voteC everywhere (meta significant, −1.45). Rank gate Cora: clean +1.22, vatk +0.48, sa2 −1.25 (same trade as the old gate); Citeseer g* = 0. Corrected confidence claim: the vote's extra errors sit in the less-confident half by rank, 82.9% Cora / 97.1% Citeseer (replaces "two thirds below 0.5"). Near-flat graphs: 11 of 30 (not 16). Codex fact-checked; fixes applied.
+---
+
+## ✦ Result: D17 HOLDS on both datasets (2026-12-25)
+voteD datk − vatk: Cora +0.28 [−0.14, +0.70], Citeseer −0.18 [−0.52, +0.17]. Aiming at mlpD was no stronger than D16. voteD's edge over voteC shrinks/reverses under datk (Cora +0.47 → +0.13; Citeseer +0.24 → −0.29). All vote variants within 0.3 of each other under datk. Codex fact-checked; wording fixes applied.
+---
+
+## ✦ Result: Qwen features on Citeseer (non-adaptive) (2026-12-25)
+mlpQ − mlp +0.95 [−0.23, +2.14] (a third of Cora's +2.89). voteQ ≈ voteC everywhere except vatk: +1.27 [+0.37, +2.16] (Cora showed the same shape, +1.06 only at vatk). Worst case 72.18 vs 70.91. Gain sits on the attack aimed at the plain MLP → D18 decides whether it is real. Codex fact-checked (claim 4 verified by me; claim 5 softened to a hypothesis).
+---
+
+## ✦ Result: D18 HOLDS on Cora, but the Qwen edge mostly disappears (2026-12-25)
+voteQ qatk − vatk −0.71 [−1.52, +0.09]. voteQ − voteC: +1.21 (vatk, significant) → +0.30 [−0.25, +0.84] (qatk). ~¾ of the edge was evasion of an attack aimed at the plain MLP. Same direction as D17. Codex fact-checked; wording fixes applied.
+---
+
+## ✦ Status: advisor write-up updated with A, B, D17, D18 (2026-12-25)
+reports/advisor_update_2026-12-24.md: summary + §3 confidence correction (rank-based shares, 11/30 near-flat), rank-gate row, §4 rewritten as "Latest checks". Codex fact-checked against all source reports; its two flags (LP and voteD rows) verified against post_d16_analysis.txt — they match. Claude Doc for the advisor not yet updated (awaiting the learner's go-ahead).
+---
+
+## ✦ Decision: run all four — robust aggregation (A), random edge-drop at inference (B), soft pseudo-labels on unsure nodes (C), budget sweep + write-up (D) (2026-12-25)
+Prediction (learner, before results): A, vote's worst case on Cora under an attack built against it → "Gain > +1".
+---
+
+## ✦ Decision + status: A done structure-only; A/B/C/D submitted (2026-12-26)
+Learner chose the structure-only aggregator (fixed-share SAGE, B = 0.5) over Soft Median, keeping the no-text-edge-weights rule. robust_check.py (A fixed-share, B edge-drop at inference, C smoothed pseudo-labels) jobs 36052079 / report 36052080; budget_check.py (D: 5% / 10% prefixes of meta, sa2, stall, vatk) 36052081 / 36052082. Protocol section written before the run; Codex review: one MEDIUM (B's checkpointing) — kept the inference-only design and corrected its description.
+---
+
+## ✦ Result: A worse, B helps, C small, D budget sweep (2026-12-26)
+A fixed-share: worse under D15/D16 (Cora vatk −0.69) → prediction "Gain > +1" WRONG. B edge-drop at inference: Cora +0.44–0.59 on D15/D16, Citeseer vatk +1.44, no clean cost; worst 76.72 / 72.35 (best so far; not adaptive). C soft labels: small. D: at 5–10% the D15/D16 attacks barely hurt plain on Cora and voteC ≈ plain; voteC's value at low budget is against Metattack / sa2. Codex fact-checked, all claims correct.
+---
+
+## ✦ Decision: run all four — D19 adaptive attack on edge-drop (A), tune edge-drop (B), edge-drop + Qwen (C), write-up (D) (2026-12-26)
+Prediction (learner, before results): A, Citeseer gain of edge-drop vote over voteC under D19 → "Shrinks to 0 to +1".
+---
+
+## ✦ Status: D19 + edge-drop follow-up submitted; write-up §5 added (2026-12-26)
+drop_attack.py (D19, EOT over 8 random keep-0.5 subgraphs in the outer loss) and scratch_checks/drop_check.py (drop05 / dropV / dropTr / voteQd, 270 tasks); Codex code review: no bugs. Jobs: selfcheck 36071520, attack 36071521, checks 36071522 (old kinds) + 36071523 (eatk), report 36071524. Advisor update §5 (fixed-share, edge-drop, soft, budget sweep) added, Codex fact-checked, its five wording fixes applied. Claude Doc not updated yet (awaiting OK).
+---

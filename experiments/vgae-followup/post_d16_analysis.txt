@@ -1,0 +1,136 @@
+Post-D16 check (A breakdown, B gate, C label propagation, D 5-seed MLP). TRUE test labels. c for the gate uses the TEST labels of the 3 attack-seed-0 graphs (clean + meta); tables are on the other 12 graphs per dataset. D is not adaptive (attacks built against the original MLP).
+
+# cora: 12 evaluation graphs; gate c* 0.9 (calibration 0.0:79.54 0.3:79.63 0.4:79.59 0.5:79.59 0.6:79.63 0.7:79.61 0.8:79.60 0.9:79.65)
+  arm         clean   meta    sa1    sa2   rand   st80  stall   vatk   worst (kind)
+  mlp         69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87    69.87 (meta)
+  mlpD        69.59  69.59  69.59  69.59  69.59  69.59  69.59  69.59    69.59 (meta)
+  plain       81.74  46.89  46.39  66.33  79.73  75.83  75.85  74.97    46.39 (sa1)
+  strg_ens    79.06  79.23  79.24  78.43  78.41  75.73  75.99  75.42    75.42 (vatk)
+  joint_ens   81.71  79.26  79.25  76.22  79.75  77.45  77.50  76.45    76.22 (sa2)
+  lp          79.07  62.00  61.91  67.65  75.21  73.18  73.66  72.05    61.91 (sa1)
+  vote        80.27  77.16  77.17  78.17  79.09  76.60  77.53  76.35    76.35 (vatk)
+  voteC       80.11  79.34  79.43  78.90  79.24  76.88  77.74  76.29    76.29 (vatk)
+  gate        81.74  79.28  79.41  76.71  79.79  77.64  77.80  76.66    76.66 (vatk)
+  voteLP      81.25  79.42  79.66  77.77  79.92  77.41  77.93  76.64    76.64 (vatk)
+  voteL2      79.07  78.63  78.49  78.51  77.96  76.19  76.73  75.11    75.11 (vatk)
+  voteD       80.22  79.63  79.57  79.11  79.49  76.99  77.69  76.62    76.62 (vatk)
+  paired differences (12 graphs):
+    clean  gate    - voteC     +1.63 [+0.96, +2.31] p=0.0002 wins 12/12
+    meta   gate    - voteC     -0.05 [-0.12, +0.01] p=0.1028 wins 0/12
+    sa1    gate    - voteC     -0.02 [-0.15, +0.11] p=0.7431 wins 2/12
+    sa2    gate    - voteC     -2.20 [-3.16, -1.23] p=0.0004 wins 1/12
+    rand   gate    - voteC     +0.55 [-0.09, +1.19] p=0.0834 wins 8/12
+    st80   gate    - voteC     +0.76 [-0.25, +1.76] p=0.1257 wins 9/12
+    stall  gate    - voteC     +0.06 [-0.98, +1.11] p=0.8943 wins 7/12
+    vatk   gate    - voteC     +0.37 [-0.10, +0.85] p=0.1081 wins 7/12
+    clean  lp      - strg_ens  +0.01 [-0.85, +0.86] p=0.9838 wins 7/12
+    meta   lp      - strg_ens  -17.23 [-24.99, -9.47] p=0.0005 wins 0/12
+    sa1    lp      - strg_ens  -17.32 [-25.03, -9.62] p=0.0004 wins 0/12
+    sa2    lp      - strg_ens  -10.78 [-15.75, -5.80] p=0.0006 wins 0/12
+    rand   lp      - strg_ens  -3.20 [-4.92, -1.48] p=0.0018 wins 0/12
+    st80   lp      - strg_ens  -2.55 [-4.05, -1.05] p=0.0033 wins 2/12
+    stall  lp      - strg_ens  -2.33 [-4.02, -0.65] p=0.0111 wins 3/12
+    vatk   lp      - strg_ens  -3.37 [-5.43, -1.31] p=0.0042 wins 2/12
+    clean  voteLP  - voteC     +1.14 [+0.90, +1.39] p=0.0000 wins 12/12
+    meta   voteLP  - voteC     +0.08 [-0.02, +0.19] p=0.0963 wins 4/12
+    sa1    voteLP  - voteC     +0.23 [+0.04, +0.42] p=0.0241 wins 7/12
+    sa2    voteLP  - voteC     -1.13 [-1.89, -0.38] p=0.0071 wins 2/12
+    rand   voteLP  - voteC     +0.69 [+0.28, +1.10] p=0.0036 wins 11/12
+    st80   voteLP  - voteC     +0.53 [+0.13, +0.93] p=0.0140 wins 9/12
+    stall  voteLP  - voteC     +0.19 [-0.09, +0.47] p=0.1559 wins 7/12
+    vatk   voteLP  - voteC     +0.36 [+0.01, +0.71] p=0.0447 wins 9/12
+    clean  voteL2  - voteC     -1.03 [-1.81, -0.25] p=0.0140 wins 0/12
+    meta   voteL2  - voteC     -0.71 [-1.32, -0.10] p=0.0264 wins 2/12
+    sa1    voteL2  - voteC     -0.95 [-1.65, -0.24] p=0.0128 wins 1/12
+    sa2    voteL2  - voteC     -0.40 [-1.08, +0.28] p=0.2232 wins 3/12
+    rand   voteL2  - voteC     -1.28 [-2.12, -0.43] p=0.0068 wins 0/12
+    st80   voteL2  - voteC     -0.69 [-1.26, -0.13] p=0.0204 wins 0/12
+    stall  voteL2  - voteC     -1.01 [-1.75, -0.27] p=0.0119 wins 1/12
+    vatk   voteL2  - voteC     -1.18 [-2.26, -0.09] p=0.0358 wins 2/12
+    clean  mlpD    - mlp       -0.28 [-0.91, +0.35] p=0.3437 wins 5/12
+    meta   mlpD    - mlp       -0.28 [-0.91, +0.35] p=0.3437 wins 5/12
+    sa1    mlpD    - mlp       -0.28 [-0.91, +0.35] p=0.3437 wins 5/12
+    sa2    mlpD    - mlp       -0.28 [-0.91, +0.35] p=0.3437 wins 5/12
+    rand   mlpD    - mlp       -0.28 [-0.91, +0.35] p=0.3437 wins 5/12
+    st80   mlpD    - mlp       -0.28 [-0.91, +0.35] p=0.3437 wins 5/12
+    stall  mlpD    - mlp       -0.28 [-0.91, +0.35] p=0.3437 wins 5/12
+    vatk   mlpD    - mlp       -0.28 [-0.91, +0.35] p=0.3437 wins 5/12
+    clean  voteD   - voteC     +0.11 [-0.32, +0.55] p=0.5807 wins 7/12
+    meta   voteD   - voteC     +0.30 [-0.19, +0.79] p=0.2098 wins 10/12
+    sa1    voteD   - voteC     +0.14 [-0.21, +0.48] p=0.3972 wins 5/12
+    sa2    voteD   - voteC     +0.21 [-0.08, +0.50] p=0.1442 wins 7/12
+    rand   voteD   - voteC     +0.25 [-0.25, +0.75] p=0.2978 wins 8/12
+    st80   voteD   - voteC     +0.10 [-0.46, +0.67] p=0.6895 wins 6/12
+    stall  voteD   - voteC     -0.05 [-0.45, +0.35] p=0.7940 wins 5/12
+    vatk   voteD   - voteC     +0.33 [-0.04, +0.71] p=0.0784 wins 8/12
+  A: net extra errors under vatk vs stall, pooled over all 15 graphs (MLP fixed across kinds):
+    vote   net extra errors +404: MLP-wrong +343, MLP-right +61 -> share on MLP-wrong 84.9%; by MLP confidence [0.0,0.5): +275 [0.5,0.8): +55 [0.8,1.0): +74
+    voteC  net extra errors +490: MLP-wrong +377, MLP-right +113 -> share on MLP-wrong 76.9%; by MLP confidence [0.0,0.5): +317 [0.5,0.8): +63 [0.8,1.0): +110
+  Learner's prediction (Cora vote, share of net extra errors on MLP-wrong nodes: Most, > 60%): 84.9% -> Most -> RIGHT
+
+# citeseer: 12 evaluation graphs; gate c* 0.0 (calibration 0.0:76.18 0.3:75.97 0.4:75.93 0.5:75.92 0.6:75.93 0.7:75.93 0.8:75.92 0.9:75.92)
+  arm         clean   meta    sa1    sa2   rand   st80  stall   vatk   worst (kind)
+  mlp         68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65    68.65 (meta)
+  mlpD        68.98  68.98  68.98  68.98  68.98  68.98  68.98  68.98    68.98 (meta)
+  plain       75.47  46.51  47.46  60.81  73.39  71.84  70.52  69.77    46.51 (meta)
+  strg_ens    75.89  75.44  75.13  75.17  74.53  73.50  72.34  70.88    70.88 (vatk)
+  joint_ens   76.12  75.37  75.10  71.75  74.65  73.82  72.56  71.03    71.03 (vatk)
+  lp          72.45  60.02  59.68  62.18  67.46  68.12  66.95  66.01    59.68 (sa1)
+  vote        76.29  74.27  73.92  74.55  74.82  74.05  72.63  70.90    70.90 (vatk)
+  voteC       76.09  75.64  75.20  75.24  74.62  73.94  72.65  70.91    70.91 (vatk)
+  gate        76.09  75.64  75.20  75.24  74.62  73.94  72.65  70.91    70.91 (vatk)
+  voteLP      76.18  75.56  75.24  74.82  74.59  73.88  72.55  70.93    70.93 (vatk)
+  voteL2      74.25  74.01  73.74  73.91  73.15  72.94  71.69  69.52    69.52 (vatk)
+  voteD       76.39  75.68  75.51  75.39  74.79  74.44  73.13  71.33    71.33 (vatk)
+  paired differences (12 graphs):
+    clean  gate    - voteC     +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    meta   gate    - voteC     +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    sa1    gate    - voteC     +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    sa2    gate    - voteC     +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    rand   gate    - voteC     +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    st80   gate    - voteC     +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    stall  gate    - voteC     +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    vatk   gate    - voteC     +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    clean  lp      - strg_ens  -3.44 [-4.68, -2.21] p=0.0001 wins 0/12
+    meta   lp      - strg_ens  -15.42 [-22.33, -8.51] p=0.0005 wins 0/12
+    sa1    lp      - strg_ens  -15.45 [-22.63, -8.28] p=0.0006 wins 0/12
+    sa2    lp      - strg_ens  -12.99 [-18.78, -7.19] p=0.0004 wins 0/12
+    rand   lp      - strg_ens  -7.07 [-10.23, -3.90] p=0.0005 wins 0/12
+    st80   lp      - strg_ens  -5.38 [-8.02, -2.73] p=0.0009 wins 1/12
+    stall  lp      - strg_ens  -5.39 [-8.08, -2.70] p=0.0010 wins 1/12
+    vatk   lp      - strg_ens  -4.87 [-7.27, -2.46] p=0.0010 wins 1/12
+    clean  voteLP  - voteC     +0.08 [+0.01, +0.15] p=0.0222 wins 6/12
+    meta   voteLP  - voteC     -0.08 [-0.22, +0.06] p=0.2373 wins 3/12
+    sa1    voteLP  - voteC     +0.04 [-0.06, +0.13] p=0.4126 wins 5/12
+    sa2    voteLP  - voteC     -0.42 [-0.68, -0.15] p=0.0051 wins 1/12
+    rand   voteLP  - voteC     -0.03 [-0.08, +0.01] p=0.1372 wins 2/12
+    st80   voteLP  - voteC     -0.06 [-0.22, +0.09] p=0.3985 wins 4/12
+    stall  voteLP  - voteC     -0.10 [-0.22, +0.02] p=0.0856 wins 1/12
+    vatk   voteLP  - voteC     +0.03 [-0.11, +0.16] p=0.6713 wins 5/12
+    clean  voteL2  - voteC     -1.84 [-2.44, -1.25] p=0.0000 wins 0/12
+    meta   voteL2  - voteC     -1.62 [-1.93, -1.31] p=0.0000 wins 0/12
+    sa1    voteL2  - voteC     -1.46 [-1.80, -1.12] p=0.0000 wins 0/12
+    sa2    voteL2  - voteC     -1.33 [-1.62, -1.05] p=0.0000 wins 0/12
+    rand   voteL2  - voteC     -1.47 [-2.01, -0.94] p=0.0001 wins 1/12
+    st80   voteL2  - voteC     -1.00 [-1.88, -0.11] p=0.0306 wins 1/12
+    stall  voteL2  - voteC     -0.96 [-1.59, -0.34] p=0.0061 wins 1/12
+    vatk   voteL2  - voteC     -1.38 [-2.13, -0.63] p=0.0019 wins 1/12
+    clean  mlpD    - mlp       +0.33 [-0.72, +1.37] p=0.5038 wins 8/12
+    meta   mlpD    - mlp       +0.33 [-0.72, +1.37] p=0.5038 wins 8/12
+    sa1    mlpD    - mlp       +0.33 [-0.72, +1.37] p=0.5038 wins 8/12
+    sa2    mlpD    - mlp       +0.33 [-0.72, +1.37] p=0.5038 wins 8/12
+    rand   mlpD    - mlp       +0.33 [-0.72, +1.37] p=0.5038 wins 8/12
+    st80   mlpD    - mlp       +0.33 [-0.72, +1.37] p=0.5038 wins 8/12
+    stall  mlpD    - mlp       +0.33 [-0.72, +1.37] p=0.5038 wins 8/12
+    vatk   mlpD    - mlp       +0.33 [-0.72, +1.37] p=0.5038 wins 8/12
+    clean  voteD   - voteC     +0.30 [-0.12, +0.72] p=0.1459 wins 9/12
+    meta   voteD   - voteC     +0.05 [-0.33, +0.42] p=0.7930 wins 7/12
+    sa1    voteD   - voteC     +0.31 [-0.04, +0.66] p=0.0801 wins 8/12
+    sa2    voteD   - voteC     +0.15 [-0.40, +0.70] p=0.5712 wins 8/12
+    rand   voteD   - voteC     +0.17 [-0.17, +0.50] p=0.2969 wins 9/12
+    st80   voteD   - voteC     +0.51 [+0.06, +0.95] p=0.0288 wins 11/12
+    stall  voteD   - voteC     +0.47 [-0.03, +0.98] p=0.0633 wins 10/12
+    vatk   voteD   - voteC     +0.42 [+0.03, +0.81] p=0.0365 wins 10/12
+  A: net extra errors under vatk vs stall, pooled over all 15 graphs (MLP fixed across kinds):
+    vote   net extra errors +593: MLP-wrong +531, MLP-right +62 -> share on MLP-wrong 89.5%; by MLP confidence [0.0,0.5): +394 [0.5,0.8): +166 [0.8,1.0): +33
+    voteC  net extra errors +620: MLP-wrong +479, MLP-right +141 -> share on MLP-wrong 77.3%; by MLP confidence [0.0,0.5): +338 [0.5,0.8): +187 [0.8,1.0): +95

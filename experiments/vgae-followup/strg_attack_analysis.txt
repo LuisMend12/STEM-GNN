@@ -1,0 +1,39 @@
+D15 STRG-aware attack, hash accacee000ec302f. Budget 20%. Mean test accuracy (%); 'picked' = graphs where the switch kept STRG. Paired differences against ordinary Metattack on the same graphs.
+
+# cora (15 graphs)  MLP 70.04
+  kind   plain   strg80  strg_all strg_kv  switch picked  ins->train ins->val ins->test ins->sel
+  meta    47.41   77.89    77.93   78.75   78.75  15/15        0.99     0.18      0.79     0.79
+  st80    75.90   66.57    75.29   75.44   75.90   0/15        0.04     0.15      1.00     0.83
+  stall   75.84   74.45    75.19   75.90   75.84   0/15        0.03     0.11      1.00     1.00
+  st80  - meta  strg_kv  -3.31 [-4.27, -2.36] p=0.0000 wins 0/15
+  st80  - meta  strg80   -11.32 [-12.59, -10.05] p=0.0000 wins 0/15
+  st80  - meta  strg_all -2.64 [-3.24, -2.04] p=0.0000 wins 0/15
+  st80  - meta  switch   -2.85 [-3.96, -1.74] p=0.0001 wins 2/15
+  st80  - meta  plain    +28.49 [+26.22, +30.77] p=0.0000 wins 15/15
+  stall - meta  strg_kv  -2.86 [-3.60, -2.11] p=0.0000 wins 0/15
+  stall - meta  strg80   -3.44 [-4.14, -2.73] p=0.0000 wins 0/15
+  stall - meta  strg_all -2.74 [-3.25, -2.23] p=0.0000 wins 0/15
+  stall - meta  switch   -2.91 [-3.95, -1.87] p=0.0000 wins 1/15
+  stall - meta  plain    +28.43 [+26.26, +30.61] p=0.0000 wins 15/15
+  surrogate at end of st80: test acc 55.48, agrees with pseudo-labels 86.80
+  surrogate at end of stall: test acc 63.47, agrees with pseudo-labels 58.26
+  PRIMARY (stall): HIT  [strg_kv stall - meta -2.86 [-3.60, -2.11] p=0.0000 wins 0/15; strg_kv 75.90 vs MLP 70.04]
+
+# citeseer (15 graphs)  MLP 68.62
+  kind   plain   strg80  strg_all strg_kv  switch picked  ins->train ins->val ins->test ins->sel
+  meta    46.57   74.06    74.20   75.41   75.41  15/15        0.98     0.17      0.82     0.82
+  st80    71.90   68.53    73.31   73.53   73.65  12/15        0.04     0.15      1.00     0.92
+  stall   70.40   71.07    72.01   72.07   72.04  13/15        0.02     0.09      1.00     1.00
+  st80  - meta  strg_kv  -1.88 [-2.46, -1.30] p=0.0000 wins 0/15
+  st80  - meta  strg80   -5.53 [-6.39, -4.67] p=0.0000 wins 0/15
+  st80  - meta  strg_all -0.89 [-1.28, -0.50] p=0.0002 wins 1/15
+  st80  - meta  switch   -1.76 [-2.23, -1.29] p=0.0000 wins 0/15
+  st80  - meta  plain    +25.33 [+23.03, +27.63] p=0.0000 wins 15/15
+  stall - meta  strg_kv  -3.34 [-4.02, -2.65] p=0.0000 wins 0/15
+  stall - meta  strg80   -2.99 [-3.42, -2.55] p=0.0000 wins 0/15
+  stall - meta  strg_all -2.20 [-2.89, -1.50] p=0.0000 wins 1/15
+  stall - meta  switch   -3.37 [-3.98, -2.76] p=0.0000 wins 0/15
+  stall - meta  plain    +23.83 [+21.66, +26.00] p=0.0000 wins 15/15
+  surrogate at end of st80: test acc 55.81, agrees with pseudo-labels 94.24
+  surrogate at end of stall: test acc 67.96, agrees with pseudo-labels 70.79
+  PRIMARY (stall): HIT  [strg_kv stall - meta -3.34 [-4.02, -2.65] p=0.0000 wins 0/15; strg_kv 72.07 vs MLP 68.62]

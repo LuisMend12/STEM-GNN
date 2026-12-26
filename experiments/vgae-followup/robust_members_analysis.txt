@@ -1,0 +1,132 @@
+Structure-side member changes: A fixed-share SAGE (B = 0.5), B random edge-drop at inference (keep 0.5, T = 30), C smoothed pseudo-labels on the less-confident half (E = 0.5). TRUE test labels; constants fixed in advance; tables on the 12 non-seed-0 graphs per dataset. Not adaptive to the variants (vatk was built against the plain-SAGE vote).
+
+# cora: 12 evaluation graphs
+  arm              clean   meta    sa1    sa2   rand   st80  stall   vatk   worst (kind)
+  mlp              69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87    69.87 (meta)
+  strg_ens         79.06  79.23  79.24  78.43  78.41  75.73  75.99  75.42    75.42 (vatk)
+  joint_ens        81.71  79.26  79.25  76.22  79.75  77.45  77.50  76.45    76.22 (sa2)
+  voteC            80.11  79.34  79.43  78.90  79.24  76.88  77.74  76.29    76.29 (vatk)
+  strg_ens_fs      79.46  79.17  79.46  78.28  78.39  74.65  75.33  74.26    74.26 (vatk)
+  joint_ens_fs     81.56  79.14  79.32  74.70  79.99  76.39  77.09  75.87    74.70 (sa2)
+  vote_fs          80.34  79.19  79.46  78.85  79.33  76.04  76.97  75.60    75.60 (vatk)
+  strg_ens_drop    79.37  79.34  79.33  78.85  78.72  76.24  76.64  75.96    75.96 (vatk)
+  joint_ens_drop   81.81  79.58  79.53  77.15  79.96  78.34  78.56  77.13    77.13 (vatk)
+  vote_drop        80.07  79.50  79.64  79.03  79.47  77.40  78.33  76.72    76.72 (vatk)
+  strg_ens_soft    79.57  79.51  79.67  78.47  78.91  76.20  77.30  75.95    75.95 (vatk)
+  joint_ens_soft   81.57  79.52  79.59  76.22  79.59  77.28  77.56  76.62    76.22 (sa2)
+  vote_soft        80.40  79.51  79.76  78.94  79.52  77.35  78.27  76.68    76.68 (vatk)
+  paired differences (12 graphs):
+    clean  vote_fs         - voteC     +0.23 [-0.08, +0.54] p=0.1340 wins 8/12
+    meta   vote_fs         - voteC     -0.15 [-0.64, +0.35] p=0.5210 wins 5/12
+    sa1    vote_fs         - voteC     +0.02 [-0.26, +0.31] p=0.8549 wins 6/12
+    sa2    vote_fs         - voteC     -0.06 [-0.37, +0.25] p=0.6977 wins 7/12
+    rand   vote_fs         - voteC     +0.10 [-0.32, +0.52] p=0.6217 wins 7/12
+    st80   vote_fs         - voteC     -0.84 [-1.29, -0.38] p=0.0019 wins 1/12
+    stall  vote_fs         - voteC     -0.77 [-1.21, -0.34] p=0.0025 wins 2/12
+    vatk   vote_fs         - voteC     -0.69 [-1.17, -0.20] p=0.0096 wins 1/12
+    clean  strg_ens_fs     - strg_ens  +0.39 [+0.08, +0.71] p=0.0173 wins 9/12
+    meta   strg_ens_fs     - strg_ens  -0.06 [-0.47, +0.35] p=0.7541 wins 5/12
+    sa1    strg_ens_fs     - strg_ens  +0.23 [-0.28, +0.73] p=0.3496 wins 6/12
+    sa2    strg_ens_fs     - strg_ens  -0.15 [-0.55, +0.26] p=0.4460 wins 5/12
+    rand   strg_ens_fs     - strg_ens  -0.02 [-0.43, +0.39] p=0.9164 wins 6/12
+    st80   strg_ens_fs     - strg_ens  -1.08 [-2.18, +0.03] p=0.0550 wins 3/12
+    stall  strg_ens_fs     - strg_ens  -0.66 [-1.63, +0.31] p=0.1648 wins 2/12
+    vatk   strg_ens_fs     - strg_ens  -1.16 [-1.89, -0.44] p=0.0046 wins 1/12
+    clean  vote_drop       - voteC     -0.03 [-0.21, +0.15] p=0.6999 wins 5/12
+    meta   vote_drop       - voteC     +0.17 [-0.14, +0.47] p=0.2613 wins 7/12
+    sa1    vote_drop       - voteC     +0.21 [-0.10, +0.51] p=0.1690 wins 7/12
+    sa2    vote_drop       - voteC     +0.12 [-0.26, +0.50] p=0.4994 wins 8/12
+    rand   vote_drop       - voteC     +0.23 [-0.15, +0.62] p=0.2076 wins 6/12
+    st80   vote_drop       - voteC     +0.52 [+0.09, +0.94] p=0.0209 wins 11/12
+    stall  vote_drop       - voteC     +0.59 [+0.34, +0.83] p=0.0003 wins 10/12
+    vatk   vote_drop       - voteC     +0.44 [+0.07, +0.80] p=0.0248 wins 10/12
+    clean  strg_ens_drop   - strg_ens  +0.31 [+0.11, +0.51] p=0.0058 wins 11/12
+    meta   strg_ens_drop   - strg_ens  +0.12 [-0.19, +0.42] p=0.4193 wins 6/12
+    sa1    strg_ens_drop   - strg_ens  +0.10 [-0.26, +0.46] p=0.5665 wins 9/12
+    sa2    strg_ens_drop   - strg_ens  +0.42 [+0.22, +0.62] p=0.0007 wins 10/12
+    rand   strg_ens_drop   - strg_ens  +0.31 [-0.34, +0.96] p=0.3175 wins 7/12
+    st80   strg_ens_drop   - strg_ens  +0.51 [-0.10, +1.12] p=0.0925 wins 11/12
+    stall  strg_ens_drop   - strg_ens  +0.65 [+0.46, +0.83] p=0.0000 wins 12/12
+    vatk   strg_ens_drop   - strg_ens  +0.54 [+0.26, +0.82] p=0.0012 wins 11/12
+    clean  vote_soft       - voteC     +0.30 [-0.04, +0.64] p=0.0813 wins 6/12
+    meta   vote_soft       - voteC     +0.17 [-0.31, +0.65] p=0.4528 wins 6/12
+    sa1    vote_soft       - voteC     +0.33 [-0.14, +0.79] p=0.1505 wins 6/12
+    sa2    vote_soft       - voteC     +0.04 [-0.18, +0.25] p=0.7198 wins 4/12
+    rand   vote_soft       - voteC     +0.28 [-0.24, +0.81] p=0.2609 wins 6/12
+    st80   vote_soft       - voteC     +0.46 [-0.02, +0.94] p=0.0566 wins 9/12
+    stall  vote_soft       - voteC     +0.53 [+0.02, +1.03] p=0.0421 wins 8/12
+    vatk   vote_soft       - voteC     +0.39 [-0.03, +0.81] p=0.0671 wins 9/12
+    clean  strg_ens_soft   - strg_ens  +0.51 [+0.03, +0.99] p=0.0398 wins 7/12
+    meta   strg_ens_soft   - strg_ens  +0.28 [-0.15, +0.71] p=0.1747 wins 7/12
+    sa1    strg_ens_soft   - strg_ens  +0.44 [-0.18, +1.06] p=0.1492 wins 6/12
+    sa2    strg_ens_soft   - strg_ens  +0.04 [-0.41, +0.50] p=0.8339 wins 4/12
+    rand   strg_ens_soft   - strg_ens  +0.50 [-0.33, +1.33] p=0.2083 wins 5/12
+    st80   strg_ens_soft   - strg_ens  +0.47 [-0.27, +1.21] p=0.1910 wins 8/12
+    stall  strg_ens_soft   - strg_ens  +1.31 [+0.15, +2.47] p=0.0298 wins 10/12
+    vatk   strg_ens_soft   - strg_ens  +0.53 [-0.20, +1.25] p=0.1377 wins 8/12
+  Interim reading of the learner's prediction (A, Cora vatk vote_fs - voteC: Gain > +1): -0.69 [-1.17, -0.20] p=0.0096 wins 1/12 -> No gain or worse -> WRONG (vatk not aimed at fs)
+
+# citeseer: 12 evaluation graphs
+  arm              clean   meta    sa1    sa2   rand   st80  stall   vatk   worst (kind)
+  mlp              68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65    68.65 (meta)
+  strg_ens         75.89  75.44  75.13  75.17  74.53  73.50  72.34  70.88    70.88 (vatk)
+  joint_ens        76.12  75.37  75.10  71.75  74.65  73.82  72.56  71.03    71.03 (vatk)
+  voteC            76.09  75.64  75.20  75.24  74.62  73.94  72.65  70.91    70.91 (vatk)
+  strg_ens_fs      76.10  75.28  74.88  74.81  74.09  72.46  70.89  70.43    70.43 (vatk)
+  joint_ens_fs     76.43  75.01  74.98  72.26  74.22  72.99  71.28  70.81    70.81 (vatk)
+  vote_fs          76.36  75.39  75.00  75.01  74.42  73.21  71.35  70.79    70.79 (vatk)
+  strg_ens_drop    76.08  75.83  75.62  75.65  74.92  74.18  73.46  72.24    72.24 (vatk)
+  joint_ens_drop   76.72  75.82  75.50  72.89  75.24  74.52  73.75  72.49    72.49 (vatk)
+  vote_drop        76.37  75.93  75.73  75.52  75.13  74.59  73.78  72.35    72.35 (vatk)
+  strg_ens_soft    76.38  75.71  75.48  75.52  74.97  74.12  72.89  71.61    71.61 (vatk)
+  joint_ens_soft   76.40  75.66  75.57  72.21  75.03  74.03  72.64  71.61    71.61 (vatk)
+  vote_soft        76.42  75.79  75.54  75.47  75.11  74.35  72.88  71.70    71.70 (vatk)
+  paired differences (12 graphs):
+    clean  vote_fs         - voteC     +0.27 [-0.03, +0.56] p=0.0734 wins 9/12
+    meta   vote_fs         - voteC     -0.25 [-0.63, +0.13] p=0.1719 wins 3/12
+    sa1    vote_fs         - voteC     -0.20 [-0.62, +0.21] p=0.2995 wins 3/12
+    sa2    vote_fs         - voteC     -0.24 [-0.60, +0.13] p=0.1788 wins 5/12
+    rand   vote_fs         - voteC     -0.20 [-0.73, +0.33] p=0.4136 wins 2/12
+    st80   vote_fs         - voteC     -0.73 [-1.93, +0.47] p=0.2076 wins 1/12
+    stall  vote_fs         - voteC     -1.31 [-2.30, -0.31] p=0.0149 wins 2/12
+    vatk   vote_fs         - voteC     -0.12 [-0.72, +0.48] p=0.6680 wins 4/12
+    clean  strg_ens_fs     - strg_ens  +0.21 [-0.25, +0.67] p=0.3366 wins 5/12
+    meta   strg_ens_fs     - strg_ens  -0.16 [-0.61, +0.28] p=0.4395 wins 4/12
+    sa1    strg_ens_fs     - strg_ens  -0.26 [-0.76, +0.24] p=0.2834 wins 2/12
+    sa2    strg_ens_fs     - strg_ens  -0.36 [-0.86, +0.14] p=0.1442 wins 3/12
+    rand   strg_ens_fs     - strg_ens  -0.44 [-1.06, +0.19] p=0.1550 wins 2/12
+    st80   strg_ens_fs     - strg_ens  -1.04 [-2.32, +0.24] p=0.1024 wins 1/12
+    stall  strg_ens_fs     - strg_ens  -1.45 [-2.30, -0.60] p=0.0032 wins 1/12
+    vatk   strg_ens_fs     - strg_ens  -0.44 [-1.23, +0.34] p=0.2402 wins 3/12
+    clean  vote_drop       - voteC     +0.28 [+0.15, +0.41] p=0.0006 wins 11/12
+    meta   vote_drop       - voteC     +0.29 [-0.20, +0.77] p=0.2169 wins 9/12
+    sa1    vote_drop       - voteC     +0.53 [+0.25, +0.81] p=0.0015 wins 10/12
+    sa2    vote_drop       - voteC     +0.28 [-0.10, +0.66] p=0.1304 wins 10/12
+    rand   vote_drop       - voteC     +0.51 [+0.04, +0.97] p=0.0343 wins 10/12
+    st80   vote_drop       - voteC     +0.66 [+0.08, +1.24] p=0.0303 wins 10/12
+    stall  vote_drop       - voteC     +1.13 [+0.44, +1.82] p=0.0040 wins 11/12
+    vatk   vote_drop       - voteC     +1.44 [+0.72, +2.16] p=0.0011 wins 11/12
+    clean  strg_ens_drop   - strg_ens  +0.19 [-0.09, +0.47] p=0.1559 wins 9/12
+    meta   strg_ens_drop   - strg_ens  +0.40 [+0.03, +0.76] p=0.0363 wins 10/12
+    sa1    strg_ens_drop   - strg_ens  +0.49 [+0.29, +0.69] p=0.0003 wins 12/12
+    sa2    strg_ens_drop   - strg_ens  +0.47 [-0.05, +1.00] p=0.0717 wins 10/12
+    rand   strg_ens_drop   - strg_ens  +0.39 [+0.01, +0.77] p=0.0447 wins 10/12
+    st80   strg_ens_drop   - strg_ens  +0.69 [+0.06, +1.32] p=0.0345 wins 11/12
+    stall  strg_ens_drop   - strg_ens  +1.11 [+0.26, +1.97] p=0.0152 wins 11/12
+    vatk   strg_ens_drop   - strg_ens  +1.36 [+0.48, +2.25] p=0.0059 wins 11/12
+    clean  vote_soft       - voteC     +0.33 [-0.17, +0.82] p=0.1732 wins 8/12
+    meta   vote_soft       - voteC     +0.16 [-0.40, +0.71] p=0.5485 wins 5/12
+    sa1    vote_soft       - voteC     +0.33 [-0.04, +0.71] p=0.0734 wins 8/12
+    sa2    vote_soft       - voteC     +0.23 [-0.37, +0.83] p=0.4145 wins 7/12
+    rand   vote_soft       - voteC     +0.49 [-0.11, +1.09] p=0.0989 wins 6/12
+    st80   vote_soft       - voteC     +0.41 [-0.70, +1.52] p=0.4351 wins 6/12
+    stall  vote_soft       - voteC     +0.23 [-0.65, +1.11] p=0.5756 wins 7/12
+    vatk   vote_soft       - voteC     +0.79 [+0.19, +1.39] p=0.0141 wins 9/12
+    clean  strg_ens_soft   - strg_ens  +0.49 [-0.24, +1.22] p=0.1678 wins 8/12
+    meta   strg_ens_soft   - strg_ens  +0.27 [-0.19, +0.74] p=0.2236 wins 8/12
+    sa1    strg_ens_soft   - strg_ens  +0.35 [-0.05, +0.75] p=0.0823 wins 8/12
+    sa2    strg_ens_soft   - strg_ens  +0.35 [-0.40, +1.10] p=0.3295 wins 8/12
+    rand   strg_ens_soft   - strg_ens  +0.45 [-0.16, +1.05] p=0.1316 wins 8/12
+    st80   strg_ens_soft   - strg_ens  +0.62 [-0.46, +1.71] p=0.2320 wins 7/12
+    stall  strg_ens_soft   - strg_ens  +0.54 [-0.41, +1.49] p=0.2358 wins 8/12
+    vatk   strg_ens_soft   - strg_ens  +0.73 [+0.02, +1.44] p=0.0451 wins 9/12

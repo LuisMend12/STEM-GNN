@@ -1,0 +1,31 @@
+D17: vote-aware attack with mlpD (kind datk) vs D16 (vatk). TRUE test labels; all 15 graphs per dataset. Victims = def_check.one_task (hash 2898e4a22326902a).
+
+# cora (15 graphs)
+  arm        stall   vatk   datk
+  mlp        70.04  70.04  70.04
+  mlpD       69.65  69.65  69.65
+  strg_ens   76.03  75.24  75.59
+  strgD_ens  76.36  75.75  76.10
+  voteC      77.71  76.13  76.75
+  voteD      77.66  76.61  76.88
+  voteLP     77.84  76.55  76.95
+  D17 READING: HOLDS  [voteD datk - vatk +0.28 [-0.14, +0.70] p=0.1788 wins 10/15; voteD datk 76.88 vs mlpD 69.65]
+    vatk  voteD  - voteC  +0.47 [+0.10, +0.85] p=0.0168 wins 11/15
+    datk  voteD  - voteC  +0.13 [-0.11, +0.37] p=0.2553 wins 10/15
+    vatk  voteLP - voteC  +0.42 [+0.10, +0.73] p=0.0142 wins 12/15
+    datk  voteLP - voteC  +0.20 [+0.04, +0.35] p=0.0160 wins 11/15
+
+# citeseer (15 graphs)
+  arm        stall   vatk   datk
+  mlp        68.62  68.62  68.62
+  mlpD       68.85  68.85  68.85
+  strg_ens   72.24  70.87  71.22
+  strgD_ens  72.51  70.73  70.74
+  voteC      72.51  70.90  71.26
+  voteD      73.01  71.15  70.97
+  voteLP     72.44  70.92  71.21
+  D17 READING: HOLDS  [voteD datk - vatk -0.18 [-0.52, +0.17] p=0.2941 wins 6/15; voteD datk 70.97 vs mlpD 68.85]
+    vatk  voteD  - voteC  +0.24 [-0.15, +0.64] p=0.2104 wins 11/15
+    datk  voteD  - voteC  -0.29 [-0.66, +0.09] p=0.1263 wins 8/15
+    vatk  voteLP - voteC  +0.02 [-0.08, +0.12] p=0.7092 wins 6/15
+    datk  voteLP - voteC  -0.05 [-0.18, +0.08] p=0.4147 wins 4/15

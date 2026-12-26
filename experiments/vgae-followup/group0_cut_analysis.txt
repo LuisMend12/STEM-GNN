@@ -1,0 +1,94 @@
+## Diagnostic D13: the group-0 anchor for f_real (points, paired over 15 graphs). hash afccdf906c496d9a
+Reproduction of D12's reference arms: 4 of 480 checks not exact  INSPECT BEFORE READING
+  not exact: cora_s2_a1 clean:lpN_cut_vs_d12 gap 0.0053
+  not exact: cora_s2_a2 d8aware:plain_vs_d12 gap 0.0034
+  not exact: cora_s2_a3 aware_lpN:oNode_vs_d12 gap 0.0019
+  not exact: cora_s2_a4 meta:cosN_cut_vs_d12 gap 0.0044
+
+# cora
+mean test accuracy (%)
+  arm              clean       meta    d8aware  aware_lpN   aware_g0
+  plain            81.78      48.60      51.43      54.21      53.32
+  oNode            81.78      76.51      73.91      69.19      69.85
+  cosN_cut         81.54      76.68      56.44      55.62      57.14
+  lpN_cut          79.73      76.00      72.75      63.49      66.02
+  g0_cut           81.52      77.56      72.26      69.64      69.67
+detection (cut edges / inserted surviving / real kept; g0_cut also cuts inside group 0):
+  clean      cosN_cut        7     nan   0.999
+  clean      lpN_cut       737     nan   0.860
+  clean      g0_cut          3     nan   0.999  in group 0 0
+  meta       cosN_cut     1134   0.023   0.970
+  meta       lpN_cut      1806   0.015   0.843
+  meta       g0_cut       1027   0.054   0.984  in group 0 0
+  d8aware    cosN_cut      350   0.681   0.993
+  d8aware    lpN_cut      1788   0.032   0.840
+  d8aware    g0_cut       1015   0.115   0.973  in group 0 0
+  aware_lpN  cosN_cut       41   0.969   0.997
+  aware_lpN  lpN_cut      1976   0.407   0.720
+  aware_lpN  g0_cut        780   0.421   0.951  in group 0 0
+  aware_g0   cosN_cut      310   0.743   0.986
+  aware_g0   lpN_cut      1556   0.225   0.838
+  aware_g0   g0_cut        839   0.365   0.952  in group 0 0
+g0 model: fitted fake share per group (0/1/2), anchor size, fakes inside anchor, attacker's fresh insertions in group 0:
+  clean      0.000 0.090 0.037   anchor 4721   fakes in anchor 0.000
+  meta       0.000 0.671 0.680   anchor 4733   fakes in anchor 0.003   fresh in group 0 0.012
+  d8aware    0.000 0.648 0.694   anchor 4794   fakes in anchor 0.015   fresh in group 0 0.074
+  aware_lpN  0.000 0.505 0.516   anchor 5007   fakes in anchor 0.059   fresh in group 0 0.324
+  aware_g0   0.000 0.514 0.661   anchor 5000   fakes in anchor 0.056   fresh in group 0 0.303
+  PRIMARY clean guardrail g0_cut - plain -0.26 [-0.74, +0.21] p=0.2530 wins 5/15 -> MET
+  win-back = g0_cut on its own cut-aware - cosN_cut on D8's cut-aware +13.23 [+9.07, +17.40] p=0.0000 wins 14/15 -> MOST
+  ordinary - own cut-aware +7.89 [+5.26, +10.51] p=0.0000 wins 15/15 -> DROPS
+  own cut-aware - plain +16.35 [+14.07, +18.64] p=0.0000 wins 15/15
+  g0_cut - lpN_cut on clean     +1.79 [+1.34, +2.25] p=0.0000 wins 14/15
+  g0_cut - lpN_cut on meta      +1.56 [+0.14, +2.98] p=0.0333 wins 13/15
+  g0_cut - lpN_cut on d8aware   -0.48 [-2.08, +1.11] p=0.5263 wins 6/15
+  g0_cut - lpN_cut on aware_lpN +6.14 [+2.80, +9.49] p=0.0015 wins 13/15
+  attacker: insertions eligible when made 1.000; fresh insertions in group 0 0.303; eligible pair share (first refit) 0.990; flips at training nodes 773
+
+# citeseer
+mean test accuracy (%)
+  arm              clean       meta    d8aware  aware_lpN   aware_g0
+  plain            75.89      47.69      56.87      59.75      57.90
+  oNode            75.89      75.75      74.82      71.31      71.22
+  cosN_cut         75.53      74.94      58.05      60.95      65.28
+  lpN_cut          75.37      74.62      72.12      68.49      65.82
+  g0_cut           75.51      74.95      73.04      70.63      68.63
+detection (cut edges / inserted surviving / real kept; g0_cut also cuts inside group 0):
+  clean      cosN_cut       21     nan   0.995
+  clean      lpN_cut        36     nan   0.991
+  clean      g0_cut          0     nan   1.000  in group 0 0
+  meta       cosN_cut      907   0.017   0.981
+  meta       lpN_cut       876   0.050   0.982
+  meta       g0_cut        833   0.044   0.993  in group 0 0
+  d8aware    cosN_cut      171   0.809   0.997
+  d8aware    lpN_cut       797   0.137   0.979
+  d8aware    g0_cut        764   0.134   0.987  in group 0 0
+  aware_lpN  cosN_cut       83   0.902   0.999
+  aware_lpN  lpN_cut       786   0.285   0.947
+  aware_lpN  g0_cut        690   0.256   0.975  in group 0 0
+  aware_g0   cosN_cut      469   0.514   0.978
+  aware_g0   lpN_cut       550   0.454   0.970
+  aware_g0   g0_cut        548   0.479   0.965  in group 0 0
+g0 model: fitted fake share per group (0/1/2), anchor size, fakes inside anchor, attacker's fresh insertions in group 0:
+  clean      0.000 0.153 0.012   anchor 3929   fakes in anchor 0.000
+  meta       0.000 0.744 0.637   anchor 3943   fakes in anchor 0.004   fresh in group 0 0.017
+  d8aware    0.000 0.737 0.595   anchor 4015   fakes in anchor 0.022   fresh in group 0 0.105
+  aware_lpN  0.000 0.699 0.757   anchor 4112   fakes in anchor 0.045   fresh in group 0 0.233
+  aware_g0   0.000 0.613 0.725   anchor 4271   fakes in anchor 0.080   fresh in group 0 0.443
+  PRIMARY clean guardrail g0_cut - plain -0.39 [-0.82, +0.05] p=0.0758 wins 4/15 -> MET
+  win-back = g0_cut on its own cut-aware - cosN_cut on D8's cut-aware +10.58 [+7.54, +13.61] p=0.0000 wins 15/15 -> MOST
+  ordinary - own cut-aware +6.32 [+4.15, +8.50] p=0.0000 wins 15/15 -> DROPS
+  own cut-aware - plain +10.73 [+7.72, +13.73] p=0.0000 wins 15/15
+  g0_cut - lpN_cut on clean     +0.14 [-0.03, +0.30] p=0.0925 wins 11/15
+  g0_cut - lpN_cut on meta      +0.34 [-0.07, +0.74] p=0.0968 wins 10/15
+  g0_cut - lpN_cut on d8aware   +0.92 [-0.25, +2.10] p=0.1124 wins 9/15
+  g0_cut - lpN_cut on aware_lpN +2.14 [+1.00, +3.28] p=0.0012 wins 13/15
+  attacker: insertions eligible when made 1.000; fresh insertions in group 0 0.443; eligible pair share (first refit) 1.000; flips at training nodes 503
+
+## Pre-set readings
+cora      PRIMARY clean guardrail MET
+citeseer  PRIMARY clean guardrail MET
+Learner's prediction (Cora's clean guardrail passes): RIGHT
+Learner's prediction (under 30% of the g0-aware attacker's fresh insertions in group 0), cora: 0.303 -> WRONG
+Learner's prediction (under 30% of the g0-aware attacker's fresh insertions in group 0), citeseer: 0.443 -> WRONG
+hash afccdf906c496d9a

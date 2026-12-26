@@ -1,0 +1,148 @@
+Rank-based abstention (A) and confidence recheck (D). TRUE test labels. X = 0.5 fixed; strgRval's X on validation; gate g on the TEST labels of the 3 attack-seed-0 graphs (clean + meta), disclosed. Tables on the 12 non-seed-0 graphs per dataset.
+
+# cora: 12 evaluation graphs; near-flat MLP graphs (max test conf < 0.5): 5 of 15; gate g* 0.4 (calibration 0.0:79.54 0.1:79.62 0.2:79.69 0.3:79.64 0.4:79.76 0.5:79.76 0.6:79.73 0.7:79.76 0.8:79.74 0.9:79.71)
+  arm         clean   meta    sa1    sa2   rand   st80  stall   vatk   worst (kind)
+  mlp         69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87    69.87 (meta)
+  strg_ens    79.06  79.23  79.24  78.43  78.41  75.73  75.99  75.42    75.42 (vatk)
+  strgR50     79.49  79.32  79.42  78.42  78.77  76.00  76.84  76.29    76.00 (st80)
+  strgRval    79.69  79.32  79.13  78.72  78.74  76.24  76.77  76.14    76.14 (vatk)
+  voteC       80.11  79.34  79.43  78.90  79.24  76.88  77.74  76.29    76.29 (vatk)
+  abstR       79.86  79.55  79.59  78.74  79.13  76.36  77.39  76.76    76.36 (st80)
+  abstRV      80.34  79.56  79.51  79.05  79.38  77.18  78.10  76.90    76.90 (vatk)
+  abstR_old   79.62  79.36  79.40  78.78  79.01  76.38  76.83  76.08    76.08 (vatk)
+  abstR_val   80.17  79.54  79.39  79.04  79.14  76.72  77.46  76.72    76.72 (st80)
+  gateR       81.33  79.27  79.43  77.66  79.59  77.48  77.68  76.76    76.76 (vatk)
+  paired differences (12 graphs):
+    clean  abstR     - voteC    -0.25 [-0.89, +0.40] p=0.4172 wins 4/12
+    meta   abstR     - voteC    +0.21 [-0.21, +0.64] p=0.2947 wins 9/12
+    sa1    abstR     - voteC    +0.15 [-0.46, +0.77] p=0.5934 wins 8/12
+    sa2    abstR     - voteC    -0.16 [-0.74, +0.41] p=0.5502 wins 6/12
+    rand   abstR     - voteC    -0.10 [-0.70, +0.49] p=0.7071 wins 7/12
+    st80   abstR     - voteC    -0.52 [-0.91, -0.14] p=0.0124 wins 3/12
+    stall  abstR     - voteC    -0.35 [-0.98, +0.28] p=0.2522 wins 6/12
+    vatk   abstR     - voteC    +0.47 [-0.57, +1.52] p=0.3417 wins 7/12
+    clean  abstRV    - voteC    +0.23 [-0.30, +0.76] p=0.3639 wins 5/12
+    meta   abstRV    - voteC    +0.22 [-0.13, +0.58] p=0.1962 wins 8/12
+    sa1    abstRV    - voteC    +0.08 [-0.38, +0.54] p=0.7071 wins 8/12
+    sa2    abstRV    - voteC    +0.14 [-0.30, +0.58] p=0.4947 wins 9/12
+    rand   abstRV    - voteC    +0.15 [-0.42, +0.72] p=0.5770 wins 7/12
+    st80   abstRV    - voteC    +0.30 [-0.09, +0.68] p=0.1148 wins 9/12
+    stall  abstRV    - voteC    +0.36 [-0.16, +0.89] p=0.1564 wins 8/12
+    vatk   abstRV    - voteC    +0.62 [-0.32, +1.56] p=0.1762 wins 9/12
+    clean  abstR_old - voteC    -0.49 [-0.68, -0.30] p=0.0001 wins 0/12
+    meta   abstR_old - voteC    +0.02 [-0.05, +0.10] p=0.4974 wins 3/12
+    sa1    abstR_old - voteC    -0.03 [-0.25, +0.18] p=0.7494 wins 6/12
+    sa2    abstR_old - voteC    -0.13 [-0.39, +0.14] p=0.3083 wins 5/12
+    rand   abstR_old - voteC    -0.23 [-0.42, -0.04] p=0.0231 wins 2/12
+    st80   abstR_old - voteC    -0.50 [-0.85, -0.16] p=0.0085 wins 1/12
+    stall  abstR_old - voteC    -0.91 [-1.29, -0.52] p=0.0003 wins 0/12
+    vatk   abstR_old - voteC    -0.21 [-0.47, +0.06] p=0.1123 wins 2/12
+    clean  abstR_val - voteC    +0.07 [-0.52, +0.66] p=0.8030 wins 8/12
+    meta   abstR_val - voteC    +0.21 [-0.40, +0.81] p=0.4708 wins 9/12
+    sa1    abstR_val - voteC    -0.04 [-0.67, +0.58] p=0.8787 wins 7/12
+    sa2    abstR_val - voteC    +0.14 [-0.47, +0.75] p=0.6301 wins 8/12
+    rand   abstR_val - voteC    -0.10 [-0.78, +0.59] p=0.7625 wins 7/12
+    st80   abstR_val - voteC    -0.17 [-0.61, +0.28] p=0.4276 wins 5/12
+    stall  abstR_val - voteC    -0.28 [-1.07, +0.51] p=0.4561 wins 6/12
+    vatk   abstR_val - voteC    +0.44 [-0.59, +1.47] p=0.3695 wins 8/12
+    clean  gateR     - voteC    +1.22 [+0.80, +1.64] p=0.0001 wins 12/12
+    meta   gateR     - voteC    -0.06 [-0.14, +0.01] p=0.0749 wins 0/12
+    sa1    gateR     - voteC    -0.00 [-0.11, +0.11] p=1.0000 wins 4/12
+    sa2    gateR     - voteC    -1.25 [-1.84, -0.65] p=0.0008 wins 2/12
+    rand   gateR     - voteC    +0.36 [+0.02, +0.69] p=0.0376 wins 9/12
+    st80   gateR     - voteC    +0.60 [-0.02, +1.22] p=0.0580 wins 10/12
+    stall  gateR     - voteC    -0.06 [-0.83, +0.71] p=0.8658 wins 7/12
+    vatk   gateR     - voteC    +0.48 [+0.03, +0.93] p=0.0397 wins 9/12
+    clean  strgR50   - strg_ens +0.43 [-0.36, +1.22] p=0.2591 wins 10/12
+    meta   strgR50   - strg_ens +0.10 [-0.52, +0.72] p=0.7372 wins 7/12
+    sa1    strgR50   - strg_ens +0.19 [-0.78, +1.15] p=0.6811 wins 8/12
+    sa2    strgR50   - strg_ens -0.01 [-0.71, +0.70] p=0.9803 wins 6/12
+    rand   strgR50   - strg_ens +0.36 [-0.47, +1.19] p=0.3558 wins 8/12
+    st80   strgR50   - strg_ens +0.27 [-0.52, +1.07] p=0.4644 wins 7/12
+    stall  strgR50   - strg_ens +0.85 [-0.38, +2.08] p=0.1561 wins 9/12
+    vatk   strgR50   - strg_ens +0.86 [-0.46, +2.19] p=0.1796 wins 7/12
+  clean  x_val [0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.5, 0.75, 0.75]; strgR50 trained on 1034 of 2068 test nodes
+  meta   x_val [0.0, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5]; strgR50 trained on 1034 of 2068 test nodes
+  sa1    x_val [0.0, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.75]; strgR50 trained on 1034 of 2068 test nodes
+  sa2    x_val [0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75]; strgR50 trained on 1034 of 2068 test nodes
+  rand   x_val [0.0, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75]; strgR50 trained on 1034 of 2068 test nodes
+  st80   x_val [0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5]; strgR50 trained on 1034 of 2068 test nodes
+  stall  x_val [0.0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75]; strgR50 trained on 1034 of 2068 test nodes
+  vatk   x_val [0.0, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75]; strgR50 trained on 1034 of 2068 test nodes
+  D: net extra errors under vatk vs stall, pooled over all 15 graphs, by MLP confidence-rank quartile:
+    vote   net +404: MLP-wrong +343, MLP-right +61 (84.9% on MLP-wrong); quartiles [0.0,0.25): +205 [0.25,0.5): +130 [0.5,0.75): +51 [0.75,1.0): +18; less-confident half 82.9%
+    voteC  net +490: MLP-wrong +377, MLP-right +113 (76.9% on MLP-wrong); quartiles [0.0,0.25): +278 [0.25,0.5): +107 [0.5,0.75): +76 [0.75,1.0): +29; less-confident half 78.6%
+  Learner's prediction (Cora vatk abstR - voteC: Gain > +1): +0.47 [-0.57, +1.52] p=0.3417 wins 7/12 -> Small (0 to +1) -> WRONG
+
+# citeseer: 12 evaluation graphs; near-flat MLP graphs (max test conf < 0.5): 6 of 15; gate g* 0.0 (calibration 0.0:76.18 0.1:76.10 0.2:76.10 0.3:76.06 0.4:76.03 0.5:75.95 0.6:75.93 0.7:75.91 0.8:75.92 0.9:75.92)
+  arm         clean   meta    sa1    sa2   rand   st80  stall   vatk   worst (kind)
+  mlp         68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65    68.65 (meta)
+  strg_ens    75.89  75.44  75.13  75.17  74.53  73.50  72.34  70.88    70.88 (vatk)
+  strgR50     74.66  74.08  74.20  73.67  73.52  72.02  71.66  70.17    70.17 (vatk)
+  strgRval    74.99  74.36  74.33  74.09  73.66  73.47  72.39  70.19    70.19 (vatk)
+  voteC       76.09  75.64  75.20  75.24  74.62  73.94  72.65  70.91    70.91 (vatk)
+  abstR       74.76  74.18  74.25  73.76  73.59  72.14  71.72  70.25    70.25 (vatk)
+  abstRV      75.41  74.93  74.83  74.46  74.21  73.53  72.56  70.65    70.65 (vatk)
+  abstR_old   75.95  75.54  75.17  75.31  74.58  73.63  72.45  70.93    70.93 (vatk)
+  abstR_val   75.07  74.51  74.37  74.13  73.75  73.60  72.48  70.30    70.30 (vatk)
+  gateR       76.09  75.64  75.20  75.24  74.62  73.94  72.65  70.91    70.91 (vatk)
+  paired differences (12 graphs):
+    clean  abstR     - voteC    -1.33 [-2.85, +0.18] p=0.0793 wins 3/12
+    meta   abstR     - voteC    -1.45 [-2.84, -0.07] p=0.0412 wins 2/12
+    sa1    abstR     - voteC    -0.95 [-2.35, +0.44] p=0.1609 wins 5/12
+    sa2    abstR     - voteC    -1.48 [-3.78, +0.81] p=0.1834 wins 6/12
+    rand   abstR     - voteC    -1.03 [-2.50, +0.43] p=0.1494 wins 5/12
+    st80   abstR     - voteC    -1.80 [-4.14, +0.55] p=0.1201 wins 4/12
+    stall  abstR     - voteC    -0.93 [-2.78, +0.92] p=0.2920 wins 5/12
+    vatk   abstR     - voteC    -0.66 [-2.44, +1.13] p=0.4336 wins 6/12
+    clean  abstRV    - voteC    -0.69 [-1.72, +0.34] p=0.1682 wins 5/12
+    meta   abstRV    - voteC    -0.71 [-1.47, +0.06] p=0.0661 wins 2/12
+    sa1    abstRV    - voteC    -0.37 [-1.24, +0.50] p=0.3669 wins 6/12
+    sa2    abstRV    - voteC    -0.79 [-1.83, +0.25] p=0.1244 wins 4/12
+    rand   abstRV    - voteC    -0.41 [-1.26, +0.45] p=0.3200 wins 6/12
+    st80   abstRV    - voteC    -0.41 [-1.60, +0.77] p=0.4596 wins 5/12
+    stall  abstRV    - voteC    -0.09 [-1.21, +1.02] p=0.8608 wins 7/12
+    vatk   abstRV    - voteC    -0.25 [-1.37, +0.86] p=0.6273 wins 7/12
+    clean  abstR_old - voteC    -0.15 [-0.43, +0.13] p=0.2614 wins 2/12
+    meta   abstR_old - voteC    -0.10 [-0.23, +0.03] p=0.1272 wins 4/12
+    sa1    abstR_old - voteC    -0.03 [-0.08, +0.02] p=0.1661 wins 1/12
+    sa2    abstR_old - voteC    +0.06 [-0.23, +0.36] p=0.6420 wins 6/12
+    rand   abstR_old - voteC    -0.04 [-0.08, +0.01] p=0.1279 wins 2/12
+    st80   abstR_old - voteC    -0.31 [-0.66, +0.05] p=0.0830 wins 2/12
+    stall  abstR_old - voteC    -0.20 [-0.51, +0.11] p=0.1896 wins 3/12
+    vatk   abstR_old - voteC    +0.02 [-0.11, +0.15] p=0.7468 wins 4/12
+    clean  abstR_val - voteC    -1.02 [-2.08, +0.03] p=0.0556 wins 5/12
+    meta   abstR_val - voteC    -1.12 [-2.19, -0.06] p=0.0407 wins 3/12
+    sa1    abstR_val - voteC    -0.83 [-1.99, +0.33] p=0.1428 wins 4/12
+    sa2    abstR_val - voteC    -1.12 [-2.42, +0.19] p=0.0860 wins 6/12
+    rand   abstR_val - voteC    -0.87 [-2.12, +0.38] p=0.1545 wins 5/12
+    st80   abstR_val - voteC    -0.33 [-1.78, +1.11] p=0.6194 wins 3/12
+    stall  abstR_val - voteC    -0.17 [-1.53, +1.19] p=0.7900 wins 6/12
+    vatk   abstR_val - voteC    -0.61 [-2.17, +0.96] p=0.4106 wins 5/12
+    clean  gateR     - voteC    +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    meta   gateR     - voteC    +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    sa1    gateR     - voteC    +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    sa2    gateR     - voteC    +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    rand   gateR     - voteC    +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    st80   gateR     - voteC    +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    stall  gateR     - voteC    +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    vatk   gateR     - voteC    +0.00 [+0.00, +0.00] p=1.0000 wins 0/12
+    clean  strgR50   - strg_ens -1.23 [-2.87, +0.41] p=0.1273 wins 5/12
+    meta   strgR50   - strg_ens -1.36 [-2.74, +0.03] p=0.0542 wins 3/12
+    sa1    strgR50   - strg_ens -0.93 [-2.39, +0.53] p=0.1892 wins 6/12
+    sa2    strgR50   - strg_ens -1.51 [-3.67, +0.65] p=0.1529 wins 4/12
+    rand   strgR50   - strg_ens -1.01 [-2.43, +0.41] p=0.1456 wins 5/12
+    st80   strgR50   - strg_ens -1.48 [-3.88, +0.93] p=0.2034 wins 4/12
+    stall  strgR50   - strg_ens -0.69 [-2.63, +1.26] p=0.4540 wins 7/12
+    vatk   strgR50   - strg_ens -0.70 [-2.56, +1.15] p=0.4214 wins 5/12
+  clean  x_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.25, 0.5]; strgR50 trained on 1283 of 2566 test nodes
+  meta   x_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.5, 0.5, 0.5, 0.75]; strgR50 trained on 1283 of 2566 test nodes
+  sa1    x_val [0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 0.75]; strgR50 trained on 1283 of 2566 test nodes
+  sa2    x_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.5, 0.5, 0.75, 0.75]; strgR50 trained on 1283 of 2566 test nodes
+  rand   x_val [0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.75, 0.75]; strgR50 trained on 1283 of 2566 test nodes
+  st80   x_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.5, 0.5]; strgR50 trained on 1283 of 2566 test nodes
+  stall  x_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.5, 0.75, 0.75]; strgR50 trained on 1283 of 2566 test nodes
+  vatk   x_val [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.5, 0.5, 0.75, 0.75]; strgR50 trained on 1283 of 2566 test nodes
+  D: net extra errors under vatk vs stall, pooled over all 15 graphs, by MLP confidence-rank quartile:
+    vote   net +593: MLP-wrong +531, MLP-right +62 (89.5% on MLP-wrong); quartiles [0.0,0.25): +394 [0.25,0.5): +182 [0.5,0.75): +16 [0.75,1.0): +1; less-confident half 97.1%
+    voteC  net +620: MLP-wrong +479, MLP-right +141 (77.3% on MLP-wrong); quartiles [0.0,0.25): +392 [0.25,0.5): +203 [0.5,0.75): +31 [0.75,1.0): -6; less-confident half 96.0%
