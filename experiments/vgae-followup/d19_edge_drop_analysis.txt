@@ -1,0 +1,145 @@
+D19 + edge-drop follow-up (B tuning, C Qwen), Codex fact-checked 2026-12-26. Source: scratch_checks/drop_report.txt
+Reproducibility note: drop05 vs robust_check drop differ on 1516 / 1,112,160 test predictions (35 of 480 member-runs). A rerun of drop_check itself on cora_s2_a1 vatk chose a different joint lambda than its own first run (0.3 vs 1.0; robust_check had chosen 1.0), so the same code on the same inputs is not bit-reproducible across CPU runs; differences come from near-tied validation choices and floating-point drift.
+
+Edge-drop follow-up (D19 kind eatk; B tuning; C Qwen). TRUE test labels. drop05 vs robust_check drop: 1516 differing test predictions (expected 0).
+
+# cora: 12 evaluation graphs
+  arm            clean   meta    sa1    sa2   rand   st80  stall   vatk   eatk   worst (kind)
+  mlp            69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87    69.87 (meta)
+  mlpQ           72.76  72.76  72.76  72.76  72.76  72.76  72.76  72.76  72.76    72.76 (meta)
+  voteC          80.11  79.34  79.43  78.90  79.24  76.88  77.74  76.29  75.19    75.19 (eatk)
+  voteQ          80.61  79.90  80.02  79.13  79.73  77.76  78.53  77.34  76.60    76.60 (eatk)
+  vote_drop05    80.04  79.45  79.63  79.03  79.46  77.43  78.32  76.75  75.50    75.50 (eatk)
+  vote_dropV     79.99  79.50  79.66  78.91  79.55  77.40  78.15  76.74  75.53    75.53 (eatk)
+  vote_dropTr    80.23  79.30  79.41  79.26  79.48  77.65  78.38  76.86  75.46    75.46 (eatk)
+  voteQd         80.38  80.09  80.03  79.63  79.82  78.42  78.83  77.96  76.84    76.84 (eatk)
+  paired differences (12 graphs):
+    clean  vote_drop05  - voteC       -0.07 [-0.28, +0.14] p=0.4814 wins 5/12
+    meta   vote_drop05  - voteC       +0.11 [-0.19, +0.42] p=0.4329 wins 6/12
+    sa1    vote_drop05  - voteC       +0.20 [-0.10, +0.51] p=0.1749 wins 7/12
+    sa2    vote_drop05  - voteC       +0.12 [-0.26, +0.50] p=0.4994 wins 8/12
+    rand   vote_drop05  - voteC       +0.23 [-0.14, +0.59] p=0.2054 wins 6/12
+    st80   vote_drop05  - voteC       +0.54 [+0.14, +0.95] p=0.0128 wins 11/12
+    stall  vote_drop05  - voteC       +0.58 [+0.33, +0.83] p=0.0003 wins 10/12
+    vatk   vote_drop05  - voteC       +0.46 [+0.09, +0.84] p=0.0192 wins 10/12
+    eatk   vote_drop05  - voteC       +0.31 [+0.08, +0.54] p=0.0131 wins 10/12
+    clean  vote_dropV   - vote_drop05 -0.05 [-0.22, +0.12] p=0.5412 wins 2/12
+    meta   vote_dropV   - vote_drop05 +0.05 [-0.11, +0.22] p=0.4936 wins 3/12
+    sa1    vote_dropV   - vote_drop05 +0.03 [-0.06, +0.12] p=0.5013 wins 4/12
+    sa2    vote_dropV   - vote_drop05 -0.12 [-0.28, +0.05] p=0.1460 wins 3/12
+    rand   vote_dropV   - vote_drop05 +0.09 [-0.12, +0.30] p=0.3735 wins 6/12
+    st80   vote_dropV   - vote_drop05 -0.02 [-0.26, +0.21] p=0.8268 wins 4/12
+    stall  vote_dropV   - vote_drop05 -0.17 [-0.38, +0.03] p=0.0884 wins 4/12
+    vatk   vote_dropV   - vote_drop05 -0.01 [-0.39, +0.38] p=0.9641 wins 4/12
+    eatk   vote_dropV   - vote_drop05 +0.03 [-0.18, +0.25] p=0.7489 wins 3/12
+    clean  vote_dropTr  - vote_drop05 +0.19 [-0.20, +0.58] p=0.2980 wins 7/12
+    meta   vote_dropTr  - vote_drop05 -0.15 [-0.85, +0.56] p=0.6606 wins 8/12
+    sa1    vote_dropTr  - vote_drop05 -0.22 [-0.66, +0.22] p=0.2901 wins 4/12
+    sa2    vote_dropTr  - vote_drop05 +0.23 [-0.18, +0.64] p=0.2402 wins 7/12
+    rand   vote_dropTr  - vote_drop05 +0.02 [-0.34, +0.38] p=0.9034 wins 5/12
+    st80   vote_dropTr  - vote_drop05 +0.22 [-0.28, +0.73] p=0.3555 wins 8/12
+    stall  vote_dropTr  - vote_drop05 +0.06 [-0.28, +0.40] p=0.6842 wins 6/12
+    vatk   vote_dropTr  - vote_drop05 +0.11 [-0.32, +0.54] p=0.5892 wins 7/12
+    eatk   vote_dropTr  - vote_drop05 -0.04 [-0.37, +0.29] p=0.8134 wins 6/12
+    clean  voteQd       - voteQ       -0.23 [-0.46, +0.00] p=0.0538 wins 2/12
+    meta   voteQd       - voteQ       +0.19 [-0.13, +0.51] p=0.2210 wins 6/12
+    sa1    voteQd       - voteQ       +0.00 [-0.18, +0.18] p=0.9618 wins 5/12
+    sa2    voteQd       - voteQ       +0.50 [+0.09, +0.91] p=0.0207 wins 9/12
+    rand   voteQd       - voteQ       +0.09 [-0.21, +0.40] p=0.5172 wins 7/12
+    st80   voteQd       - voteQ       +0.66 [+0.34, +0.99] p=0.0010 wins 11/12
+    stall  voteQd       - voteQ       +0.30 [+0.06, +0.53] p=0.0174 wins 9/12
+    vatk   voteQd       - voteQ       +0.62 [+0.30, +0.93] p=0.0012 wins 10/12
+    eatk   voteQd       - voteQ       +0.24 [-0.04, +0.53] p=0.0901 wins 9/12
+    clean  voteQd       - vote_drop05 +0.34 [-0.21, +0.90] p=0.2026 wins 6/12
+    meta   voteQd       - vote_drop05 +0.64 [-0.25, +1.54] p=0.1411 wins 8/12
+    sa1    voteQd       - vote_drop05 +0.39 [-0.40, +1.19] p=0.2989 wins 7/12
+    sa2    voteQd       - vote_drop05 +0.61 [-0.20, +1.42] p=0.1268 wins 9/12
+    rand   voteQd       - vote_drop05 +0.36 [-0.33, +1.05] p=0.2730 wins 8/12
+    st80   voteQd       - vote_drop05 +1.00 [+0.13, +1.86] p=0.0285 wins 10/12
+    stall  voteQd       - vote_drop05 +0.51 [-0.21, +1.23] p=0.1502 wins 8/12
+    vatk   voteQd       - vote_drop05 +1.21 [+0.50, +1.92] p=0.0032 wins 10/12
+    eatk   voteQd       - vote_drop05 +1.35 [+0.71, +1.98] p=0.0007 wins 11/12
+  dropV keep chosen: 0.3: 25, 0.5: 88, 0.7: 103
+  D19 READING: HOLDS  [vote_drop05 eatk - vatk -1.26 [-1.98, -0.54] p=0.0022 wins 1/15; eatk 75.50 vs mlp 70.04; 15 graphs]
+    voteC eatk - vatk (15 graphs) -1.07 [-1.75, -0.38] p=0.0048 wins 2/15
+  vote_drop05 - voteC under eatk (12 graphs): +0.31 [+0.08, +0.54] p=0.0131 wins 10/12 -> Shrinks to 0 to +1
+
+# citeseer: 12 evaluation graphs
+  arm            clean   meta    sa1    sa2   rand   st80  stall   vatk   eatk   worst (kind)
+  mlp            68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65    68.65 (meta)
+  mlpQ           69.60  69.60  69.60  69.60  69.60  69.60  69.60  69.60  69.60    69.60 (meta)
+  voteC          76.09  75.64  75.20  75.24  74.62  73.94  72.65  70.91  72.27    70.91 (vatk)
+  voteQ          76.07  75.59  75.24  75.31  74.77  74.26  73.42  72.18  72.99    72.18 (vatk)
+  vote_drop05    76.37  75.93  75.73  75.52  75.11  74.60  73.64  72.34  73.20    72.34 (vatk)
+  vote_dropV     76.24  75.71  75.74  75.57  75.24  75.05  73.95  72.46  73.10    72.46 (vatk)
+  vote_dropTr    76.55  75.79  75.73  75.56  75.42  75.14  73.98  72.72  73.04    72.72 (vatk)
+  voteQd         76.48  75.68  75.43  75.12  75.10  74.57  73.94  72.76  73.60    72.76 (vatk)
+  paired differences (12 graphs):
+    clean  vote_drop05  - voteC       +0.28 [+0.15, +0.41] p=0.0006 wins 11/12
+    meta   vote_drop05  - voteC       +0.29 [-0.20, +0.77] p=0.2169 wins 9/12
+    sa1    vote_drop05  - voteC       +0.53 [+0.25, +0.81] p=0.0015 wins 10/12
+    sa2    vote_drop05  - voteC       +0.28 [-0.10, +0.66] p=0.1304 wins 10/12
+    rand   vote_drop05  - voteC       +0.49 [+0.01, +0.97] p=0.0448 wins 9/12
+    st80   vote_drop05  - voteC       +0.67 [+0.09, +1.24] p=0.0270 wins 10/12
+    stall  vote_drop05  - voteC       +0.99 [+0.46, +1.52] p=0.0017 wins 11/12
+    vatk   vote_drop05  - voteC       +1.43 [+0.71, +2.15] p=0.0011 wins 11/12
+    eatk   vote_drop05  - voteC       +0.93 [+0.54, +1.31] p=0.0002 wins 11/12
+    clean  vote_dropV   - vote_drop05 -0.13 [-0.30, +0.04] p=0.1208 wins 2/12
+    meta   vote_dropV   - vote_drop05 -0.21 [-0.56, +0.13] p=0.2003 wins 3/12
+    sa1    vote_dropV   - vote_drop05 +0.01 [-0.15, +0.17] p=0.8950 wins 4/12
+    sa2    vote_dropV   - vote_drop05 +0.04 [-0.27, +0.36] p=0.7735 wins 5/12
+    rand   vote_dropV   - vote_drop05 +0.13 [-0.23, +0.48] p=0.4462 wins 9/12
+    st80   vote_dropV   - vote_drop05 +0.45 [-0.09, +0.99] p=0.0950 wins 8/12
+    stall  vote_dropV   - vote_drop05 +0.31 [+0.02, +0.61] p=0.0398 wins 6/12
+    vatk   vote_dropV   - vote_drop05 +0.12 [-0.25, +0.49] p=0.4785 wins 6/12
+    eatk   vote_dropV   - vote_drop05 -0.10 [-0.41, +0.22] p=0.5069 wins 4/12
+    clean  vote_dropTr  - vote_drop05 +0.18 [-0.13, +0.49] p=0.2297 wins 6/12
+    meta   vote_dropTr  - vote_drop05 -0.14 [-0.48, +0.21] p=0.4053 wins 4/12
+    sa1    vote_dropTr  - vote_drop05 +0.00 [-0.31, +0.31] p=1.0000 wins 6/12
+    sa2    vote_dropTr  - vote_drop05 +0.04 [-0.28, +0.36] p=0.7940 wins 7/12
+    rand   vote_dropTr  - vote_drop05 +0.31 [+0.04, +0.58] p=0.0279 wins 9/12
+    st80   vote_dropTr  - vote_drop05 +0.54 [-0.15, +1.23] p=0.1149 wins 9/12
+    stall  vote_dropTr  - vote_drop05 +0.33 [-0.09, +0.76] p=0.1080 wins 9/12
+    vatk   vote_dropTr  - vote_drop05 +0.38 [-0.23, +0.98] p=0.1973 wins 9/12
+    eatk   vote_dropTr  - vote_drop05 -0.16 [-0.67, +0.35] p=0.4984 wins 5/12
+    clean  voteQd       - voteQ       +0.42 [+0.07, +0.77] p=0.0231 wins 8/12
+    meta   voteQd       - voteQ       +0.09 [-0.26, +0.45] p=0.5732 wins 7/12
+    sa1    voteQd       - voteQ       +0.19 [-0.07, +0.44] p=0.1330 wins 6/12
+    sa2    voteQd       - voteQ       -0.19 [-0.54, +0.16] p=0.2520 wins 4/12
+    rand   voteQd       - voteQ       +0.33 [-0.01, +0.67] p=0.0577 wins 8/12
+    st80   voteQd       - voteQ       +0.31 [+0.05, +0.57] p=0.0225 wins 9/12
+    stall  voteQd       - voteQ       +0.52 [+0.05, +1.00] p=0.0346 wins 8/12
+    vatk   voteQd       - voteQ       +0.58 [-0.05, +1.21] p=0.0661 wins 8/12
+    eatk   voteQd       - voteQ       +0.61 [+0.33, +0.89] p=0.0005 wins 11/12
+    clean  voteQd       - vote_drop05 +0.11 [-0.44, +0.67] p=0.6602 wins 9/12
+    meta   voteQd       - vote_drop05 -0.24 [-0.88, +0.39] p=0.4145 wins 4/12
+    sa1    voteQd       - vote_drop05 -0.30 [-1.01, +0.41] p=0.3721 wins 5/12
+    sa2    voteQd       - vote_drop05 -0.40 [-1.14, +0.34] p=0.2555 wins 4/12
+    rand   voteQd       - vote_drop05 -0.02 [-0.58, +0.54] p=0.9503 wins 6/12
+    st80   voteQd       - vote_drop05 -0.04 [-0.87, +0.80] p=0.9269 wins 7/12
+    stall  voteQd       - vote_drop05 +0.30 [-0.35, +0.94] p=0.3379 wins 10/12
+    vatk   voteQd       - vote_drop05 +0.42 [-0.36, +1.20] p=0.2618 wins 7/12
+    eatk   voteQd       - vote_drop05 +0.40 [-0.46, +1.27] p=0.3271 wins 7/12
+  dropV keep chosen: 0.3: 106, 0.5: 68, 0.7: 42
+  D19 READING: HOLDS  [vote_drop05 eatk - vatk +0.88 [+0.58, +1.18] p=0.0000 wins 14/15; eatk 73.22 vs mlp 68.62; 15 graphs]
+    voteC eatk - vatk (15 graphs) +1.34 [+0.95, +1.73] p=0.0000 wins 15/15
+  Learner's prediction (Citeseer, vote_drop05 - voteC under eatk, 12 graphs: Shrinks to 0 to +1): +0.93 [+0.54, +1.31] p=0.0002 wins 11/12 -> Shrinks to 0 to +1 -> RIGHT
+
+== reproducibility probes
+cora_s2_a1 vatk strg_drop05: 1 differing predictions; chosen old {'strg': [40, 0.0, 0.5], 'joint': [20, 0.3, 0.5]} 
+cora_s2_a1 vatk joint_drop05: 130 differing predictions; chosen old {'strg': [40, 0.0, 0.5], 'joint': [20, 0.3, 0.5]} 
+cora_s2_a1 vatk strg_dropV: 0 differing predictions; chosen old {'strg': [40, 0.0, 0.7], 'joint': [20, 0.3, 0.5]} 
+cora_s2_a1 vatk joint_dropV: 130 differing predictions; chosen old {'strg': [40, 0.0, 0.7], 'joint': [20, 0.3, 0.5]} 
+cora_s2_a1 vatk strg_dropTr: 6 differing predictions; chosen old {'strg': [40, 0.0, 0.5], 'joint': [20, 1.0, 0.5]} 
+cora_s2_a1 vatk joint_dropTr: 0 differing predictions; chosen old {'strg': [40, 0.0, 0.5], 'joint': [20, 1.0, 0.5]} 
+cora_s2_a1 vatk strgQ_drop: 0 differing predictions; chosen old None 
+cora_s2_a1 vatk mlpQ: 0 differing predictions; chosen old None 
+cora_s2_a1 vatk strgQ_ens: 0 differing predictions; chosen old None 
+tasks 240; predictions compared 1112160; differing 1516 in 35 member-tasks
+member-tasks with a different (k, lam) choice: 5; their differing predictions: 1030
+  chosen differs ('citeseer_s0_a3_rand.json', 'joint', [40, 0.0], [40, 0.3], 150)
+  chosen differs ('citeseer_s0_a4_stall.json', 'strg', [40, 0.0], [1000000000, 0.0], 393)
+  chosen differs ('cora_s2_a0_sa2.json', 'joint', [20, 3.0], [20, 1.0], 134)
+  chosen differs ('cora_s2_a1_vatk.json', 'joint', [20, 0.3], [20, 1.0], 130)
+  chosen differs ('cora_s2_a4_meta.json', 'joint', [80, 0.1], [20, 0.1], 223)
+same choice but different predictions: 30 member-tasks, 486 predictions; largest [38, 38, 38, 40, 45]

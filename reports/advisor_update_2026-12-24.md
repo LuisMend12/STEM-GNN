@@ -1,4 +1,4 @@
-# Progress update: graph-poisoning robustness study (24 Dec 2026, results added 25–26 Dec)
+# Progress update: graph-poisoning robustness study (24 Dec 2026, results added 25–27 Dec)
 
 This update follows the 23 Dec update. It covers the attacks aimed at our own defences (D14–D16), the ways of combining
 models that came out of them, and what limits the current best rule.
@@ -36,12 +36,22 @@ models that came out of them, and what limits the current best rule.
 - **Checks run 25–26 Dec (§5):**
   - Randomly dropping half the edges when the vote's graph members predict raises the worst mean to 76.72 (Cora) and
     72.35 (Citeseer), vs 76.29 and 70.91 for voteC, with no cost on clean graphs. No attack has yet been aimed at the
-    random drops; that attack (D19) is running.
+    random drops; that attack (D19) has since run (§6).
   - A fixed cap on how much neighbours count lowers the vote under the attacks aimed at STRG and the vote.
   - Softening the pseudo-labels on unsure nodes gives small positive differences; only 2 of the 16 comparisons
     (Cora stall, Citeseer vatk) have intervals that exclude zero.
   - At 5–10% budgets, the stall and vatk attacks cost plain GraphSAGE on Cora only 2.1–4.3 points, and voteC is not
     reliably better than plain there; voteC's clear wins at small budgets come against ordinary Metattack and sa2.
+- **Checks run 26–27 Dec (§6):**
+  - D19, an attack averaged over the random edge drops, meets the "holds" threshold. Edge-drop's lead over voteC
+    shrinks but stays above zero: Cora +0.31 [+0.08, +0.54], Citeseer +0.93 [+0.54, +1.31].
+  - Qwen-7B text features beat Qwen-1.5B (MLP +1.71 Cora, +1.13 Citeseer); the Qwen-14B MLP did not reliably improve on
+    the 7B MLP. These are non-adaptive results.
+  - D18 on Citeseer also meets the "holds" threshold, but the Qwen-1.5B vote's lead over voteC disappears under it
+    (+1.00 under D16, −0.34 [−0.85, +0.17] under D18), as it largely did on Cora.
+  - Among the votes compared, the one combining edge-drop with Qwen-1.5B features has the highest worst mean: 76.84 (Cora) and 72.76
+    (Citeseer), vs 75.19 and 70.91 for voteC. No attack has yet been aimed at its Qwen MLP; D20 does this for the
+    7B version and is running.
 
 Text features are used only as model input (the MLP and its pseudo-labels), never to build or weight the graph.
 
@@ -200,7 +210,45 @@ built against the changed members, so these are non-adaptive results.
   - On Citeseer voteC is +0.66 to +1.39 above plain under stall and vatk at 5–10%; the interval crosses zero only
     for stall at 5%.
 
-## 6. Limits
+## 6. Checks run 26–27 Dec
+
+**D19: an attack aimed at edge-drop.** D16 rebuilt so each flip is scored on the vote's average over 8 random
+half-edge subgraphs, as the defence predicts. Reading on 15 graphs: holds on both datasets (Cora −1.26 [−1.98,
+−0.54] vs D16; Citeseer +0.88 [+0.58, +1.18], so D19 is weaker than D16 there). On Cora, D19 is the lowest-scoring
+attack for every vote, voteC included.
+
+| 12 graphs | Cora | Citeseer |
+|---|---|---|
+| Edge-drop vote − voteC, under D16 | +0.46 | +1.43 |
+| Edge-drop vote − voteC, under D19 | +0.31 [+0.08, +0.54] | +0.93 [+0.54, +1.31] |
+| Worst mean: voteC / edge-drop vote / edge-drop + Qwen-1.5B vote | 75.19 / 75.50 / 76.84 | 70.91 / 72.34 / 72.76 |
+
+- Choosing the keep rate on validation, or also dropping edges during training, gave no consistent further gain;
+  a few individual comparisons were positive.
+- The edge-drop + Qwen vote's lead has not been tested against an attack on its Qwen MLP.
+- Reproducibility: rerunning the edge-drop members reproduced all but 0.14% of test predictions. A rerun of the same
+  script changed one near-tied validation choice, so CPU training here is not bit-for-bit repeatable.
+
+**Larger text models** (non-adaptive, 12 graphs; text MLP accuracy, which no attack changes):
+
+| | Cora | Citeseer |
+|---|---|---|
+| Plain features / + Qwen-1.5B / + Qwen-7B / + Qwen-14B | 69.87 / 72.76 / 74.47 / 74.67 | 68.65 / 69.60 / 70.73 / 70.58 |
+| 7B − 1.5B | +1.71 [+0.67, +2.75] | +1.13 [+0.55, +1.71] |
+| 14B − 7B | +0.19 [−0.51, +0.90] | −0.16 [−1.50, +1.19] |
+
+The 14B model ran in bfloat16 to fit one GPU (1.5B and 7B in float32), so precision changes along with size.
+
+**D18 on Citeseer** (15 graphs): holds (−0.64 [−1.41, +0.13] vs D16). The Qwen-1.5B vote's lead over voteC goes from
++1.00 [+0.21, +1.80] under D16 to −0.34 [−0.85, +0.17] under D18; on Cora from +1.21 to +0.30 [−0.25, +0.84].
+
+**Smaller checks.**
+- Budget shortcut: in 8 comparisons (2 graphs per dataset, stall and vatk), a fresh 5% attack matched the first 5%
+  of the stored 20% attack flip for flip.
+- WikiCS as a third dataset: 11,701 nodes, 215,603 edges, 10 classes, texts for every node. One exact Metattack takes
+  about 14.5 h at 20% (over the 12 h job limit) or 3.6 h at 5% on an A100.
+
+## 7. Limits
 
 - **Scope.** Two datasets (Cora, Citeseer) and Metattack-family poisoning at a single 20% budget, with a linear
   surrogate.

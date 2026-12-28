@@ -1770,3 +1770,78 @@ labels, tables on the 12 non-seed-0 graphs):
   compared with voteQ and vote_drop05.
 Only D19 (eatk) is adaptive, and only to vote_drop05; dropV, dropTr and voteQd under eatk are transfer results.
 Text is model input only; no edge weight comes from text.
+
+## Parallel runs during D19 (written before the run, 2026-12-26)
+
+**A. D18 on Citeseer.** d18_attack.py unchanged (hash-checked), selfcheck with --datasets citeseer, attacks on the 15
+Citeseer graphs, victims by scratch_checks/d18_check.py, report for cora,citeseer. Same reading rule as D18.
+
+**B. Qwen2.5-7B node features** (text as model input only). qwen_features.py (Cora) and qwen_features_cs.py
+(Citeseer) unchanged, run with --model Qwen/Qwen2.5-7B-Instruct, float32 as for 1.5B, smaller batch. Check
+scratch_checks/qwen7_check.py: mlpQ7 = d18_attack.qwen_probs with the 7B files (same MLP, same seed), strgQ7_ens,
+voteQ7 = vote(joint_ens, strgQ7_ens, mlpQ7); non-adaptive, 8 kinds, 12 evaluation graphs.
+Learner's prediction (Citeseer, mlpQ7 - mlpQ): "More than +1".
+
+**C. Prefix check instead of a full small-budget rerun.** Exact Metattack (Cora, Citeseer) picks each flip greedily
+from the current graph and nothing in its loop depends on the total budget, so the first 5% of a 20% run should equal
+a true 5% run. scratch_checks/prefix_check.py reruns stall and vatk to 5% on 2 evaluation graphs per dataset and
+compares order and set with the stored prefixes. If they match (allowing GPU floating-point drift), the budget sweep's
+prefix shortcut stands; if not, the full rerun follows.
+
+**D. Third-dataset scoping.** scratch_checks/scope_timing.py: WikiCS fields, and per-flip time and peak memory of
+A-Meta-Self and exact Metattack, projected to one 20% and 5% attack. PubMed's earlier gate: about 26 h per 20% attack
+(A-Meta-Self, A100), over the 12 h limit without resuming. No protocol for a third dataset until the timings are in.
+
+**B2. Qwen2.5-14B node features** (added 2026-12-26, before the run). Same feature scripts, unchanged, with
+--model Qwen/Qwen2.5-14B-Instruct --dtype bfloat16 (float32 does not fit one 40-48 GB GPU; 1.5B and 7B used float32,
+disclosed). scratch_checks/qwen14_check.py adds mlpQ14, strgQ14_ens, voteQ14 next to qwen7_check's arms, checks each
+feature file's recorded model and hash. Learner's prediction (Citeseer, mlpQ14 - mlpQ7): "More than +1 better".
+
+### Results: parallel runs during D19 (2026-12-26, Codex fact-checked)
+- **A. D18 Citeseer: HOLDS.** voteQ qatk - vatk -0.64 [-1.41, +0.13], 15 graphs. voteQ - voteC: +1.00 [+0.21, +1.80]
+  under vatk, -0.34 [-0.85, +0.17] under qatk (interval includes zero). Cora: +1.21 -> +0.30 [-0.25, +0.84].
+- **B. 7B:** mlpQ7 - mlpQ +1.71 [+0.67, +2.75] Cora, +1.13 [+0.55, +1.71] Citeseer -> learner's prediction RIGHT.
+  voteQ7 worst 78.88 (Cora) / 72.72 (Citeseer) vs voteC 76.29 / 70.91. Non-adaptive.
+- **B2. 14B (bfloat16):** mlpQ14 - mlpQ7 +0.19 [-0.51, +0.90] Cora, -0.16 [-1.50, +1.19] Citeseer -> learner's
+  prediction "More than +1 better" WRONG. voteQ14 - voteQ7 crosses zero under every kind on both datasets. Worst
+  78.93 / 71.92. Precision differs with size (bfloat16 vs float32). Non-adaptive.
+- **C. Prefix:** in all 8 comparisons (2 graphs per dataset x stall/vatk) the fresh 5% run matched the stored first 5%
+  flip for flip; supports the budget sweep's shortcut for the tested cases.
+- **D. WikiCS:** 11,701 nodes, 215,603 undirected edges, 10 classes, 384-dim features, texts for all nodes, 20 splits.
+  Exact Metattack 1.21 s/flip, 6.6 GB (A100 40 GB): about 14.5 h per 20% attack (2.5 h over the job limit, so it would
+  need one resume), 3.6 h per 5% attack. A-Meta-Self is slower here: 3.50 s/flip, about 41.9 h at 20%.
+
+### Results: D19 and the edge-drop follow-up (2026-12-26, Codex fact-checked)
+- **D19 HOLDS on both datasets** (15 graphs). vote_drop05 eatk - vatk: Cora -1.26 [-1.98, -0.54]; Citeseer
+  +0.88 [+0.58, +1.18]. On Cora eatk is the lowest column for every vote; on Citeseer vatk stays lowest.
+- **Edge-drop's edge over voteC under D19** (12 graphs): Cora +0.31 [+0.08, +0.54] (vatk +0.46), Citeseer
+  +0.93 [+0.54, +1.31] (vatk +1.43). Learner's prediction ("Shrinks to 0 to +1", Citeseer): RIGHT.
+- **B:** dropV and dropTr: among st80/stall/vatk/eatk only Citeseer dropV under stall (+0.31 [+0.02, +0.61]) has an
+  interval excluding zero vs drop05. dropV picks mostly 0.5/0.7 on Cora, mostly 0.3 on Citeseer.
+- **C:** voteQd worst means 76.84 (Cora) / 72.76 (Citeseer). On Cora voteQd - vote_drop05 excludes zero under st80,
+  vatk, eatk (+1.35 under eatk); on Citeseer all four cross zero. Not adaptive to the Qwen MLP.
+- **Reproducibility:** drop05 reproduced robust_check's drop on all but 1,516 of 1,112,160 test predictions. A rerun
+  of drop_check itself changed one near-tied lambda choice, so CPU training is not bit-reproducible across runs;
+  differences are at the level of near-tied validation choices.
+
+## D20 and stronger D19 (written before the run, 2026-12-27)
+
+**Why.** The edge-drop + Qwen vote has the best worst case so far, but no attack has targeted its Qwen MLP, and D18
+showed that kind of lead can disappear once one does. D19 used only 8 random subgraphs per flip, which may make it a
+weak attack.
+
+**D20 (kind fatk)**, `STEM-GNN/scripts/vgae_weighting/d20_attack.py` (sha256 prefix 507798bbad83faf4 before the selfcheck). The
+defence under test is voteQ7d = vote(joint_drop05, strgQ7_drop, mlpQ7): edge-drop members, STRG on Qwen-7B MLP
+pseudo-labels, and the Qwen-7B MLP. The attack is D18 with mlpQ7 in place of mlpQ (inner labels, M, R / W split),
+plus D19's 8-subgraph average in the outer loss. 30 graphs, 20% budget.
+Reading (15 graphs): d = voteQ7d(fatk) - voteQ7d(vatk); BROKEN if voteQ7d falls below mlpQ7 under fatk; HIT if mean
+d < -2; HOLDS if mean d > -2 and lower end > -4; else MIXED.
+Learner's prediction (Citeseer, voteQ7d - voteC under fatk, 12 graphs): "More than +1".
+
+**D19s (kind e32).** D19 unchanged except 32 subgraphs per flip. Reading: vote_drop05(e32) - vote_drop05(eatk) and
+vote_drop05 - voteC under e32. If edge-drop's lead over voteC falls by more than half from D19 to D19s, D19 was too weak
+and the stronger number replaces it.
+
+Victims: scratch_checks/d20_check.py, 30 graphs x 11 kinds; edge-drop members as drop_check (keep 0.5), so D19's
+numbers are recomputed there too. CPU runs are not bit-reproducible (see the D19 results), so near-tied choices may
+differ slightly from earlier reports.

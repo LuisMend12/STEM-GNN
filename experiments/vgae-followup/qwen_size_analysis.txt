@@ -1,0 +1,141 @@
+Qwen2.5 size curve: 1.5B / 7B (float32) / 14B (bfloat16); non-adaptive. Codex fact-checked 2026-12-26.
+
+== qwen7_report
+feature files: {'cora': {'{"Q": "302c78d0cbb56bb8", "Q7": "7ca62d55b542cd69"}'}, 'citeseer': {'{"Q": "cdc93d39c818b44d", "Q7": "c3e21b669fd8b1d8"}'}}
+Qwen2.5-7B vs 1.5B node features (B). TRUE test labels; 12 non-seed-0 graphs per dataset. Not adaptive.
+
+# cora: 12 evaluation graphs
+  arm          clean   meta    sa1    sa2   rand   st80  stall   vatk   worst (kind)
+  mlp          69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87    69.87 (meta)
+  mlpQ         72.76  72.76  72.76  72.76  72.76  72.76  72.76  72.76    72.76 (meta)
+  mlpQ7        74.47  74.47  74.47  74.47  74.47  74.47  74.47  74.47    74.47 (meta)
+  strg_ens     79.06  79.23  79.24  78.43  78.41  75.73  75.99  75.42    75.42 (vatk)
+  strgQ_ens    79.94  79.50  79.83  78.80  79.37  77.17  77.10  76.31    76.31 (vatk)
+  strgQ7_ens   80.75  80.26  80.40  79.55  80.01  78.37  78.47  77.82    77.82 (vatk)
+  voteC        80.11  79.34  79.43  78.90  79.24  76.88  77.74  76.29    76.29 (vatk)
+  voteQ        80.61  79.88  80.02  79.13  79.73  77.76  78.54  77.34    77.34 (vatk)
+  voteQ7       81.33  80.65  80.55  80.10  80.54  79.13  79.69  78.88    78.88 (vatk)
+  paired differences (12 graphs):
+    mlpQ7 - mlpQ  +1.71 [+0.67, +2.75] p=0.0040 wins 9/12  (MLPs ignore the graph)
+    mlpQ7 - mlp   +4.60 [+3.31, +5.88] p=0.0000 wins 12/12
+    clean  voteQ7 - voteQ  +0.73 [-0.18, +1.64] p=0.1057 wins 9/12
+    meta   voteQ7 - voteQ  +0.77 [-0.04, +1.57] p=0.0609 wins 7/12
+    sa1    voteQ7 - voteQ  +0.53 [-0.33, +1.38] p=0.2007 wins 8/12
+    sa2    voteQ7 - voteQ  +0.97 [+0.05, +1.88] p=0.0398 wins 9/12
+    rand   voteQ7 - voteQ  +0.81 [-0.05, +1.68] p=0.0629 wins 8/12
+    st80   voteQ7 - voteQ  +1.38 [+0.47, +2.28] p=0.0065 wins 9/12
+    stall  voteQ7 - voteQ  +1.15 [+0.30, +2.00] p=0.0124 wins 9/12
+    vatk   voteQ7 - voteQ  +1.54 [+0.60, +2.47] p=0.0040 wins 8/12
+    clean  voteQ7 - voteC  +1.23 [+0.62, +1.83] p=0.0010 wins 11/12
+    meta   voteQ7 - voteC  +1.31 [+0.84, +1.79] p=0.0001 wins 11/12
+    sa1    voteQ7 - voteC  +1.12 [+0.70, +1.54] p=0.0001 wins 12/12
+    sa2    voteQ7 - voteC  +1.20 [+0.79, +1.61] p=0.0001 wins 11/12
+    rand   voteQ7 - voteC  +1.31 [+0.75, +1.86] p=0.0003 wins 12/12
+    st80   voteQ7 - voteC  +2.25 [+1.53, +2.98] p=0.0000 wins 12/12
+    stall  voteQ7 - voteC  +1.95 [+1.32, +2.59] p=0.0000 wins 11/12
+    vatk   voteQ7 - voteC  +2.59 [+2.02, +3.16] p=0.0000 wins 12/12
+
+# citeseer: 12 evaluation graphs
+  arm          clean   meta    sa1    sa2   rand   st80  stall   vatk   worst (kind)
+  mlp          68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65    68.65 (meta)
+  mlpQ         69.60  69.60  69.60  69.60  69.60  69.60  69.60  69.60    69.60 (meta)
+  mlpQ7        70.73  70.73  70.73  70.73  70.73  70.73  70.73  70.73    70.73 (meta)
+  strg_ens     75.89  75.44  75.13  75.17  74.53  73.50  72.34  70.88    70.88 (vatk)
+  strgQ_ens    75.78  75.12  74.84  75.02  74.31  73.70  72.67  71.83    71.83 (vatk)
+  strgQ7_ens   75.72  75.05  75.10  75.23  73.99  74.20  73.11  72.43    72.43 (vatk)
+  voteC        76.09  75.64  75.20  75.24  74.62  73.94  72.65  70.91    70.91 (vatk)
+  voteQ        76.07  75.59  75.24  75.31  74.77  74.25  73.42  72.18    72.18 (vatk)
+  voteQ7       76.12  75.68  75.38  75.56  74.58  74.62  73.64  72.72    72.72 (vatk)
+  paired differences (12 graphs):
+    mlpQ7 - mlpQ  +1.13 [+0.55, +1.71] p=0.0013 wins 10/12  (MLPs ignore the graph)
+    mlpQ7 - mlp   +2.08 [+0.70, +3.47] p=0.0069 wins 10/12
+    clean  voteQ7 - voteQ  +0.05 [-0.48, +0.58] p=0.8333 wins 7/12
+    meta   voteQ7 - voteQ  +0.09 [-0.40, +0.58] p=0.6903 wins 7/12
+    sa1    voteQ7 - voteQ  +0.14 [-0.71, +0.98] p=0.7281 wins 7/12
+    sa2    voteQ7 - voteQ  +0.25 [-0.49, +0.99] p=0.4741 wins 8/12
+    rand   voteQ7 - voteQ  -0.19 [-0.75, +0.37] p=0.4744 wins 4/12
+    st80   voteQ7 - voteQ  +0.37 [-0.70, +1.44] p=0.4631 wins 7/12
+    stall  voteQ7 - voteQ  +0.22 [-0.66, +1.10] p=0.5868 wins 6/12
+    vatk   voteQ7 - voteQ  +0.54 [-0.35, +1.43] p=0.2093 wins 9/12
+    clean  voteQ7 - voteC  +0.02 [-0.76, +0.80] p=0.9499 wins 7/12
+    meta   voteQ7 - voteC  +0.04 [-0.67, +0.76] p=0.8988 wins 7/12
+    sa1    voteQ7 - voteC  +0.18 [-0.72, +1.07] p=0.6759 wins 7/12
+    sa2    voteQ7 - voteC  +0.32 [-0.57, +1.21] p=0.4485 wins 7/12
+    rand   voteQ7 - voteC  -0.04 [-0.78, +0.70] p=0.9098 wins 7/12
+    st80   voteQ7 - voteC  +0.68 [-0.61, +1.98] p=0.2711 wins 8/12
+    stall  voteQ7 - voteC  +0.99 [-0.06, +2.04] p=0.0626 wins 8/12
+    vatk   voteQ7 - voteC  +1.81 [+0.59, +3.03] p=0.0075 wins 9/12
+  Learner's prediction (Citeseer mlpQ7 - mlpQ: More than +1): +1.13 [+0.55, +1.71] p=0.0013 wins 10/12 -> More than +1 -> RIGHT
+
+== qwen14_report
+feature files: {'cora': {'{"Q": "302c78d0cbb56bb8", "Q14": "b431bc9f623bddf4", "Q7": "7ca62d55b542cd69"}'}, 'citeseer': {'{"Q": "cdc93d39c818b44d", "Q14": "b6825ccf25c5097c", "Q7": "c3e21b669fd8b1d8"}'}}
+Qwen2.5 size curve 1.5B / 7B (float32) / 14B (bfloat16). TRUE test labels; 12 non-seed-0 graphs. Not adaptive.
+
+# cora: 12 evaluation graphs
+  arm           clean   meta    sa1    sa2   rand   st80  stall   vatk   worst (kind)
+  mlp           69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87    69.87 (meta)
+  mlpQ          72.76  72.76  72.76  72.76  72.76  72.76  72.76  72.76    72.76 (meta)
+  mlpQ7         74.47  74.47  74.47  74.47  74.47  74.47  74.47  74.47    74.47 (meta)
+  mlpQ14        74.67  74.67  74.67  74.67  74.67  74.67  74.67  74.67    74.67 (meta)
+  strgQ_ens     79.94  79.50  79.83  78.80  79.37  77.17  77.10  76.31    76.31 (vatk)
+  strgQ7_ens    80.75  80.26  80.40  79.55  80.01  78.37  78.47  77.82    77.82 (vatk)
+  strgQ14_ens   80.62  80.27  79.92  78.75  79.71  78.02  78.40  77.99    77.99 (vatk)
+  voteC         80.11  79.34  79.43  78.90  79.24  76.88  77.74  76.29    76.29 (vatk)
+  voteQ         80.61  79.88  80.02  79.13  79.73  77.76  78.54  77.34    77.34 (vatk)
+  voteQ7        81.33  80.65  80.55  80.10  80.54  79.13  79.69  78.88    78.88 (vatk)
+  voteQ14       81.15  80.57  80.32  79.70  80.21  78.93  79.50  78.94    78.93 (st80)
+  paired differences (12 graphs; MLPs ignore the graph, so clean only):
+    mlpQ14 - mlpQ7  +0.19 [-0.51, +0.90] p=0.5567 wins 8/12
+    mlpQ14 - mlpQ   +1.90 [+1.25, +2.55] p=0.0000 wins 11/12
+    mlpQ14 - mlp    +4.79 [+3.84, +5.74] p=0.0000 wins 12/12
+    clean  voteQ14 - voteQ7 -0.19 [-0.82, +0.45] p=0.5349 wins 5/12
+    meta   voteQ14 - voteQ7 -0.08 [-0.68, +0.52] p=0.7744 wins 8/12
+    sa1    voteQ14 - voteQ7 -0.23 [-0.92, +0.46] p=0.4790 wins 7/12
+    sa2    voteQ14 - voteQ7 -0.40 [-1.32, +0.53] p=0.3628 wins 4/12
+    rand   voteQ14 - voteQ7 -0.33 [-1.24, +0.59] p=0.4486 wins 7/12
+    st80   voteQ14 - voteQ7 -0.20 [-0.71, +0.31] p=0.4062 wins 6/12
+    stall  voteQ14 - voteQ7 -0.19 [-0.74, +0.36] p=0.4547 wins 5/12
+    vatk   voteQ14 - voteQ7 +0.06 [-0.47, +0.60] p=0.7951 wins 7/12
+    clean  voteQ14 - voteC  +1.04 [+0.38, +1.71] p=0.0052 wins 11/12
+    meta   voteQ14 - voteC  +1.23 [+0.55, +1.91] p=0.0021 wins 11/12
+    sa1    voteQ14 - voteC  +0.89 [+0.20, +1.58] p=0.0161 wins 9/12
+    sa2    voteQ14 - voteC  +0.80 [+0.04, +1.56] p=0.0416 wins 10/12
+    rand   voteQ14 - voteC  +0.98 [-0.07, +2.03] p=0.0649 wins 9/12
+    st80   voteQ14 - voteC  +2.05 [+1.17, +2.93] p=0.0003 wins 12/12
+    stall  voteQ14 - voteC  +1.76 [+0.95, +2.57] p=0.0006 wins 12/12
+    vatk   voteQ14 - voteC  +2.66 [+2.16, +3.15] p=0.0000 wins 12/12
+
+# citeseer: 12 evaluation graphs
+  arm           clean   meta    sa1    sa2   rand   st80  stall   vatk   worst (kind)
+  mlp           68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65    68.65 (meta)
+  mlpQ          69.60  69.60  69.60  69.60  69.60  69.60  69.60  69.60    69.60 (meta)
+  mlpQ7         70.73  70.73  70.73  70.73  70.73  70.73  70.73  70.73    70.73 (meta)
+  mlpQ14        70.58  70.58  70.58  70.58  70.58  70.58  70.58  70.58    70.58 (meta)
+  strgQ_ens     75.78  75.12  74.84  75.02  74.31  73.70  72.67  71.83    71.83 (vatk)
+  strgQ7_ens    75.72  75.05  75.10  75.23  73.99  74.20  73.11  72.43    72.43 (vatk)
+  strgQ14_ens   75.79  75.40  75.31  75.05  74.40  74.07  73.34  71.39    71.39 (vatk)
+  voteC         76.09  75.64  75.20  75.24  74.62  73.94  72.65  70.91    70.91 (vatk)
+  voteQ         76.07  75.59  75.24  75.31  74.77  74.25  73.42  72.18    72.18 (vatk)
+  voteQ7        76.12  75.68  75.38  75.56  74.58  74.62  73.64  72.72    72.72 (vatk)
+  voteQ14       76.11  75.95  75.61  75.52  74.95  74.65  73.80  71.92    71.92 (vatk)
+  paired differences (12 graphs; MLPs ignore the graph, so clean only):
+    mlpQ14 - mlpQ7  -0.16 [-1.50, +1.19] p=0.8030 wins 5/12
+    mlpQ14 - mlpQ   +0.97 [-0.31, +2.26] p=0.1242 wins 8/12
+    mlpQ14 - mlp    +1.93 [+0.41, +3.44] p=0.0172 wins 10/12
+    clean  voteQ14 - voteQ7 -0.00 [-0.77, +0.76] p=0.9927 wins 6/12
+    meta   voteQ14 - voteQ7 +0.27 [-0.59, +1.14] p=0.5014 wins 5/12
+    sa1    voteQ14 - voteQ7 +0.24 [-0.75, +1.23] p=0.6085 wins 4/12
+    sa2    voteQ14 - voteQ7 -0.04 [-0.76, +0.67] p=0.8990 wins 5/12
+    rand   voteQ14 - voteQ7 +0.37 [-0.52, +1.26] p=0.3785 wins 5/12
+    st80   voteQ14 - voteQ7 +0.03 [-1.19, +1.25] p=0.9589 wins 6/12
+    stall  voteQ14 - voteQ7 +0.16 [-0.74, +1.07] p=0.7007 wins 6/12
+    vatk   voteQ14 - voteQ7 -0.79 [-1.76, +0.18] p=0.0990 wins 3/12
+    clean  voteQ14 - voteC  +0.02 [-0.66, +0.70] p=0.9510 wins 7/12
+    meta   voteQ14 - voteC  +0.32 [-0.36, +0.99] p=0.3298 wins 8/12
+    sa1    voteQ14 - voteC  +0.41 [-0.23, +1.05] p=0.1830 wins 7/12
+    sa2    voteQ14 - voteC  +0.28 [-0.61, +1.17] p=0.5085 wins 9/12
+    rand   voteQ14 - voteC  +0.33 [-0.35, +1.01] p=0.3053 wins 6/12
+    st80   voteQ14 - voteC  +0.71 [+0.21, +1.21] p=0.0092 wins 9/12
+    stall  voteQ14 - voteC  +1.15 [+0.31, +1.99] p=0.0116 wins 10/12
+    vatk   voteQ14 - voteC  +1.02 [+0.18, +1.85] p=0.0212 wins 10/12
+  Learner's prediction (Citeseer mlpQ14 - mlpQ7: More than +1 better): -0.16 [-1.50, +1.19] p=0.8030 wins 5/12 -> No better or worse -> WRONG

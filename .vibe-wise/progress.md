@@ -882,3 +882,35 @@ Prediction (learner, before results): A, Citeseer gain of edge-drop vote over vo
 ## ✦ Status: D19 + edge-drop follow-up submitted; write-up §5 added (2026-12-26)
 drop_attack.py (D19, EOT over 8 random keep-0.5 subgraphs in the outer loss) and scratch_checks/drop_check.py (drop05 / dropV / dropTr / voteQd, 270 tasks); Codex code review: no bugs. Jobs: selfcheck 36071520, attack 36071521, checks 36071522 (old kinds) + 36071523 (eatk), report 36071524. Advisor update §5 (fixed-share, edge-drop, soft, budget sweep) added, Codex fact-checked, its five wording fixes applied. Claude Doc not updated yet (awaiting OK).
 ---
+
+## ✦ Decision: parallel runs — D18 on Citeseer (A), Qwen-7B features (B), true 5%/10% attacks (C), third-dataset scoping (D) (2026-12-26)
+Prediction (learner, before results): B, Citeseer Qwen-7B MLP − Qwen-1.5B MLP → "More than +1".
+---
+
+## ✦ Status: parallel runs submitted (2026-12-26)
+A D18 Citeseer (36073002 self → 36073003 atk 15–29 → 36073004 vic → 36073005 report); B Qwen-7B features 36072999 → qwen7_check 36073000 → 36073001; C prefix_check 36073006 (C narrowed: exact Metattack's flips don't depend on the total budget, so a 4-graph prefix comparison replaces the full small-budget rerun); D WikiCS timing 36073007 (PubMed gate already ~26 h per 20% attack). Codex review: one MEDIUM (7B file provenance) fixed. Protocol section written before the run.
+---
+
+## ✦ Decision: add Qwen2.5-14B features (2026-12-26)
+Learner chose 14B (over 32B / both). Prediction (before results): Citeseer mlpQ14 − mlpQ7 → "More than +1 better". bfloat16 (disclosed). qwen14_check.py; Codex review: no findings.
+---
+
+## ✦ Result: D18 Citeseer HOLDS; 7B helps (prediction RIGHT); 14B ≈ 7B (prediction WRONG); prefix exact; WikiCS feasible (2026-12-26)
+D18 Citeseer: voteQ qatk − vatk −0.64; Qwen-1.5B edge over voteC +1.00 → −0.34 (crosses zero). 7B: mlpQ7 − mlpQ +1.13 Citeseer → "More than +1" RIGHT; voteQ7 worst 78.88 / 72.72 (non-adaptive). 14B: mlpQ14 − mlpQ7 −0.16 Citeseer → "More than +1 better" WRONG; plateau. Prefix check 8/8 identical. WikiCS exact Metattack ~14.5 h per 20% attack, 3.6 h at 5%. D19 report still pending. Codex fact-checked.
+---
+
+## ✦ Result: D19 HOLDS; edge-drop edge shrinks but survives — prediction "Shrinks to 0 to +1" RIGHT (2026-12-26)
+Citeseer vote_drop05 − voteC under D19 +0.93 [+0.54, +1.31] (vatk +1.43); Cora +0.31 (vatk +0.46). D19 is the strongest attack on Cora for every vote. Tuning (dropV, dropTr) adds nothing reliable. voteQd best worst-case (76.84 / 72.76), non-adaptive to Qwen. Reproducibility: 0.14% prediction differences traced to non-bit-reproducible CPU runs (self-rerun flipped a near-tied λ). Codex fact-checked.
+---
+
+## ✦ Decision: D20 (edge-drop + 7B vote, attack aimed at both), stronger D19, WikiCS at 5%, write-up (2026-12-27)
+Prediction (learner, before results): A, Citeseer voteQ7d − voteC under D20 → "More than +1".
+---
+
+## ✦ Status: D20 + D19s submitted; write-up §6 added (2026-12-27)
+d20_attack.py (fatk = D18 with mlpQ7 + D19 EOT; e32 = D19 with 32 subgraphs) and scratch_checks/d20_check.py (330 tasks); Codex: no bugs. Jobs: self 36195726, fatk 36195727, e32 36195728, checks 36195729/30/31, report 36195732. Advisor update §6 (D19, size curve, D18 Citeseer, prefix, WikiCS) Codex fact-checked; 4 wording fixes applied, 1 Codex misread (Cora row) verified and kept.
+---
+
+## ✦ Decision: WikiCS design (2026-12-28)
+Tune GraphSAGE on WikiCS validation (Optuna, as Cora/Citeseer); 6 graphs (3 splits × 2 seeds) at 5% budget; first round Metattack + D16.
+---

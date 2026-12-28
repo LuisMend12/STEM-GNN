@@ -1,0 +1,17 @@
+C prefix check (5% rerun vs stored 20% prefix) and D WikiCS timing, 2026-12-26. Codex fact-checked.
+
+cora_s0_a1 stall: 264 flips; identical order: True; first difference at None; shared flips 264/264; gpu NVIDIA L40
+cora_s0_a1 vatk: 264 flips; identical order: True; first difference at None; shared flips 264/264; gpu NVIDIA L40
+cora_s0_a2 stall: 264 flips; identical order: True; first difference at None; shared flips 264/264; gpu NVIDIA L40
+cora_s0_a2 vatk: 264 flips; identical order: True; first difference at None; shared flips 264/264; gpu NVIDIA L40
+citeseer_s0_a1 stall: 211 flips; identical order: True; first difference at None; shared flips 211/211; gpu NVIDIA L40
+citeseer_s0_a1 vatk: 211 flips; identical order: True; first difference at None; shared flips 211/211; gpu NVIDIA L40
+citeseer_s0_a2 stall: 211 flips; identical order: True; first difference at None; shared flips 211/211; gpu NVIDIA L40
+citeseer_s0_a2 vatk: 211 flips; identical order: True; first difference at None; shared flips 211/211; gpu NVIDIA L40
+
+files: ['__init__.py', 'gen_data.py', 'metadata.json', 'wikics.pt']
+fields: {'train_masks': 'list[20]', 'test_masks': 'list[20]', 'raw_texts': 'list[11701]', 'y': (11701,), 'label_names': 'list[10]', 'edge_index': (2, 431726), 'x': (11701, 384), 'val_masks': 'list[20]'}
+nodes 11701, undirected edges 215603, classes 10, feature dim 384, raw_texts 11701
+train 580, val 1769
+A-Meta-Self: 3.50 s/flip, peak 7.2 GB; projected one attack: 20% 41.9 h, 5% 10.5 h (NVIDIA A100-PCIE-40GB)
+Meta-Self (exact): 1.21 s/flip, peak 6.6 GB; projected one attack: 20% 14.5 h, 5% 3.6 h (NVIDIA A100-PCIE-40GB)
