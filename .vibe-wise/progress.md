@@ -914,3 +914,15 @@ d20_attack.py (fatk = D18 with mlpQ7 + D19 EOT; e32 = D19 with 32 subgraphs) and
 ## ✦ Decision: WikiCS design (2026-12-28)
 Tune GraphSAGE on WikiCS validation (Optuna, as Cora/Citeseer); 6 graphs (3 splits × 2 seeds) at 5% budget; first round Metattack + D16.
 ---
+
+## ✦ Result: D20 HIT on Cora, HOLDS on Citeseer; prediction "More than +1" WRONG (2026-12-28)
+voteQ7d − voteC under D20: Cora +0.85, Citeseer −0.20 (crosses zero). Most of the 7B vote's lead was evasion; the edge-drop part's lead survives (+0.37 / +0.46). voteQ7d still has the highest worst case (76.94 / 73.24). D19s: 32 subgraphs weaker than 8 → D19 not under-powered. Codex fact-checked.
+---
+
+## ✦ Status: WikiCS first round submitted (2026-12-28)
+wikics_attack.py (tuning on validation with the plain arm, exact Metattack + D16 at 5%, 6 graphs) and scratch_checks/wikics_check.py. Codex: one HIGH (GPU memory) answered by the timing job (6.6 GB peak). Jobs: tune 36269083, self 36269084, attacks 36269085, victims 36269086/87, report 36269088. Protocol written before the run.
+---
+
+## ✦ Result: WikiCS first round — voteC's Metattack gain carries over, D16 HOLDS (2026-12-29)
+6 graphs, 5%: voteC − plain +7.31 (meta), +2.92 (D16); D16 reading HOLDS (−0.92); clean cost −0.98; edge-drop ≈ voteC (+0.18 under D16). Codex fact-checked.
+---

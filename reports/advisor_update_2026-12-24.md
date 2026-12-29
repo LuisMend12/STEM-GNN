@@ -1,4 +1,4 @@
-# Progress update: graph-poisoning robustness study (24 Dec 2026, results added 25–27 Dec)
+# Progress update: graph-poisoning robustness study (24 Dec 2026, results added 25–29 Dec)
 
 This update follows the 23 Dec update. It covers the attacks aimed at our own defences (D14–D16), the ways of combining
 models that came out of them, and what limits the current best rule.
@@ -51,7 +51,14 @@ models that came out of them, and what limits the current best rule.
     (+1.00 under D16, −0.34 [−0.85, +0.17] under D18), as it largely did on Cora.
   - Among the votes compared, the one combining edge-drop with Qwen-1.5B features has the highest worst mean: 76.84 (Cora) and 72.76
     (Citeseer), vs 75.19 and 70.91 for voteC. No attack has yet been aimed at its Qwen MLP; D20 does this for the
-    7B version and is running.
+    7B version (§7).
+- **Checks run 27–29 Dec (§7):**
+  - D20 combines D18 (using the Qwen-7B MLP's predictions) with D19's average over random edge drops. It is a "hit" on Cora (−2.25 vs D16) and holds on
+    Citeseer. That vote's lead over voteC falls to +0.85 (Cora) and −0.20 (Citeseer, interval includes zero). The
+    edge-drop vote's own lead over voteC stays above zero under D20: +0.37 [+0.08, +0.65] (Cora), +0.46
+    [+0.10, +0.82] (Citeseer).
+  - WikiCS (third dataset, 6 graphs, 5% budget): voteC beats plain GraphSAGE on all 6 graphs, by +7.31 under
+    Metattack and +2.92 under D16, and D16 holds. Edge-drop adds little there (+0.18 under D16).
 
 Text features are used only as model input (the MLP and its pseudo-labels), never to build or weight the graph.
 
@@ -248,10 +255,46 @@ The 14B model ran in bfloat16 to fit one GPU (1.5B and 7B in float32), so precis
 - WikiCS as a third dataset: 11,701 nodes, 215,603 edges, 10 classes, texts for every node. One exact Metattack takes
   about 14.5 h at 20% (over the 12 h job limit) or 3.6 h at 5% on an A100.
 
-## 7. Limits
+## 7. Checks run 27–29 Dec
 
-- **Scope.** Two datasets (Cora, Citeseer) and Metattack-family poisoning at a single 20% budget, with a linear
-  surrogate.
+**D20: an attack aimed at the edge-drop + Qwen-7B vote.** D18 with the Qwen-7B MLP's predictions, plus D19's average
+over random edge drops. Reading on 15 graphs: Cora "hit" (−2.25 [−2.81, −1.69] vs D16, 1/15 graphs better), Citeseer
+holds (+0.35 [−0.25, +0.95]).
+
+| 12 graphs | Cora | Citeseer |
+|---|---|---|
+| Edge-drop + Qwen-7B vote − voteC, under D16 | +2.90 | +2.33 |
+| Edge-drop + Qwen-7B vote − voteC, under D20 | +0.85 [+0.27, +1.43] | −0.20 [−1.14, +0.74] |
+| Edge-drop vote − voteC, under D20 | +0.37 [+0.08, +0.65] | +0.46 [+0.10, +0.82] |
+| Worst mean over 10 attacks: edge-drop + Qwen-7B / edge-drop / voteC | 76.94 / 75.51 / 75.19 | 73.24 / 72.34 / 70.91 |
+
+- As in D18, most of a Qwen vote's lead disappears once the attack uses the Qwen MLP's predictions. The edge-drop
+  vote's mean is above voteC's under every attack in the D20 analysis; its paired intervals are above zero under
+  D16, D19, D20 and D19 with 32 subgraphs.
+- D19 with 32 random subgraphs per flip instead of 8 scored higher for the edge-drop vote (+0.83 on Cora, +0.82 on Citeseer),
+  so D19 was not too weak.
+
+**WikiCS, first round** (6 graphs: 3 splits × 2 attack seeds; 5% budget; GraphSAGE settings tuned on WikiCS
+validation with plain GraphSAGE, so no text-weighted model is involved).
+
+| | Clean | Metattack | D16 |
+|---|---|---|---|
+| Plain GraphSAGE | 80.31 | 70.48 | 73.94 |
+| Text MLP | 70.90 | 70.89 | 70.89 |
+| voteC | 79.33 | 77.78 | 76.87 |
+| Edge-drop vote | 79.23 | 77.79 | 77.05 |
+
+- voteC − plain: +7.31 [+5.62, +8.99] under Metattack and +2.92 [+1.17, +4.67] under D16, on all 6 graphs; −0.98 on
+  clean graphs.
+- D16 holds: voteC −0.92 [−1.89, +0.06] vs Metattack.
+- Edge-drop vote − voteC: −0.10 clean, +0.00 Metattack, +0.18 [+0.00, +0.36] D16.
+- With 6 graphs this shows direction only. A second round (9 more graphs at 5%, the same 6 graphs at 10%) and a
+  degree-scaled edge-drop are running.
+
+## 8. Limits
+
+- **Scope.** Cora and Citeseer at a 20% budget, plus a first WikiCS round at 5% (6 graphs); Metattack-family
+  poisoning with a linear surrogate.
 - **These are read-only checks, not pre-registered tests.**
   - The thresholds τ and c were calibrated with the test labels of 3 graphs per dataset and are reported on the other
     12.

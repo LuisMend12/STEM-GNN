@@ -1,0 +1,27 @@
+WikiCS first round (6 graphs, 5% budget, Metattack + D16). Codex fact-checked 2026-12-29. Source: scratch_checks/wikics_report.txt
+
+WikiCS first round: 6 graphs (3 splits x 2 attack seeds), budget 0.05, TRUE test labels.
+  arm            clean    meta    vatk   worst (kind)
+  plain          80.31   70.48   73.94    70.48 (meta)
+  mlp            70.90   70.89   70.89    70.89 (meta)
+  strg_ens       78.23   77.09   75.77    75.77 (vatk)
+  joint_ens      80.96   78.04   76.77    76.77 (vatk)
+  vote           78.98   76.44   76.36    76.36 (vatk)
+  voteC          79.33   77.78   76.87    76.87 (vatk)
+  vote_drop05    79.23   77.79   77.05    77.05 (vatk)
+  paired differences (6 graphs):
+    clean voteC       - plain     -0.98 [-1.41, -0.54] p=0.0022 wins 0/6
+    meta  voteC       - plain     +7.31 [+5.62, +8.99] p=0.0001 wins 6/6
+    vatk  voteC       - plain     +2.92 [+1.17, +4.67] p=0.0078 wins 6/6
+    clean voteC       - mlp       +8.43 [+8.04, +8.83] p=0.0000 wins 6/6
+    meta  voteC       - mlp       +6.90 [+6.29, +7.50] p=0.0000 wins 6/6
+    vatk  voteC       - mlp       +5.98 [+4.93, +7.03] p=0.0000 wins 6/6
+    clean voteC       - strg_ens  +1.10 [+0.72, +1.48] p=0.0007 wins 6/6
+    meta  voteC       - strg_ens  +0.69 [-0.44, +1.82] p=0.1780 wins 6/6
+    vatk  voteC       - strg_ens  +1.10 [+0.66, +1.54] p=0.0014 wins 6/6
+    clean vote_drop05 - voteC     -0.10 [-0.26, +0.05] p=0.1500 wins 2/6
+    meta  vote_drop05 - voteC     +0.00 [-0.59, +0.59] p=0.9906 wins 4/6
+    vatk  vote_drop05 - voteC     +0.18 [+0.00, +0.36] p=0.0483 wins 5/6
+  D16 READING (WikiCS): HOLDS  [voteC vatk - meta -0.92 [-1.89, +0.06] p=0.0601 wins 1/6; vatk 76.87 vs mlp 70.89]
+  plain meta - clean -9.83 [-11.09, -8.58] p=0.0000 wins 0/6
+  settings: {'wikics_s0_a0': {'hidden': 128, 'lr': 0.010389492358321983, 'wd': 0.0010876249705857714, 'dropout': 0.7591091698271458}, 'wikics_s0_a1': {'hidden': 128, 'lr': 0.010389492358321983, 'wd': 0.0010876249705857714, 'dropout': 0.7591091698271458}, 'wikics_s1_a0': {'hidden': 64, 'lr': 0.0018316235716231875, 'wd': 2.0220504829127994e-06, 'dropout': 0.6842442753157175}, 'wikics_s1_a1': {'hidden': 64, 'lr': 0.0018316235716231875, 'wd': 2.0220504829127994e-06, 'dropout': 0.6842442753157175}, 'wikics_s2_a0': {'hidden': 64, 'lr': 0.014025843857730617, 'wd': 7.487718322562678e-05, 'dropout': 0.7300110727994299}, 'wikics_s2_a1': {'hidden': 64, 'lr': 0.014025843857730617, 'wd': 7.487718322562678e-05, 'dropout': 0.7300110727994299}}

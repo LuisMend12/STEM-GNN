@@ -1845,3 +1845,54 @@ and the stronger number replaces it.
 Victims: scratch_checks/d20_check.py, 30 graphs x 11 kinds; edge-drop members as drop_check (keep 0.5), so D19's
 numbers are recomputed there too. CPU runs are not bit-reproducible (see the D19 results), so near-tied choices may
 differ slightly from earlier reports.
+
+### Results: D20 and D19s (2026-12-28, Codex fact-checked)
+- **D20, Cora: HIT.** voteQ7d fatk - vatk -2.25 [-2.81, -1.69], 1/15 wins. voteQ7 drops similarly (-2.27); voteC
+  (-0.14) and the edge-drop vote (-0.46) change less. **Citeseer: HOLDS** (+0.35 [-0.25, +0.95]).
+- voteQ7d - voteC under fatk (12 graphs): Cora +0.85 [+0.27, +1.43] (+2.90 under vatk); Citeseer -0.20 [-1.14, +0.74]
+  (+2.33 under vatk). Learner's prediction ("More than +1", Citeseer): WRONG.
+- Worst mean over the 10 attacks: voteQ7d still highest of the four votes (Cora 76.94, Citeseer 73.24; edge-drop vote
+  75.51 / 72.34; voteC 75.19 / 70.91).
+- Edge-drop vote's lead over voteC stays above zero under fatk: +0.37 [+0.08, +0.65] / +0.46 [+0.10, +0.82].
+- **D19s:** 32 subgraphs scored higher for the edge-drop vote than 8 (e32 - eatk +0.83 / +0.82); its lead over voteC
+  under e32 is +0.52 / +0.75, so the "D19 too weak" condition is not met.
+
+## WikiCS first round (written before the run, 2026-12-28)
+
+**Design (learner's choices).** GraphSAGE settings tuned on WikiCS validation; 6 graphs (splits 0-2 x attack seeds
+0-1, all evaluation graphs); 5% budget; Metattack and D16. Script `STEM-GNN/scripts/vgae_weighting/wikics_attack.py`
+(sha256 prefix 842d68fa0f1f7c36 before the selfcheck); victims `scratch_checks/wikics_check.py`.
+- **Tuning:** Optuna, 60 trials per split, plain GraphSAGE with uniform edge weights, the same search space, training
+  and sampler settings as tune_weights.py's plain arm, clean graph, validation accuracy only. Departures from Cora /
+  Citeseer, disclosed: the vote members there used the cosB study's settings (a text-weighted arm); WikiCS uses the
+  plain study, so no text-weighted model influences anything. Tuning uses the clean graph only (no injected fake edges).
+- **Attacks:** exact Metattack, linearised GCN surrogate as before; D16 exactly as vote_attack (R / W from the text MLP
+  vs the clean surrogate, stall inner labels). The text MLP uses WikiCS's 384-dim node features.
+- **Victims and arms:** plain, mlp, strg_ens, joint_ens, vote, voteC, vote_drop05; selection on validation as before;
+  the STRG pseudo-label grid stays KS = (20, 40, 80, 160, all) although WikiCS has about 5,800 test nodes per split.
+- **Readings (6 graphs):** headline 1 = voteC - plain under Metattack. D16: d = voteC(vatk) - voteC(meta); BROKEN if
+  voteC falls below the MLP under vatk; HIT if mean d < -2; HOLDS if mean d > -2 and lower end > -4; else MIXED.
+  With 6 graphs the intervals will be wide; this round shows direction, not a final answer.
+
+### Results: WikiCS first round (2026-12-29, Codex fact-checked; 6 graphs, direction only)
+- Metattack at 5% lowers plain GraphSAGE 9.83 points (80.31 -> 70.48), 0.41 below the text MLP (70.89).
+- **Headline 1 carries over:** voteC - plain +7.31 [+5.62, +8.99] under Metattack, +2.92 [+1.17, +4.67] under D16,
+  6/6 graphs each. Clean cost -0.98 [-1.41, -0.54].
+- **D16 reading: HOLDS.** voteC vatk - meta -0.92 [-1.89, +0.06], 1/6 wins; voteC 76.87 under D16, 5.98 above the MLP.
+- Edge-drop vote vs voteC: -0.10 clean, +0.00 meta, +0.18 [+0.00, +0.36] D16; worst mean 77.05 vs 76.87.
+- Plain scores higher under D16 (73.94) than under Metattack (70.48) here.
+
+## WikiCS second round and degree-scaled edge-drop (written before the run, 2026-12-29)
+
+**A. WikiCS at 10%.** `STEM-GNN/scripts/vgae_weighting/wikics2_attack.py` (sha256 prefix 41099c301141f77d) reuses
+wikics_attack.py unchanged and reruns Metattack and D16 at 10% on the round-1 graphs (splits 0-2 x seeds 0-1). Each
+10% run records whether its first 5% equals the round-1 run. Reading: vote_drop05 - voteC under D16 at 10%, 6 graphs.
+Learner's prediction: "More than +1". If edge-drop gains there, the budget explains round 1; if not, the denser graph.
+**C. More WikiCS graphs.** Seeds 2-4 on splits 0-2 at 5% (9 new graphs, 15 in total); round-1 readings repeated on 15.
+**B. Degree-scaled edge-drop** (`scratch_checks/deg_check.py` for Cora / Citeseer, 30 graphs x 9 kinds; also inside
+`scratch_checks/wikics2_check.py`). Same members as the edge-drop vote; at prediction each directed edge j -> i is
+kept with probability min(1, c / deg_in(i)), so each node keeps about c neighbours; mean over 30 subgraphs.
+vote_deg4 (c = 4, fixed) and vote_degV ((k, lam, c) on validation, c in {2, 4, 8}, tie -> 4). Compared with
+vote_drop05 and voteC. Structure only. Not adaptive: if it helps, a D19-style attack averaged over degree-scaled drops
+follows.
+All victims rescored with TRUE test labels; WikiCS round-1 graphs are recomputed (not bit-reproducible).

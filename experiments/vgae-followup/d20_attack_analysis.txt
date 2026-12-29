@@ -1,0 +1,67 @@
+D20 (fatk, aimed at the edge-drop + Qwen-7B vote) and D19s (e32, D19 with 32 subgraphs). Codex fact-checked 2026-12-28. Source: scratch_checks/d20_report.txt
+
+D20 (fatk: edge-drop + Qwen-7B aware) and D19s (e32: D19 with 32 subgraphs). TRUE test labels. 7B files {"citeseer": "c3e21b669fd8b1d8", "cora": "7ca62d55b542cd69"}
+
+# cora: 12 evaluation graphs
+  arm           clean   meta    sa1    sa2   rand   st80  stall   vatk   eatk   fatk    e32   worst (kind)
+  mlp           69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87    69.87 (meta)
+  mlpQ7         74.47  74.47  74.47  74.47  74.47  74.47  74.47  74.47  74.47  74.47  74.47    74.47 (meta)
+  voteC         80.11  79.34  79.43  78.90  79.24  76.88  77.74  76.29  75.19  76.09  75.86    75.19 (eatk)
+  vote_drop05   80.03  79.46  79.66  79.03  79.44  77.41  78.34  76.75  75.51  76.46  76.39    75.51 (eatk)
+  voteQ7        81.32  80.65  80.54  80.10  80.55  79.12  79.68  78.89  78.04  76.61  78.62    76.61 (fatk)
+  voteQ7d       81.15  80.68  80.61  80.35  80.49  79.54  80.05  79.19  78.20  76.94  78.78    76.94 (fatk)
+  paired differences (12 graphs):
+    vatk  voteQ7d     - voteC       +2.90 [+2.34, +3.46] p=0.0000 wins 12/12
+    eatk  voteQ7d     - voteC       +3.01 [+2.35, +3.68] p=0.0000 wins 12/12
+    fatk  voteQ7d     - voteC       +0.85 [+0.27, +1.43] p=0.0079 wins 9/12
+    e32   voteQ7d     - voteC       +2.92 [+2.48, +3.36] p=0.0000 wins 12/12
+    vatk  voteQ7d     - vote_drop05 +2.43 [+1.92, +2.95] p=0.0000 wins 12/12
+    eatk  voteQ7d     - vote_drop05 +2.69 [+1.92, +3.46] p=0.0000 wins 12/12
+    fatk  voteQ7d     - vote_drop05 +0.48 [-0.05, +1.01] p=0.0703 wins 9/12
+    e32   voteQ7d     - vote_drop05 +2.40 [+1.88, +2.91] p=0.0000 wins 12/12
+    vatk  voteQ7d     - voteQ7      +0.29 [+0.09, +0.50] p=0.0090 wins 10/12
+    eatk  voteQ7d     - voteQ7      +0.16 [-0.20, +0.52] p=0.3447 wins 8/12
+    fatk  voteQ7d     - voteQ7      +0.33 [+0.06, +0.60] p=0.0214 wins 8/12
+    e32   voteQ7d     - voteQ7      +0.16 [-0.03, +0.35] p=0.0834 wins 8/12
+    vatk  vote_drop05 - voteC       +0.47 [+0.09, +0.84] p=0.0188 wins 10/12
+    eatk  vote_drop05 - voteC       +0.33 [+0.09, +0.56] p=0.0101 wins 10/12
+    fatk  vote_drop05 - voteC       +0.37 [+0.08, +0.65] p=0.0158 wins 8/12
+    e32   vote_drop05 - voteC       +0.52 [+0.34, +0.70] p=0.0001 wins 12/12
+  D20 READING: HIT  [voteQ7d fatk - vatk -2.25 [-2.81, -1.69] p=0.0000 wins 1/15; fatk 76.95 vs mlpQ7 74.61; 15 graphs]
+    voteC fatk - vatk (15 graphs) -0.14 [-0.74, +0.47] p=0.6374 wins 7/15
+    vote_drop05 fatk - vatk (15 graphs) -0.46 [-1.08, +0.15] p=0.1298 wins 7/15
+    voteQ7 fatk - vatk (15 graphs) -2.27 [-2.70, -1.84] p=0.0000 wins 0/15
+  D19s: vote_drop05 e32 - eatk +0.83 [+0.42, +1.23] p=0.0006 wins 13/15 (15 graphs; HOLDS by the same rule); voteC e32 - eatk +0.86 [+0.35, +1.38] p=0.0028 wins 12/15
+  voteQ7d - voteC under fatk (12 graphs): +0.85 [+0.27, +1.43] p=0.0079 wins 9/12 -> 0 to +1
+
+# citeseer: 12 evaluation graphs
+  arm           clean   meta    sa1    sa2   rand   st80  stall   vatk   eatk   fatk    e32   worst (kind)
+  mlp           68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65    68.65 (meta)
+  mlpQ7         70.73  70.73  70.73  70.73  70.73  70.73  70.73  70.73  70.73  70.73  70.73    70.73 (meta)
+  voteC         76.09  75.64  75.20  75.24  74.62  73.94  72.65  70.91  72.27  73.65  73.40    70.91 (vatk)
+  vote_drop05   76.37  75.91  75.73  75.52  75.11  74.61  73.78  72.34  73.20  74.11  74.15    72.34 (vatk)
+  voteQ7        76.11  75.68  75.38  75.56  74.58  74.62  73.64  72.68  73.09  73.04  73.97    72.68 (vatk)
+  voteQ7d       76.07  75.65  75.48  75.57  74.96  74.77  74.20  73.24  73.64  73.44  74.53    73.24 (vatk)
+  paired differences (12 graphs):
+    vatk  voteQ7d     - voteC       +2.33 [+1.14, +3.53] p=0.0013 wins 11/12
+    eatk  voteQ7d     - voteC       +1.37 [+0.41, +2.34] p=0.0096 wins 8/12
+    fatk  voteQ7d     - voteC       -0.20 [-1.14, +0.74] p=0.6414 wins 6/12
+    e32   voteQ7d     - voteC       +1.13 [+0.19, +2.07] p=0.0231 wins 8/12
+    vatk  voteQ7d     - vote_drop05 +0.90 [-0.21, +2.00] p=0.1010 wins 7/12
+    eatk  voteQ7d     - vote_drop05 +0.44 [-0.46, +1.34] p=0.3021 wins 8/12
+    fatk  voteQ7d     - vote_drop05 -0.67 [-1.49, +0.15] p=0.1013 wins 4/12
+    e32   voteQ7d     - vote_drop05 +0.38 [-0.46, +1.23] p=0.3392 wins 8/12
+    vatk  voteQ7d     - voteQ7      +0.56 [+0.23, +0.89] p=0.0035 wins 11/12
+    eatk  voteQ7d     - voteQ7      +0.55 [+0.10, +0.99] p=0.0206 wins 10/12
+    fatk  voteQ7d     - voteQ7      +0.40 [-0.13, +0.93] p=0.1226 wins 8/12
+    e32   voteQ7d     - voteQ7      +0.56 [+0.28, +0.84] p=0.0012 wins 12/12
+    vatk  vote_drop05 - voteC       +1.44 [+0.72, +2.15] p=0.0011 wins 11/12
+    eatk  vote_drop05 - voteC       +0.93 [+0.54, +1.31] p=0.0002 wins 11/12
+    fatk  vote_drop05 - voteC       +0.46 [+0.10, +0.82] p=0.0171 wins 9/12
+    e32   vote_drop05 - voteC       +0.75 [+0.49, +1.00] p=0.0000 wins 12/12
+  D20 READING: HOLDS  [voteQ7d fatk - vatk +0.35 [-0.25, +0.95] p=0.2315 wins 8/15; fatk 73.46 vs mlpQ7 70.55; 15 graphs]
+    voteC fatk - vatk (15 graphs) +2.70 [+2.22, +3.18] p=0.0000 wins 15/15
+    vote_drop05 fatk - vatk (15 graphs) +1.52 [+1.03, +2.01] p=0.0000 wins 14/15
+    voteQ7 fatk - vatk (15 graphs) +0.47 [-0.08, +1.01] p=0.0862 wins 10/15
+  D19s: vote_drop05 e32 - eatk +0.82 [+0.21, +1.42] p=0.0121 wins 13/15 (15 graphs; HOLDS by the same rule); voteC e32 - eatk +1.05 [+0.70, +1.40] p=0.0000 wins 14/15
+  voteQ7d - voteC under fatk (12 graphs): -0.20 [-1.14, +0.74] p=0.6414 wins 6/12 -> Below 0 -> WRONG  [learner's prediction: More than +1]
