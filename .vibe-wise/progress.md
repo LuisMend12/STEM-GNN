@@ -926,3 +926,58 @@ wikics_attack.py (tuning on validation with the plain arm, exact Metattack + D16
 ## ✦ Result: WikiCS first round — voteC's Metattack gain carries over, D16 HOLDS (2026-12-29)
 6 graphs, 5%: voteC − plain +7.31 (meta), +2.92 (D16); D16 reading HOLDS (−0.92); clean cost −0.98; edge-drop ≈ voteC (+0.18 under D16). Codex fact-checked.
 ---
+
+## ✦ Decision + status: WikiCS 10% (A), degree-scaled edge-drop (B), 15 WikiCS graphs (C), write-up + commit (D) (2026-12-29)
+Prediction (learner, before results): A, WikiCS vote_drop05 − voteC under D16 at 10% → "More than +1". Jobs: w2_atk 36408994, w2 checks 36408995/96, w2_rep 36408997, deg_chk 36408998, deg_rep 36408999. Codex review: no findings. Advisor update §7 (D20, WikiCS round 1) Codex fact-checked, fixes applied; committed and pushed as edab9aa.
+---
+
+## ✦ Result: degree-scaled edge-drop does not help on Cora / Citeseer (2026-12-29)
+≈ voteC, below uniform edge-drop under every attack aimed at STRG / the vote (Citeseer vatk −1.48). Likely reason: at c = 4 most low-degree nodes keep all edges, so almost nothing is dropped where one fake edge matters most. Codex fact-checked.
+---
+
+## ✦ Decision: Qwen2.5-32B text features (29 Dec 2026)
+Learner asked whether Qwen 30B had been tried (it had not; largest was 14B, which did not beat 7B: Citeseer -0.16 [-1.50, +1.19]).
+Chose to run Qwen2.5-32B (same family, bfloat16, split over 2 A100s with device_map="auto" via new wrapper
+qwen_features_big.py; originals unchanged). Check: scratch_checks/qwen32_check.py, same 240 tasks as the 14B check.
+Prediction: "it should be better" -> scored as Citeseer mlpQ32 - mlpQ7 > 0 on the mean (interval reported too).
+Codex review: LOW (1.5B arms missing from report) fixed; MEDIUM (extra device_map meta key) kept on purpose.
+Jobs: q32_feat 36420544, q32_chk 36420545, q32_rep 36420546.
+
+---
+
+## ✦ Decision: evaluate the current approach on more metrics (29 Dec 2026)
+Learner: "we dont only care about this metric" -> chose all four: macro-F1 + worst-node accuracy, the STEM-GNN paper
+tests (inference-time edge deletion and feature masking on test nodes at .4/.5/.6, degree and homophily shift),
+the clean-cost guardrail (mean >= -1, lower end > -2), and calibration (ECE, NLL).
+Prediction: Cora worst-node accuracy (correct under all 10 attacks), voteC - plain: "More than +10".
+Scripts: scratch_checks/metrics_check.py (saved predictions; job 36421268) and paper_eval_check.py (retrains members;
+180 tasks = 6 protocols x 30 graphs; jobs 36421422 / report 36421423). Vote probability = that of the member whose
+label it outputs. Codex: metrics_check HIGH (path) rejected - the path exists on the cluster; paper_eval_check LOW
+(task range) not needed with a fixed array.
+
+---
+
+## ✦ Result: macro-F1, worst-node accuracy, clean guardrail (29 Dec 2026)
+Saved: experiments/vgae-followup/more_metrics_analysis.txt (+ _raw). Worst-node voteC - plain: Cora +37.69
+[+34.32, +41.06], Citeseer +33.39; learner's prediction (> +10) RIGHT. voteQ7d best vote on worst-node (67.97 / 61.96)
+but text MLPs higher (69.87-74.47 / 68.65-70.73) since they never change. Guardrail: Cora voteC -1.64 and edge-drop
+vote -1.71 FAIL; voteQ7 / voteQ7d PASS on both datasets; all graph arms PASS on Citeseer. Codex fact-check fixes applied.
+
+---
+
+## ✦ Result: paper tests + calibration (29 Dec 2026)
+Saved: experiments/vgae-followup/paper_tests_calibration_analysis.txt (+ _raw). Edge deletion 0.5: Citeseer every vote
+ahead (+2.7 to +3.1), Cora voteQ7d +1.22. Masking: Cora voteC / edge-drop vote -0.9 behind, others no clear difference.
+Degree shift: no clear difference. Homophily shift: Cora every vote behind (-2.7 to -3.9), Citeseer no clear difference.
+Calibration: votes far lower NLL under Metattack; Citeseer voteC better ECE/NLL everywhere; edge-drop votes have higher
+ECE than voteC in all 8 cells. Codex fact-check: 3 fixes applied, 1 rejected (vote_drop05 masking claim).
+
+---
+
+## ✦ Note: WikiCS round 2 — 10% attacks hit the 12 h limit (2026-12-29)
+- Metattack 10% tasks 0–5 timed out at 19,600–19,800 of ~21,560 flips; checkpoints kept.
+- D16 10% tasks 6–11 project to ~13–14 h, so they will time out too.
+- Resubmitted: 0–5 resume (36442134, 4 h); 6–11 resume after each ends (36442135–40); check 36442141 and report 36442142 re-chained. Old 36408996/7 cancelled. Watcher bgongqq3a.
+- Lesson: the 12 h limit was set from the 5% runtime; doubling the budget more than doubled the time.
+
+---

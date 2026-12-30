@@ -1,0 +1,44 @@
+Current approach under the STEM-GNN paper's tests, plus calibration (29 Dec 2026). Source: paper_tests_calibration_raw.txt
+(scratch_checks/paper_eval_check.py; members retrained, 180 tasks). TRUE test labels; 12 non-seed-0 graphs per dataset.
+Paired differences are arm - plain, 95% t interval. "Ahead/behind" = interval excludes 0; otherwise "no clear difference".
+For ECE and NLL lower is better (a negative difference is an improvement); "wins" in the raw file counts positive differences.
+Sanity: retrained voteC matches the saved voteC accuracy under meta/vatk/fatk (mean |diff| 0.05 Cora / 0.01 Citeseer points).
+
+1. Inference-time edge deletion on test nodes (p = 0.5)
+   Cora:     voteQ7d +1.22 [+0.39, +2.04] ahead; voteC -0.27 and edge-drop vote -0.15, no clear difference.
+   Citeseer: every vote ahead: voteC +2.82 [+1.34, +4.29], edge-drop vote +3.09, voteQ7d +2.73.
+   Plain loses 3.4 points from clean on both datasets (81.74 -> 78.39, 75.47 -> 72.08); the votes lose less.
+
+2. Feature masking of test rows (alpha = 0.5)
+   Cora:     voteC -0.95 [-1.71, -0.19] and edge-drop vote -0.92 behind; voteQ7d +0.36, no clear difference.
+   Citeseer: no clear difference for any vote (+0.60 to +0.78).
+   The text-only MLPs drop most under masking (Cora mlp 69.87 -> 63.31, mlpQ7 74.47 -> 73.26), while the votes lose
+   less than plain on Cora (0.05-0.34 vs 1.02 points) and about as much on Citeseer (0.73-0.90 vs 0.78).
+
+3. Degree shift (OOD-worst): no clear difference for any vote on either dataset (Cora -0.04 to +0.70, Citeseer -0.47
+   to +0.44).
+
+4. Homophily shift (OOD-worst, buckets by neighbour feature cosine)
+   Cora:     every vote BEHIND: voteC -3.86 [-6.50, -1.22], edge-drop vote -3.76, voteQ7d -2.69 [-5.37, -0.01].
+   Citeseer: no clear difference (+0.07 to +0.48).
+   Likely reason (not tested): on Cora the text MLPs are weak in the OOD homophily bucket (mlp 67.65, mlpQ7 71.53 vs
+   plain 83.17), so their pseudo-labels and votes there are worse. joint_ens, which also trains on true labels, is
+   level with plain there (83.78 vs 83.17).
+
+5. Calibration (ECE x100 / NLL; clean, Metattack, D16, D20)
+   Under Metattack every vote's NLL is far lower than plain's (Cora -1.09 to -1.12 nats, Citeseer -0.63 to -0.77):
+   plain's NLL is much higher there (Cora 1.802, Citeseer 1.596).
+   Citeseer: voteC beats plain on ECE and NLL in all four conditions (clean ECE 17.79 vs 32.53); plain is badly
+   calibrated even on clean data.
+   Cora: plain is already well calibrated on clean data (ECE 8.71). voteC is no different; the edge-drop vote and
+   voteQ7d are worse on clean ECE (+4.83 / +5.03), but voteQ7d has lower NLL under D16 and D20 (-0.10 / -0.11 nats).
+   The two votes built on edge-drop members (vote_drop05, voteQ7d) have higher ECE than voteC in all 8 condition x
+   dataset cells; averaging over random subgraphs is a likely cause (not tested). Over- vs under-confidence was not measured.
+   The text-only MLPs are the worst calibrated on Cora (ECE 31.01 / 21.53).
+
+Overall: on the paper's tests the votes are never far behind plain except Cora homophily shift (about -3 to -4), and
+they are ahead under edge deletion on Citeseer (and voteQ7d on Cora). Their calibration is much better than plain's
+under Metattack and on Citeseer, but edge-drop averaging worsens ECE. Weak spot to report: Cora homophily shift.
+
+Codex fact-check (29 Dec): NLL range, masking-loss wording and 'confidently wrong' fixed. Rejected: its claim that
+Citeseer vote_drop05 rises under masking (76.37 -> 75.47 is a 0.90 drop).

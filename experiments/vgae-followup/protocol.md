@@ -1896,3 +1896,10 @@ vote_deg4 (c = 4, fixed) and vote_degV ((k, lam, c) on validation, c in {2, 4, 8
 vote_drop05 and voteC. Structure only. Not adaptive: if it helps, a D19-style attack averaged over degree-scaled drops
 follows.
 All victims rescored with TRUE test labels; WikiCS round-1 graphs are recomputed (not bit-reproducible).
+
+### Results: degree-scaled edge-drop on Cora / Citeseer (2026-12-29, Codex fact-checked)
+- Against the uniform edge-drop vote, both degree-scaled variants have negative paired differences with intervals
+  below zero under st80, stall, vatk and eatk on both datasets; largest on Citeseer vatk (-1.48 deg4, -1.30 degV).
+- vote_deg4 - voteC: every interval under st80 / stall / vatk / eatk crosses zero on both datasets.
+- Worst means: Cora deg4 75.12, degV 75.20 (voteC 75.19, uniform drop 75.50); Citeseer 70.86 / 71.04 (70.91 / 72.34).
+- No adaptive attack follows (the variant did not help). WikiCS results come with the second-round report.

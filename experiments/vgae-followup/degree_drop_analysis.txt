@@ -1,0 +1,77 @@
+B: degree-scaled edge-drop (keep min(1, c/deg_in)), Cora + Citeseer, Codex fact-checked 2026-12-29. Source: scratch_checks/deg_report.txt
+
+B: degree-scaled edge-drop at prediction (keep min(1, c / deg_in)). TRUE test labels; 12 non-seed-0 graphs. Not adaptive to the degree-scaled drop (eatk = D19 averages over uniform keep-0.5 drops).
+
+# cora: 12 evaluation graphs
+  arm           clean   meta    sa1    sa2   rand   st80  stall   vatk   eatk   worst (kind)
+  mlp           69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87  69.87    69.87 (meta)
+  voteC         80.11  79.34  79.43  78.90  79.24  76.88  77.74  76.29  75.19    75.19 (eatk)
+  vote_drop05   80.04  79.45  79.63  79.03  79.46  77.43  78.32  76.75  75.50    75.50 (eatk)
+  vote_deg4     80.07  79.40  79.29  78.72  79.36  76.83  77.76  76.17  75.12    75.12 (eatk)
+  vote_degV     80.12  79.40  79.38  78.76  79.22  76.89  77.69  76.21  75.20    75.20 (eatk)
+  paired differences (12 graphs):
+    clean  vote_deg4  - vote_drop05 +0.04 [-0.18, +0.25] p=0.7138 wins 5/12
+    meta   vote_deg4  - vote_drop05 -0.05 [-0.35, +0.24] p=0.7049 wins 7/12
+    sa1    vote_deg4  - vote_drop05 -0.35 [-0.86, +0.16] p=0.1620 wins 4/12
+    sa2    vote_deg4  - vote_drop05 -0.31 [-0.55, -0.06] p=0.0199 wins 2/12
+    rand   vote_deg4  - vote_drop05 -0.10 [-0.39, +0.18] p=0.4301 wins 5/12
+    st80   vote_deg4  - vote_drop05 -0.59 [-0.92, -0.26] p=0.0022 wins 1/12
+    stall  vote_deg4  - vote_drop05 -0.56 [-0.85, -0.27] p=0.0013 wins 2/12
+    vatk   vote_deg4  - vote_drop05 -0.58 [-0.90, -0.26] p=0.0020 wins 0/12
+    eatk   vote_deg4  - vote_drop05 -0.37 [-0.60, -0.15] p=0.0040 wins 2/12
+    clean  vote_degV  - vote_drop05 +0.08 [-0.15, +0.31] p=0.4504 wins 7/12
+    meta   vote_degV  - vote_drop05 -0.05 [-0.36, +0.26] p=0.7167 wins 6/12
+    sa1    vote_degV  - vote_drop05 -0.25 [-0.59, +0.09] p=0.1295 wins 4/12
+    sa2    vote_degV  - vote_drop05 -0.26 [-0.53, +0.00] p=0.0528 wins 3/12
+    rand   vote_degV  - vote_drop05 -0.24 [-0.66, +0.18] p=0.2362 wins 5/12
+    st80   vote_degV  - vote_drop05 -0.54 [-0.88, -0.19] p=0.0057 wins 1/12
+    stall  vote_degV  - vote_drop05 -0.63 [-0.91, -0.36] p=0.0004 wins 2/12
+    vatk   vote_degV  - vote_drop05 -0.54 [-0.82, -0.25] p=0.0017 wins 2/12
+    eatk   vote_degV  - vote_drop05 -0.29 [-0.52, -0.07] p=0.0144 wins 2/12
+    clean  vote_deg4  - voteC       -0.03 [-0.18, +0.12] p=0.6432 wins 4/12
+    meta   vote_deg4  - voteC       +0.06 [-0.09, +0.21] p=0.3834 wins 6/12
+    sa1    vote_deg4  - voteC       -0.15 [-0.45, +0.16] p=0.3189 wins 6/12
+    sa2    vote_deg4  - voteC       -0.19 [-0.38, +0.01] p=0.0625 wins 3/12
+    rand   vote_deg4  - voteC       +0.12 [-0.17, +0.41] p=0.3793 wins 6/12
+    st80   vote_deg4  - voteC       -0.05 [-0.17, +0.07] p=0.3860 wins 6/12
+    stall  vote_deg4  - voteC       +0.02 [-0.11, +0.15] p=0.7455 wins 7/12
+    vatk   vote_deg4  - voteC       -0.12 [-0.39, +0.15] p=0.3589 wins 4/12
+    eatk   vote_deg4  - voteC       -0.06 [-0.14, +0.02] p=0.1238 wins 3/12
+  degV c chosen: 2: 43, 4: 93, 8: 80
+
+# citeseer: 12 evaluation graphs
+  arm           clean   meta    sa1    sa2   rand   st80  stall   vatk   eatk   worst (kind)
+  mlp           68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65  68.65    68.65 (meta)
+  voteC         76.09  75.64  75.20  75.24  74.62  73.94  72.65  70.91  72.27    70.91 (vatk)
+  vote_drop05   76.37  75.93  75.73  75.52  75.11  74.60  73.64  72.34  73.20    72.34 (vatk)
+  vote_deg4     76.00  75.61  75.22  75.33  74.65  73.89  72.47  70.86  72.20    70.86 (vatk)
+  vote_degV     75.98  75.64  75.24  75.26  74.69  73.98  72.49  71.04  72.31    71.04 (vatk)
+  paired differences (12 graphs):
+    clean  vote_deg4  - vote_drop05 -0.37 [-0.60, -0.14] p=0.0049 wins 2/12
+    meta   vote_deg4  - vote_drop05 -0.31 [-0.81, +0.18] p=0.1932 wins 2/12
+    sa1    vote_deg4  - vote_drop05 -0.51 [-0.79, -0.23] p=0.0023 wins 1/12
+    sa2    vote_deg4  - vote_drop05 -0.19 [-0.58, +0.21] p=0.3158 wins 2/12
+    rand   vote_deg4  - vote_drop05 -0.46 [-0.82, -0.11] p=0.0149 wins 2/12
+    st80   vote_deg4  - vote_drop05 -0.71 [-1.31, -0.12] p=0.0225 wins 2/12
+    stall  vote_deg4  - vote_drop05 -1.18 [-1.75, -0.60] p=0.0009 wins 1/12
+    vatk   vote_deg4  - vote_drop05 -1.48 [-2.20, -0.77] p=0.0008 wins 1/12
+    eatk   vote_deg4  - vote_drop05 -0.99 [-1.41, -0.57] p=0.0003 wins 1/12
+    clean  vote_degV  - vote_drop05 -0.39 [-0.60, -0.18] p=0.0018 wins 1/12
+    meta   vote_degV  - vote_drop05 -0.29 [-0.79, +0.21] p=0.2324 wins 4/12
+    sa1    vote_degV  - vote_drop05 -0.49 [-0.76, -0.22] p=0.0020 wins 2/12
+    sa2    vote_degV  - vote_drop05 -0.26 [-0.65, +0.12] p=0.1630 wins 2/12
+    rand   vote_degV  - vote_drop05 -0.43 [-0.79, -0.06] p=0.0278 wins 3/12
+    st80   vote_degV  - vote_drop05 -0.63 [-1.11, -0.14] p=0.0163 wins 2/12
+    stall  vote_degV  - vote_drop05 -1.15 [-1.72, -0.58] p=0.0010 wins 1/12
+    vatk   vote_degV  - vote_drop05 -1.30 [-1.95, -0.65] p=0.0011 wins 1/12
+    eatk   vote_degV  - vote_drop05 -0.88 [-1.28, -0.49] p=0.0004 wins 1/12
+    clean  vote_deg4  - voteC       -0.09 [-0.28, +0.10] p=0.3186 wins 1/12
+    meta   vote_deg4  - voteC       -0.02 [-0.12, +0.08] p=0.6281 wins 5/12
+    sa1    vote_deg4  - voteC       +0.02 [-0.06, +0.10] p=0.6203 wins 3/12
+    sa2    vote_deg4  - voteC       +0.09 [-0.01, +0.19] p=0.0755 wins 6/12
+    rand   vote_deg4  - voteC       +0.03 [-0.12, +0.18] p=0.6802 wins 5/12
+    st80   vote_deg4  - voteC       -0.05 [-0.13, +0.04] p=0.2377 wins 3/12
+    stall  vote_deg4  - voteC       -0.19 [-0.52, +0.15] p=0.2492 wins 4/12
+    vatk   vote_deg4  - voteC       -0.05 [-0.17, +0.07] p=0.3541 wins 7/12
+    eatk   vote_deg4  - voteC       -0.06 [-0.22, +0.09] p=0.3661 wins 4/12
+  degV c chosen: 2: 66, 4: 110, 8: 40

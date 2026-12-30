@@ -1,0 +1,96 @@
+More metrics from saved predictions. TRUE test labels; 12 non-seed-0 graphs per dataset; 10 attacks: meta, sa1, sa2, rand, st80, stall, vatk, eatk, fatk, e32
+
+# cora: 12 evaluation graphs
+  arm          clean acc        worst acc  clean F1         worst F1 worst-node
+  plain            81.74    46.39 (sa1  )     79.89    45.21 (sa1  )      24.79
+  mlp              69.87    69.87 (meta )     67.76    67.76 (meta )      69.87
+  mlpQ7            74.47    74.47 (meta )     72.44    72.44 (meta )      74.47
+  strg_ens         79.06    74.79 (eatk )     76.43    72.10 (st80 )      60.87
+  joint_ens        81.71    76.12 (eatk )     79.81    73.39 (sa2  )      57.20
+  voteC            80.11    75.19 (eatk )     77.91    73.28 (eatk )      62.48
+  vote_drop05      80.03    75.51 (eatk )     77.85    73.60 (eatk )      63.90
+  voteQ7           81.32    76.61 (fatk )     79.21    74.66 (fatk )      66.94
+  voteQ7d          81.15    76.94 (fatk )     79.04    74.99 (fatk )      67.97
+  macro-F1 per kind:
+  arm           clean   meta    sa1    sa2   rand   st80  stall   vatk   eatk   fatk    e32
+  plain         79.89  45.72  45.21  61.98  77.77  73.83  73.70  73.10  73.64  74.75  74.10
+  mlp           67.76  67.76  67.76  67.76  67.76  67.76  67.76  67.76  67.76  67.76  67.76
+  mlpQ7         72.44  72.44  72.44  72.44  72.44  72.44  72.44  72.44  72.44  72.44  72.44
+  strg_ens      76.43  76.49  76.47  76.21  75.25  72.10  73.06  73.06  72.64  73.22  72.95
+  joint_ens     79.81  76.73  76.50  73.39  77.72  75.47  75.86  74.87  74.46  74.61  75.31
+  voteC         77.91  76.80  77.05  76.51  76.91  74.35  75.62  74.23  73.28  74.15  73.84
+  vote_drop05   77.85  76.88  77.33  76.49  77.10  74.90  76.20  74.72  73.60  74.57  74.39
+  voteQ7        79.21  78.25  78.14  77.73  78.30  76.90  77.53  76.82  75.98  74.66  76.52
+  voteQ7d       79.04  78.34  78.31  78.02  78.23  77.36  77.95  77.10  76.18  74.99  76.69
+  paired differences (12 graphs):
+    worst-node mlp         - plain +45.08 [+41.56, +48.60] p=0.0000 wins 12/12
+    worst-node mlpQ7       - plain +49.68 [+46.46, +52.90] p=0.0000 wins 12/12
+    worst-node strg_ens    - plain +36.07 [+32.07, +40.08] p=0.0000 wins 12/12
+    worst-node joint_ens   - plain +32.40 [+29.77, +35.04] p=0.0000 wins 12/12
+    worst-node voteC       - plain +37.69 [+34.32, +41.06] p=0.0000 wins 12/12
+    worst-node vote_drop05 - plain +39.10 [+35.77, +42.44] p=0.0000 wins 12/12
+    worst-node voteQ7      - plain +42.15 [+38.71, +45.58] p=0.0000 wins 12/12
+    worst-node voteQ7d     - plain +43.17 [+39.93, +46.42] p=0.0000 wins 12/12
+    worst-node vote_drop05 - voteC +1.41 [+0.97, +1.86] p=0.0000 wins 12/12
+    worst-node voteQ7      - voteC +4.46 [+3.64, +5.27] p=0.0000 wins 12/12
+    worst-node voteQ7d     - voteC +5.48 [+4.56, +6.41] p=0.0000 wins 12/12
+    worst-kind macro-F1 voteC       - plain: +28.93 [+25.76, +32.09] p=0.0000 wins 12/12
+    worst-kind macro-F1 vote_drop05 - plain: +29.27 [+26.00, +32.54] p=0.0000 wins 12/12
+    worst-kind macro-F1 voteQ7d     - plain: +31.01 [+27.72, +34.30] p=0.0000 wins 12/12
+  clean-cost guardrail (arm - plain, clean accuracy; PASS if mean >= -1 and lower end > -2):
+    mlp          -11.87 [-13.83, -9.91] p=0.0000 wins 0/12 -> FAIL
+    mlpQ7        -7.27 [-8.99, -5.55] p=0.0000 wins 0/12 -> FAIL
+    strg_ens     -2.68 [-3.62, -1.74] p=0.0001 wins 0/12 -> FAIL
+    joint_ens    -0.04 [-0.48, +0.41] p=0.8601 wins 6/12 -> PASS
+    voteC        -1.64 [-2.46, -0.82] p=0.0011 wins 0/12 -> FAIL
+    vote_drop05  -1.71 [-2.64, -0.78] p=0.0019 wins 1/12 -> FAIL
+    voteQ7       -0.42 [-1.07, +0.23] p=0.1853 wins 5/12 -> PASS
+    voteQ7d      -0.59 [-1.26, +0.08] p=0.0786 wins 3/12 -> PASS
+  Learner's prediction (Cora worst-node voteC - plain: More than +10): +37.69 [+34.32, +41.06] p=0.0000 wins 12/12 -> More than +10 -> RIGHT
+
+# citeseer: 12 evaluation graphs
+  arm          clean acc        worst acc  clean F1         worst F1 worst-node
+  plain            75.47    46.51 (meta )     68.89    40.37 (meta )      24.24
+  mlp              68.65    68.65 (meta )     63.72    63.72 (meta )      68.65
+  mlpQ7            70.73    70.73 (meta )     65.90    65.90 (meta )      70.73
+  strg_ens         75.89    70.88 (vatk )     69.42    65.05 (vatk )      57.30
+  joint_ens        76.12    71.03 (vatk )     69.95    65.20 (vatk )      53.75
+  voteC            76.09    70.91 (vatk )     69.78    65.15 (vatk )      57.63
+  vote_drop05      76.37    72.34 (vatk )     70.09    65.84 (vatk )      59.95
+  voteQ7           76.11    72.68 (vatk )     69.61    66.15 (vatk )      60.83
+  voteQ7d          76.07    73.24 (vatk )     69.69    66.50 (vatk )      61.96
+  macro-F1 per kind:
+  arm           clean   meta    sa1    sa2   rand   st80  stall   vatk   eatk   fatk    e32
+  plain         68.89  40.37  41.91  55.73  67.44  66.27  63.78  63.51  65.31  65.87  66.33
+  mlp           63.72  63.72  63.72  63.72  63.72  63.72  63.72  63.72  63.72  63.72  63.72
+  mlpQ7         65.90  65.90  65.90  65.90  65.90  65.90  65.90  65.90  65.90  65.90  65.90
+  strg_ens      69.42  68.70  68.69  68.83  67.70  67.16  65.66  65.05  65.84  66.62  67.04
+  joint_ens     69.95  69.57  68.99  66.64  68.08  67.76  65.95  65.20  66.21  66.96  67.26
+  voteC         69.78  69.46  68.99  69.48  68.03  67.73  65.98  65.15  66.07  66.90  67.37
+  vote_drop05   70.09  69.82  69.52  69.99  68.79  68.05  67.31  65.84  66.78  67.98  67.57
+  voteQ7        69.61  69.29  68.82  69.12  68.33  68.02  67.14  66.15  66.78  66.53  67.47
+  voteQ7d       69.69  69.52  68.80  69.40  68.68  68.11  67.88  66.50  67.26  67.58  67.66
+  paired differences (12 graphs):
+    worst-node mlp         - plain +44.41 [+41.02, +47.79] p=0.0000 wins 12/12
+    worst-node mlpQ7       - plain +46.49 [+42.51, +50.47] p=0.0000 wins 12/12
+    worst-node strg_ens    - plain +33.06 [+29.80, +36.33] p=0.0000 wins 12/12
+    worst-node joint_ens   - plain +29.51 [+26.57, +32.46] p=0.0000 wins 12/12
+    worst-node voteC       - plain +33.39 [+30.13, +36.64] p=0.0000 wins 12/12
+    worst-node vote_drop05 - plain +35.71 [+32.20, +39.23] p=0.0000 wins 12/12
+    worst-node voteQ7      - plain +36.59 [+32.14, +41.04] p=0.0000 wins 12/12
+    worst-node voteQ7d     - plain +37.72 [+33.77, +41.67] p=0.0000 wins 12/12
+    worst-node vote_drop05 - voteC +2.33 [+1.74, +2.92] p=0.0000 wins 12/12
+    worst-node voteQ7      - voteC +3.20 [+1.39, +5.02] p=0.0025 wins 10/12
+    worst-node voteQ7d     - voteC +4.34 [+2.75, +5.92] p=0.0001 wins 12/12
+    worst-kind macro-F1 voteC       - plain: +24.99 [+21.35, +28.62] p=0.0000 wins 12/12
+    worst-kind macro-F1 vote_drop05 - plain: +25.94 [+22.39, +29.48] p=0.0000 wins 12/12
+    worst-kind macro-F1 voteQ7d     - plain: +26.51 [+22.46, +30.57] p=0.0000 wins 12/12
+  clean-cost guardrail (arm - plain, clean accuracy; PASS if mean >= -1 and lower end > -2):
+    mlp          -6.83 [-7.85, -5.80] p=0.0000 wins 0/12 -> FAIL
+    mlpQ7        -4.74 [-5.88, -3.60] p=0.0000 wins 0/12 -> FAIL
+    strg_ens     +0.42 [-0.42, +1.25] p=0.2959 wins 8/12 -> PASS
+    joint_ens    +0.65 [+0.02, +1.28] p=0.0440 wins 9/12 -> PASS
+    voteC        +0.62 [-0.04, +1.28] p=0.0626 wins 9/12 -> PASS
+    vote_drop05  +0.90 [+0.21, +1.58] p=0.0153 wins 9/12 -> PASS
+    voteQ7       +0.64 [+0.11, +1.17] p=0.0221 wins 10/12 -> PASS
+    voteQ7d      +0.60 [+0.14, +1.06] p=0.0157 wins 10/12 -> PASS

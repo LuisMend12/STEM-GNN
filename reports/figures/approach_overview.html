@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Current approach at a glance</title>
+<meta name="claude:search" content="A one-page overview of a graph neural network defence against edge-poisoning attacks. It shows a diagram of how a text-only MLP, two GraphSAGE members and a vote rule combine, a bar chart of WikiCS accuracy under attack, and a scoreboard of adaptive attacks. Similar to a research poster or results summary figure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--ink:#f4f8fb;--soft:#b9c8d6;--sky:#8fd3ff;--pink:#ff5c8a;--line:#2a4a6a;--plain:#6f8aa3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:32px 20px 48px}
+h1{font-weight:300;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px}
+h2{font-weight:500;font-size:22px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch;color:var(--soft)}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+figure{margin:18px 0 0}
+svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px;max-width:80ch}
+.chart{display:grid;gap:22px;margin-top:18px}
+.grp h3{font-size:16px;font-weight:600;margin:0 0 8px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);align-items:center;gap:10px;margin:5px 0}
+.row span{font-size:14px;color:var(--soft)}
+.track{position:relative;height:26px}
+.bar{height:100%;border-radius:0 4px 4px 0;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:13px;font-weight:600;color:#0a2540}
+.ref{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.board{display:grid;gap:10px;margin-top:16px}
+.atk{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;padding:12px 14px;background:#0f2f50;border-radius:6px}
+.atk b{font-weight:600}
+.atk small{display:block;color:var(--soft);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;margin:2px 6px 2px 0}
+.hold{background:var(--sky);color:#0a2540}.hit{background:var(--pink);color:#0a2540}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:600px){.atk{grid-template-columns:1fr}.row{grid-template-columns:7em minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<section>
+<h1>Text gives the labels, the graph gives the context, a vote picks</h1>
+<p>Three predictors vote. Changing edges can't change the text-only MLP's input. Its labels then train two GraphSAGE members that use the graph: STRG learns from those labels alone, and the joint member also uses the true training labels. An attacker can still aim at the vote itself; the attacks below do exactly that.</p>
+<figure>
+<svg viewBox="0 0 1000 370" role="img" aria-label="Node text feeds a text-only MLP whose pseudo-labels train two GraphSAGE members on the graph; a vote over the MLP, STRG and the joint member gives the prediction.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5" color="#f4f8fb">
+<rect x="20" y="40" width="160" height="56" rx="6"/>
+<rect x="20" y="230" width="160" height="56" rx="6"/>
+<rect x="280" y="40" width="210" height="56" rx="6" stroke="#8fd3ff" stroke-width="2"/>
+<rect x="280" y="160" width="210" height="56" rx="6"/>
+<rect x="280" y="262" width="210" height="56" rx="6"/>
+<rect x="266" y="148" width="238" height="182" rx="8" stroke-dasharray="6 5" stroke="#b9c8d6"/>
+<rect x="600" y="150" width="190" height="80" rx="6" stroke="#ff5c8a" stroke-width="2.5"/>
+<rect x="850" y="165" width="130" height="50" rx="6"/>
+<path d="M180 68H276" marker-end="url(#a)"/>
+<path d="M180 252L276 192" marker-end="url(#a)"/>
+<path d="M180 262L276 288" marker-end="url(#a)"/>
+<path d="M385 96V156" marker-end="url(#a)"/>
+<path d="M490 68H695V146" marker-end="url(#a)"/>
+<path d="M490 188H596" marker-end="url(#a)"/>
+<path d="M490 290H695V234" marker-end="url(#a)"/>
+<path d="M790 190H846" marker-end="url(#a)"/>
+</g>
+<g fill="#f4f8fb" font-family="Hanken Grotesk,system-ui,sans-serif" text-anchor="middle">
+<text x="100" y="65" font-size="15" font-weight="600">Node text</text>
+<text x="100" y="84" font-size="12" fill="#b9c8d6">title + abstract</text>
+<text x="100" y="255" font-size="15" font-weight="600">Graph edges</text>
+<text x="100" y="274" font-size="12" fill="#b9c8d6">may be attacked</text>
+<text x="385" y="65" font-size="15" font-weight="600">Text-only MLP</text>
+<text x="385" y="84" font-size="12" fill="#b9c8d6">Qwen-7B features</text>
+<text x="385" y="185" font-size="15" font-weight="600">STRG</text>
+<text x="385" y="204" font-size="12" fill="#b9c8d6">GraphSAGE on pseudo-labels</text>
+<text x="385" y="287" font-size="15" font-weight="600">Joint member</text>
+<text x="385" y="306" font-size="12" fill="#b9c8d6">pseudo + λ · true labels</text>
+<text x="385" y="350" font-size="12" fill="#b9c8d6">edge-drop: average over 30 half-graphs</text>
+<text x="695" y="180" font-size="16" font-weight="600">Vote</text>
+<text x="695" y="200" font-size="12" fill="#b9c8d6">joint, if joint = MLP ≠ STRG</text>
+<text x="695" y="216" font-size="12" fill="#b9c8d6">otherwise STRG</text>
+<text x="915" y="195" font-size="14" font-weight="600">Prediction</text>
+<text x="392" y="132" font-size="12" fill="#8fd3ff" text-anchor="start">pseudo-labels</text>
+<text x="590" y="60" font-size="12" fill="#b9c8d6">text's vote</text>
+<text x="220" y="222" font-size="12" fill="#b9c8d6">edges</text>
+<text x="100" y="140" font-size="12" fill="#8fd3ff">text is model input only;</text>
+<text x="100" y="156" font-size="12" fill="#8fd3ff">no edge is weighted by text</text>
+</g>
+</svg>
+<figcaption>Each GraphSAGE member is an ensemble of 5 seeds; k and λ are chosen on validation. In the edge-drop version, every member's output is averaged over 30 random subgraphs, each keeping every edge with probability 0.5.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>On WikiCS (first round), the vote costs 1 point clean and saves about 3 to 7 under attack</h2>
+<p>Test accuracy (%), mean over 6 graphs (3 splits × 2 attack seeds), with 5% of edges attacked.</p>
+<div class="chart" id="chart"></div>
+<div class="legend"><span><i style="background:var(--plain)"></i>Plain GraphSAGE</span><span><i style="background:var(--sky)"></i>Vote (voteC)</span><span><i style="background:var(--pink)"></i>Vote with edge-drop</span><span><i style="border:2px dashed var(--soft);background:none"></i>Text-only MLP, 70.9</span></div>
+</section>
+
+<section>
+<h2>Attacks aimed at the defence itself: one clear hit so far</h2>
+<p>Each attack is designed against one part of the approach. The number is the defended model's accuracy change compared with D16 (for D16 itself, compared with plain Metattack). HOLDS: the loss is under 2 points and the 95% interval's lower end stays above −4. HIT: the loss is more than 2 points.</p>
+<div class="board" id="board"></div>
+<p class="note">Numbers from the Codex-checked analyses in experiments/vgae-followup/ (wikics_first_round, d18_citeseer, d19_edge_drop, d20_attack). WikiCS second round and Qwen-32B are still running.</p>
+</section>
+</main>
+<script>
+{
+const groups=[["Clean",80.31,79.33,79.23],["Metattack",70.48,77.78,77.79],["D16 (attacks the vote)",73.94,76.87,77.05]];
+const arms=[["Plain GraphSAGE","var(--plain)"],["Vote","var(--sky)"],["Vote + edge-drop","var(--pink)"]];
+const mlp=70.9;
+document.getElementById("chart").innerHTML=groups.map(g=>`<div class="grp"><h3>${g[0]}</h3>${arms.map((a,i)=>`<div class="row"><span>${a[0]}</span><div class="track"><div class="bar" style="width:${g[i+1]}%;background:${a[1]}">${g[i+1].toFixed(1)}</div><div class="ref" style="left:${mlp}%"></div></div></div>`).join("")}</div>`).join("");
+const atk=[
+["D16","attacks the vote rule",[["HOLDS","hold","WikiCS −0.92"]]],
+["D18","attacks the text-only MLP (Qwen)",[["HOLDS","hold","Citeseer −0.64"]]],
+["D19","attacks edge-drop (averages over random half-graphs)",[["HOLDS","hold","Cora −1.26"],["HOLDS","hold","Citeseer +0.88"]]],
+["D20","D18 and D19 together, with the 7B MLP",[["HIT","hit","Cora −2.25"],["HOLDS","hold","Citeseer +0.35"]]]];
+document.getElementById("board").innerHTML=atk.map(a=>`<div class="atk"><div><b>${a[0]}</b><small>${a[1]}</small></div><div>${a[2].map(r=>`<span class="tag ${r[1]}">${r[0]}</span>${r[2]}<br>`).join("")}</div></div>`).join("");
+}
+</script>
+</body>
+</html>

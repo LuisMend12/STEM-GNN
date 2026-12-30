@@ -1,0 +1,32 @@
+More metrics for the current approach (29 Dec 2026). Source: more_metrics_raw.txt (scratch_checks/metrics_check.py,
+saved test predictions, no retraining). TRUE test labels; 12 non-seed-0 graphs per dataset; worst-node = share of test
+nodes right under all 10 attacks (meta, sa1, sa2, rand, st80, stall, vatk, eatk, fatk, e32).
+
+1. Worst-node accuracy (higher is better)
+                 plain  voteC  vote_drop05  voteQ7d   mlp   mlpQ7
+   Cora          24.79  62.48     63.90      67.97   69.87  74.47
+   Citeseer      24.24  57.63     59.95      61.96   68.65  70.73
+   voteC - plain: Cora +37.69 [+34.32, +41.06], Citeseer +33.39 [+30.13, +36.64], 12/12 wins each.
+   Learner's prediction (Cora voteC - plain more than +10): RIGHT.
+   voteQ7d - voteC: Cora +5.48 [+4.56, +6.41], Citeseer +4.34 [+2.75, +5.92]; edge-drop vote - voteC +1.41 / +2.33.
+   Caveat: the text-only MLPs are highest, because they never change across attacks (worst-node equals their
+   clean accuracy). Every graph-using arm loses nodes to some attack; the votes keep 62-68% (Cora) / 58-62% (Citeseer).
+   Plain is low because Metattack-style attacks (meta / sa1) hit it hard (worst mean 46.4 / 46.5).
+
+2. Macro-F1 follows accuracy. Worst-kind macro-F1 minus plain: voteC +28.93 / +24.99, voteQ7d +31.01 / +26.51.
+   Worst-kind macro-F1: Cora voteQ7d 74.99 (fatk), voteC 73.28 (eatk), plain 45.21 (sa1); Citeseer 66.50 / 65.15 /
+   40.37 (all at vatk except plain at meta). Clean macro-F1 is about 2-7 points below clean accuracy for every arm
+   (class imbalance).
+
+3. Clean-cost guardrail (arm - plain on clean accuracy; PASS if mean >= -1 and lower end > -2)
+   Cora:     voteC -1.64 [-2.46, -0.82] FAIL; vote_drop05 -1.71 FAIL; voteQ7 -0.42 PASS; voteQ7d -0.59 [-1.26, +0.08] PASS;
+             joint_ens -0.04 PASS; strg_ens -2.68 FAIL; MLPs FAIL (-11.87 / -7.27).
+   Citeseer: every graph-using arm PASSES (voteC +0.62, voteQ7d +0.60 [+0.14, +1.06]); MLPs FAIL (-6.83 / -4.74).
+   So on Cora only the Qwen-7B votes keep clean accuracy within the guardrail; voteC and the edge-drop vote cost
+   about 1.6-1.7 points there.
+
+Overall: voteQ7d is the only vote that passes the clean guardrail on both datasets and has the highest worst-node,
+worst-kind accuracy and worst-kind macro-F1 among the votes. The text-only MLPs are more stable still but cost 5-12
+points clean. The 10 attacks are those built so far.
+
+Codex fact-check (29 Dec): fixed the F1-gap range and removed an ordering claim and an unsupported adaptivity note.
