@@ -1,0 +1,66 @@
+Step B: PRBCD evasion attack aimed at voteQ7d's GraphSAGE members (and at plain). TRUE test labels for scoring;
+attack labels = each model's own clean predictions. 12 non-seed-0 graphs per dataset.
+self-check max abs logit diff: 0.00e+00
+
+# cora: 12 evaluation graphs (rows: attack; columns: victim arm)
+  attack               plain       mlpQ7       voteC vote_drop05     voteQ7d
+  clean                81.74       74.47       80.13       80.02       81.13
+  plain_b05            76.67       74.47       77.45       78.00       79.47
+  vote_b05             76.62       74.47       76.06       76.52       77.71
+  vote_eot_b05         79.15       74.47       78.14       78.38       79.65
+  plain_b10            72.69       74.47       75.05       75.77       77.76
+  vote_b10             73.04       74.47       73.32       74.09       75.18
+  vote_eot_b10         77.80       74.47       77.34       77.74       78.90
+  b05: READING ABOVE TEXT  [voteQ7d(vote_eot) - mlpQ7 +5.18 [+3.93, +6.43] p=0.0000 wins 12/12]
+       voteQ7d(vote) - plain(plain attack) +1.04 [+0.22, +1.86] p=0.0175 wins 10/12
+       voteQ7d: vote_eot - vote +1.94 [+1.66, +2.22] p=0.0000 wins 12/12  (EOT helps the attacker if < 0)
+       voteQ7d drop from clean under vote -3.42 [-3.71, -3.12] p=0.0000 wins 0/12
+  b10: READING ABOVE TEXT  [voteQ7d(vote_eot) - mlpQ7 +4.43 [+3.31, +5.55] p=0.0000 wins 12/12]
+       voteQ7d(vote) - plain(plain attack) +2.49 [+1.29, +3.68] p=0.0008 wins 11/12
+       voteQ7d: vote_eot - vote +3.72 [+3.15, +4.30] p=0.0000 wins 12/12  (EOT helps the attacker if < 0)
+       voteQ7d drop from clean under vote -5.95 [-6.31, -5.59] p=0.0000 wins 0/12
+
+# citeseer: 12 evaluation graphs (rows: attack; columns: victim arm)
+  attack               plain       mlpQ7       voteC vote_drop05     voteQ7d
+  clean                75.47       70.75       76.07       76.35       76.13
+  plain_b05            74.67       70.75       75.24       75.69       75.47
+  vote_b05             74.72       70.75       75.23       75.59       75.33
+  vote_eot_b05         73.85       70.75       74.50       75.12       74.92
+  plain_b10            73.86       70.75       74.79       75.44       75.34
+  vote_b10             73.59       70.75       74.47       75.15       75.16
+  vote_eot_b10         72.21       70.75       73.10       73.91       73.64
+  b05: READING ABOVE TEXT  [voteQ7d(vote_eot) - mlpQ7 +4.17 [+3.32, +5.03] p=0.0000 wins 12/12]
+       voteQ7d(vote_eot) - plain(plain attack) +0.25 [-0.37, +0.87] p=0.3987 wins 7/12
+       voteQ7d: vote_eot - vote -0.41 [-0.59, -0.23] p=0.0004 wins 1/12  (EOT helps the attacker if < 0)
+       voteQ7d drop from clean under vote_eot -1.21 [-1.39, -1.02] p=0.0000 wins 0/12
+  b10: READING ABOVE TEXT  [voteQ7d(vote_eot) - mlpQ7 +2.89 [+2.16, +3.62] p=0.0000 wins 12/12]
+       voteQ7d(vote_eot) - plain(plain attack) -0.22 [-0.90, +0.47] p=0.4987 wins 4/12
+       voteQ7d: vote_eot - vote -1.52 [-2.16, -0.87] p=0.0003 wins 1/12  (EOT helps the attacker if < 0)
+       voteQ7d drop from clean under vote_eot -2.49 [-2.75, -2.22] p=0.0000 wins 0/12
+
+=== supplement: prbcd_worst.py (per-graph worst of the three attacks) ===
+PRBCD worst-of-3 attacks per graph (plain / vote / vote_eot), 12 non-seed-0 graphs per dataset
+
+# cora (12 graphs)
+  b05: worst-attack mean  plain 76.25  voteC 76.00  vote_drop05 76.50  voteQ7d 77.71  mlpQ7 74.47
+       attack that is worst for voteQ7d per graph: plain:0, vote:12, vote_eot:0
+       READING ABOVE TEXT: voteQ7d(worst) - mlpQ7 +3.24 [+1.97, +4.51] p=0.0002 wins 12/12
+       voteQ7d(worst) - plain(worst) +1.46 [+0.74, +2.18] p=0.0009 wins 11/12
+       voteQ7d(worst) - voteQ7d(clean) -3.42 [-3.71, -3.12] p=0.0000 wins 0/12
+  b10: worst-attack mean  plain 72.27  voteC 73.24  vote_drop05 73.96  voteQ7d 75.18  mlpQ7 74.47
+       attack that is worst for voteQ7d per graph: plain:0, vote:12, vote_eot:0
+       READING AT TEXT: voteQ7d(worst) - mlpQ7 +0.71 [-0.68, +2.09] p=0.2862 wins 6/12
+       voteQ7d(worst) - plain(worst) +2.91 [+1.98, +3.84] p=0.0000 wins 12/12
+       voteQ7d(worst) - voteQ7d(clean) -5.95 [-6.31, -5.59] p=0.0000 wins 0/12
+
+# citeseer (12 graphs)
+  b05: worst-attack mean  plain 73.85  voteC 74.47  vote_drop05 75.10  voteQ7d 74.90  mlpQ7 70.75
+       attack that is worst for voteQ7d per graph: plain:0, vote:2, vote_eot:10
+       READING ABOVE TEXT: voteQ7d(worst) - mlpQ7 +4.16 [+3.30, +5.01] p=0.0000 wins 12/12
+       voteQ7d(worst) - plain(worst) +1.05 [+0.40, +1.71] p=0.0046 wins 11/12
+       voteQ7d(worst) - voteQ7d(clean) -1.22 [-1.39, -1.05] p=0.0000 wins 0/12
+  b10: worst-attack mean  plain 72.12  voteC 73.00  vote_drop05 73.84  voteQ7d 73.61  mlpQ7 70.75
+       attack that is worst for voteQ7d per graph: plain:0, vote:1, vote_eot:11
+       READING ABOVE TEXT: voteQ7d(worst) - mlpQ7 +2.87 [+2.11, +3.62] p=0.0000 wins 12/12
+       voteQ7d(worst) - plain(worst) +1.49 [+0.79, +2.20] p=0.0007 wins 11/12
+       voteQ7d(worst) - voteQ7d(clean) -2.51 [-2.75, -2.27] p=0.0000 wins 0/12

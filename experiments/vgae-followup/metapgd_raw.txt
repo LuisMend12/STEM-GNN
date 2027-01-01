@@ -1,0 +1,72 @@
+Step B3: Meta-PGD POISONING (meta-gradients through unrolled training of the vote's members; members retrained).
+TRUE test labels for scoring only. 12 non-seed-0 graphs per dataset; per-graph worst of 3 kinds per arm.
+dense self-check max diff 3.8e-06; flips used / budget min 1.000
+
+# cora: 12 graphs. clean plain 81.74  mlpQ7 74.47  voteC 80.10  vote_drop05 80.02  voteQ7d 81.13
+  val acc, clean graph, unrolled surrogate vs real member: a 79.2/82.8  s 77.0/81.8  p 80.7/83.3
+  attack               plain       mlpQ7       voteC vote_drop05     voteQ7d   adds  train-touch
+  plain_b05            72.43       74.47       79.34       79.49       80.52   1.00  0.88
+  margin_b05           77.12       74.47       79.12       79.41       80.67   1.00  0.44
+  vrule_b05            76.92       74.47       78.92       79.24       80.34   1.00  0.49
+  plain_b10            65.51       74.47       78.84       79.08       80.47   1.00  0.82
+  margin_b10           75.06       74.47       78.86       78.98       80.29   1.00  0.45
+  vrule_b10            74.63       74.47       78.53       78.74       80.13   1.00  0.45
+  plain_b20            57.96       74.47       78.39       78.82       80.15   1.00  0.75
+  margin_b20           69.62       74.47       78.26       78.34       80.03   1.00  0.40
+  vrule_b20            70.55       74.47       78.07       78.55       79.84   1.00  0.44
+  b05: worst-kind mean  plain 72.24  mlpQ7 74.47  voteC 78.65  vote_drop05 78.92  voteQ7d 80.01
+       kind worst for voteQ7d per graph: plain_b05:4, margin_b05:3, vrule_b05:5
+       READING ABOVE TEXT: voteQ7d(worst) - mlpQ7 +5.54 [+4.38, +6.70] p=0.0000 wins 12/12
+       voteQ7d(worst) - plain(worst) +7.77 [+3.69, +11.85] p=0.0015 wins 10/12
+       voteQ7d(worst) - voteQ7d(clean) -1.11 [-1.52, -0.71] p=0.0001 wins 1/12
+       voteQ7d: poison(worst) - evasion(worst) -0.60 [-1.01, -0.18] p=0.0094 wins 2/12
+       plain: poison(worst) - evasion(worst) -7.93 [-11.06, -4.80] p=0.0002 wins 0/12
+  b10: worst-kind mean  plain 65.51  mlpQ7 74.47  voteC 78.18  vote_drop05 78.42  voteQ7d 79.86
+       kind worst for voteQ7d per graph: plain_b10:2, margin_b10:4, vrule_b10:6
+       READING ABOVE TEXT: voteQ7d(worst) - mlpQ7 +5.38 [+4.15, +6.62] p=0.0000 wins 12/12
+       PREDICTION (learner: between 0 and +2): observed mean is above +2
+       voteQ7d(worst) - plain(worst) +14.35 [+8.51, +20.19] p=0.0002 wins 12/12
+       voteQ7d(worst) - voteQ7d(clean) -1.27 [-1.75, -0.78] p=0.0001 wins 0/12
+       voteQ7d: poison(worst) - evasion(worst) -0.27 [-0.67, +0.13] p=0.1698 wins 4/12
+       plain: poison(worst) - evasion(worst) -13.51 [-18.21, -8.81] p=0.0001 wins 0/12
+  b20: worst-kind mean  plain 57.96  mlpQ7 74.47  voteC 77.70  vote_drop05 77.96  voteQ7d 79.62
+       kind worst for voteQ7d per graph: plain_b20:2, margin_b20:3, vrule_b20:7
+       READING ABOVE TEXT: voteQ7d(worst) - mlpQ7 +5.15 [+3.99, +6.30] p=0.0000 wins 12/12
+       voteQ7d(worst) - plain(worst) +21.66 [+15.04, +28.27] p=0.0000 wins 12/12
+       voteQ7d(worst) - voteQ7d(clean) -1.49 [-2.04, -0.94] p=0.0001 wins 0/12
+       voteQ7d: poison(worst) - evasion(worst) -0.01 [-0.65, +0.62] p=0.9672 wins 6/12
+       plain: poison(worst) - evasion(worst) -19.90 [-25.17, -14.64] p=0.0000 wins 0/12
+
+# citeseer: 12 graphs. clean plain 75.47  mlpQ7 70.75  voteC 76.07  vote_drop05 76.35  voteQ7d 76.13
+  val acc, clean graph, unrolled surrogate vs real member: a 74.1/77.6  s 74.3/76.9  p 71.9/76.2
+  attack               plain       mlpQ7       voteC vote_drop05     voteQ7d   adds  train-touch
+  plain_b05            71.15       70.75       75.92       76.23       75.98   1.00  0.92
+  margin_b05           74.15       70.75       74.79       75.41       75.27   1.00  0.14
+  vrule_b05            74.20       70.75       74.85       75.21       75.27   1.00  0.14
+  plain_b10            66.65       70.75       75.55       75.85       75.67   1.00  0.89
+  margin_b10           72.77       70.75       74.36       74.81       74.87   1.00  0.14
+  vrule_b10            73.36       70.75       74.46       74.81       74.48   1.00  0.14
+  plain_b20            58.95       70.75       75.09       75.67       75.53   1.00  0.83
+  margin_b20           70.78       70.75       73.12       73.67       74.34   1.00  0.13
+  vrule_b20            70.78       70.75       72.69       73.24       73.67   1.00  0.13
+  b05: worst-kind mean  plain 71.09  mlpQ7 70.75  voteC 74.44  vote_drop05 74.85  voteQ7d 75.05
+       kind worst for voteQ7d per graph: plain_b05:0, margin_b05:6, vrule_b05:6
+       READING ABOVE TEXT: voteQ7d(worst) - mlpQ7 +4.30 [+3.55, +5.05] p=0.0000 wins 12/12
+       voteQ7d(worst) - plain(worst) +3.96 [+2.84, +5.07] p=0.0000 wins 12/12
+       voteQ7d(worst) - voteQ7d(clean) -1.08 [-1.43, -0.74] p=0.0000 wins 1/12
+       voteQ7d: poison(worst) - evasion(worst) -0.16 [-0.48, +0.16] p=0.3013 wins 3/12
+       plain: poison(worst) - evasion(worst) -2.96 [-4.36, -1.57] p=0.0007 wins 1/12
+  b10: worst-kind mean  plain 66.64  mlpQ7 70.75  voteC 74.05  vote_drop05 74.44  voteQ7d 74.19
+       kind worst for voteQ7d per graph: plain_b10:0, margin_b10:3, vrule_b10:9
+       READING ABOVE TEXT: voteQ7d(worst) - mlpQ7 +3.45 [+2.87, +4.02] p=0.0000 wins 12/12
+       voteQ7d(worst) - plain(worst) +7.55 [+5.12, +9.98] p=0.0000 wins 12/12
+       voteQ7d(worst) - voteQ7d(clean) -1.93 [-2.58, -1.28] p=0.0000 wins 0/12
+       voteQ7d: poison(worst) - evasion(worst) -0.31 [-0.75, +0.14] p=0.1623 wins 4/12
+       plain: poison(worst) - evasion(worst) -6.50 [-9.13, -3.87] p=0.0002 wins 0/12
+  b20: worst-kind mean  plain 58.92  mlpQ7 70.75  voteC 72.51  vote_drop05 73.13  voteQ7d 73.65
+       kind worst for voteQ7d per graph: plain_b20:0, margin_b20:1, vrule_b20:11
+       READING ABOVE TEXT: voteQ7d(worst) - mlpQ7 +2.90 [+2.33, +3.48] p=0.0000 wins 12/12
+       voteQ7d(worst) - plain(worst) +14.73 [+10.55, +18.91] p=0.0000 wins 12/12
+       voteQ7d(worst) - voteQ7d(clean) -2.48 [-3.16, -1.80] p=0.0000 wins 0/12
+       voteQ7d: poison(worst) - evasion(worst) +0.23 [-0.27, +0.74] p=0.3286 wins 7/12
+       plain: poison(worst) - evasion(worst) -12.37 [-17.11, -7.63] p=0.0001 wins 0/12

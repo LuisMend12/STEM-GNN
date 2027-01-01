@@ -1,0 +1,53 @@
+Step B — end-to-end adaptive attack (PRBCD) on voteQ7d
+=====================================================
+Raw output: prbcd_raw.txt (prbcd_check.py --report + prbcd_worst.py supplement). 12 non-seed-0 graphs per dataset,
+paired t intervals (95%). Accuracies are on TRUE test labels.
+
+Threat model (what this is and is not)
+- EVASION: members are trained on the clean graph, then PRBCD flips edges at test time against a differentiable
+  surrogate (log of the mean softmax of the attacked models). Budgets set to 5% and 10% via ms.n_flips(graph, b).
+- Three attacks: "plain" (aimed at plain GraphSAGE), "vote" (aimed at the 10 GraphSAGE members inside voteQ7d:
+  5 joint_drop + 5 strgQ7_drop, full graph), "vote_eot" (same, averaged over 4 random keep-0.5 edge masks per step,
+  to match the members' edge-drop inference).
+- The text MLP (mlpQ7) does not read edges, so it is identical under every attack. No attack targets the vote rule
+  itself (it is non-differentiable); the attack only pushes the graph members.
+- NOT comparable to the earlier Metattack / D16 / D19 / D20 numbers: those are POISONING attacks (the models are
+  retrained on the attacked graph). Evasion PRBCD drops plain GraphSAGE far less (Cora 81.74 -> 72.27 at 10%)
+  than poisoning did (Cora sa1 46.39).
+
+Report-design caveat (found when reading the output)
+- The script's headline READING fixed the attack to vote_eot. On Cora the EOT attack was the WEAKER one
+  (voteQ7d: vote_eot - vote = +1.94 at 5%, +3.72 at 10%; vote was the worst attack on 12/12 Cora graphs at both
+  budgets). The supplement takes, per graph, the worst of the three attacks; the readings below use that.
+
+Results (voteQ7d, per-graph worst attack)
+                         Cora 5%   Cora 10%   Citeseer 5%   Citeseer 10%
+  voteQ7d worst          77.71     75.18      74.90         73.61
+  plain worst            76.25     72.27      73.85         72.12
+  mlpQ7 (no edges)       74.47     74.47      70.75         70.75
+  voteQ7d clean          81.13     81.13      76.13         76.13
+
+- voteQ7d - mlpQ7:   Cora 5% +3.24 [+1.97,+4.51] 12/12  ABOVE TEXT
+                     Cora 10% +0.71 [-0.68,+2.09] 6/12  AT TEXT
+                     Citeseer 5% +4.16 [+3.30,+5.01] 12/12  ABOVE TEXT
+                     Citeseer 10% +2.87 [+2.11,+3.62] 12/12  ABOVE TEXT
+- voteQ7d - plain (each under its own worst attack): Cora +1.46 / +2.91, Citeseer +1.05 / +1.49; all intervals
+  above 0 (11/12 or 12/12 wins).
+- Drop from clean: Cora -3.42 / -5.95, Citeseer -1.22 / -2.51 (all 0/12 wins).
+
+What this says
+1. Among the three PRBCD variants here, the per-graph worst attack against voteQ7d on Cora is the vote-member
+   attack at both budgets. At 10% it pulls voteQ7d down to the text-only model's level (AT TEXT, interval
+   crosses 0). The vote's graph advantage over text is not protected at that budget on Cora.
+2. The mean remains 0.71 points above mlpQ7; the paired interval crosses zero, so a small loss is not ruled out.
+3. On Citeseer voteQ7d stays clearly above text at both budgets. EOT was the stronger attack there (worst on
+   10-11/12 graphs), unlike Cora.
+4. voteQ7d still beats plain GraphSAGE under each one's worst attack on both datasets.
+
+Limits
+- Evasion only; a poisoning PRBCD (retraining the members on the attacked graph) was not run.
+- The vote rule is not in the surrogate; an attacker that models the agree/disagree switch (e.g. targets nodes where
+  joint and mlpQ7 agree) could do more.
+- Attack labels are the plain model's clean predictions for 'plain', and the clean voteQ7d predictions for both
+  vote attacks; true test labels are used for scoring only.
+- EOT used 4 masks per step; more masks might make EOT stronger on Cora.

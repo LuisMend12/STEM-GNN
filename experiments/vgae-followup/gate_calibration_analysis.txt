@@ -1,0 +1,39 @@
+Steps C (neighbour-disagreement gate) and D (temperature scaling), 31 Dec 2026. Source: gate_calibration_raw.txt
+(scratch_checks/gate_check.py, a wrapper around paper_eval_check: same members, protocols, seeds). TRUE test labels;
+tau and temperature chosen on TRUE validation labels only; 12 non-seed-0 graphs per dataset. Not adaptive: the attacks were
+not optimized against the gate (tau is selected on each task's validation data). Note: the raw file's ECE-difference column is printed x100 (units bug: ECE is scaled to points twice);
+divide the paired differences and intervals by 100.
+
+C. gateQ7d = joint_drop's prediction where neighbour disagreement of mlpQ7 labels exceeds tau, else voteQ7d.
+  Pre-set reading 1 (Cora homophily OOD-worst, gate - voteQ7d; closes if > +1 and lower end > 0): CLOSES.
+    +4.66 [+2.14, +7.17], 11/12 wins; 80.50 -> 85.16. For reference, plain was 83.17 there in the paper-tests run
+    (same members and seeds), so the gate moves the vote from about 2.7 below plain to about 2 above (cross-run, not a
+    paired test).
+  Pre-set reading 2 (COSTLY if any attacked mean < -1): NOT COSTLY by the rule, but D16 (vatk) on Cora costs
+    -0.83 [-1.31, -0.35], 0/12 wins: a modest negative mean with the interval below zero, consistent
+    with the anticipated tension, but short of the pre-set -1 cost threshold. Cora meta -0.10 (crosses 0); fatk +0.42
+    [+0.01, +0.82]. Citeseer attacked: +0.12 to +0.20, all cross 0.
+  Other Cora gains: clean +0.81 [+0.45, +1.18], mask 0.5 +0.41, degree ID +1.67 and OOD-low +1.58, homophily ID +2.39.
+  Citeseer: small, mostly crossing 0 (clean +0.42, homophily ID +0.61; homophily OOD-low -0.09).
+  The gate sends about 18-36% of Cora test nodes and 8-24% of Citeseer test nodes to joint_drop; tau varies widely
+  across graphs (0.2 to the 1.01 never-gate setting).
+
+D. Temperature scaling (accuracy unchanged by construction).
+  ECE falls in every one of the 20 condition x dataset cells, intervals below 0:
+    Cora voteQ7d clean 13.74 -> 2.99, Metattack 13.37 -> 3.53, D16 12.69 -> 3.79, D20 6.85 -> 4.51 (smallest change,
+    -2.34 points), mask 0.5 27.54 -> 9.18. Citeseer clean 25.02 -> 4.74, Metattack 22.02 -> 4.74.
+  vote_drop05_T falls similarly (Cora clean 13.48 -> 4.11; Citeseer clean 26.39 -> 4.46).
+  Direction: fitted T < 1 (sharpen) for voteQ7d in 174/180 Cora and 179/180 Citeseer task-conditions (median 0.71
+  and 0.46; from the per-task JSONs); vote_drop05 162/180 and 180/180. Validation-NLL fitting selected T < 1 in
+  most task-conditions, consistent with generally UNDER-confident vote probabilities.
+  Some Citeseer fits sit at the grid's lower end (0.25), so the best temperature may be lower still.
+  Caveat: the edge-drop votes' higher ECE than voteC (paper-tests run) is consistent with averaging over subgraphs
+  flattening probabilities; temperature removes most of it. The mechanism is still not tested directly.
+
+Overall: the gate raises the Cora homophily OOD-worst result above the earlier plain reference (cross-run) and has
+positive mean differences in most clean / shift conditions on Cora, with a negative Cora D16 difference of -0.83
+[-1.31, -0.35]; the attacks were not optimized against the gate. Validation-fitted temperature scaling substantially
+lowers ECE in every reported cell, leaving residual error (e.g. Citeseer mask 0.5 10.69); the fits point to
+under-confident votes.
+
+Codex fact-check (31 Dec): all numbers supported; one wrong phrase and six overstatements reworded.

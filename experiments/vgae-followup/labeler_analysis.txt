@@ -1,0 +1,28 @@
+Step A — better text labeler (Qwen-7B zero-shot scores as an extra MLP input)
+============================================================================
+Raw output: labeler_raw.txt (scratch_checks/labeler_check.py --report). 12 non-seed-0 graphs per dataset, paired t
+intervals (95%). NOT adaptive: no attack knew mlpZ / mlpA / voteAd / voteAA; fatk knew mlpQ7.
+
+Arms
+- mlpZ: Qwen2.5-7B zero-shot class scores, temperature fitted on validation.
+- mlpA: MLP on [text features, Qwen-7B features, log mlpZ].
+- voteAd = vote(joint_drop, strgA_drop, mlpA); voteAA = vote(jointA_drop, strgA_drop, mlpA). Base: voteQ7d.
+
+Results
+- Zero-shot alone is weak: mlpZ is 14.29 points below mlpQ7 on Cora (60.19 vs 74.47) and 4.29 below on Citeseer
+  (66.45 vs 70.73). Zero-shot accuracy is below mlpQ7 in these runs; that comparison alone does not establish whether
+  the LLM memorised dataset labels.
+- mlpA beats mlpQ7 on clean: Cora +1.43 [+0.43, +2.44] (10/12), Citeseer +1.83 [+0.85, +2.82] (11/12).
+- voteAd vs voteQ7d:
+  Cora: every kind is positive in the mean except stall (-0.21), but only fatk excludes 0: +1.73 [+1.03, +2.42], 11/12.
+  Citeseer: clean +0.74 [+0.03, +1.45] and fatk +1.05 [+0.10, +2.00] exclude 0; the other kinds are +0.30 to +0.99 with
+  intervals crossing 0.
+- Worst kind: Cora voteAd 78.66 (eatk) vs voteQ7d 76.94 (fatk), +1.72; Citeseer 74.07 vs 73.24 (both vatk), +0.83.
+  The Cora worst-case comparison uses different kinds (voteAd's minimum under eatk, voteQ7d's under fatk). fatk has
+  the largest paired gain (+1.73); it is the attack built against mlpQ7, and voteAd replaces mlpQ7 with mlpA, which
+  that attack did not know. An attack aimed at mlpA might remove it.
+- voteAA (joint member also on mlpA labels) has about the same worst case as voteAd (Cora 78.75 vs 78.66, Citeseer
+  74.00 vs 74.07; no paired test).
+- Clean guardrail vs plain: Cora voteAd -0.14 [-1.00, +0.73] PASS; Citeseer +1.34 [+0.73, +1.95] PASS.
+
+Prediction (learner): Cora worst-kind voteAd - voteQ7d more than +2. Observed +1.72 (band +0.5 to +2): WRONG.

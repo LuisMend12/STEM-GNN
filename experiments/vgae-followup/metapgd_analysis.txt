@@ -1,0 +1,48 @@
+Step B3 — Meta-PGD POISONING on voteQ7d
+======================================
+Raw output: metapgd_raw.txt (scratch_checks/metapgd_check.py --report). 12 non-seed-0 graphs per dataset, paired t
+intervals (95%), per-graph worst of the 3 attack kinds per arm. Compare: prbcd_analysis.txt (evasion),
+prbcd_poison_analysis.txt (transfer poisoning).
+
+Threat model
+- Meta-gradients through an unrolled, differentiable training (100 Adam steps, no dropout, no early stopping) of a dense
+  copy of the members' GraphSAGE (self-check: max diff 3.8e-06 vs the real members). PGD on a relaxed flip matrix over
+  all node pairs (100 steps), then the best of 21 discretised candidates, each spending exactly the budget (5/10/20%).
+- Kinds: plain (aimed at the unrolled plain model), margin (mean softmax of the unrolled joint and strgQ7 members),
+  vrule (D16's vote-rule-aware loss on both members). Then every graph member is retrained on the poisoned graph.
+- No true test label enters the attack; validation labels enter only through the clean models the attacker starts from.
+- The unrolled surrogate is an approximation: its clean validation accuracy is 2.6-4.8 points below the real members on
+  Cora (e.g. joint 79.2 vs 82.8) and 2.6-4.3 on Citeseer.
+
+Results (per-graph worst kind, mean of 12 graphs)
+                          Cora 5%   Cora 10%   Cora 20%   Citeseer 5%   Citeseer 10%   Citeseer 20%
+  voteQ7d                 80.01     79.86      79.62      75.05         74.19          73.65
+  plain                   72.24     65.51      57.96      71.09         66.64          58.92
+  mlpQ7 (no edges)        74.47     74.47      74.47      70.75         70.75          70.75
+  voteQ7d - mlpQ7         +5.54     +5.38      +5.15      +4.30         +3.45          +2.90   (all ABOVE TEXT, 12/12)
+  voteQ7d - plain         +7.77     +14.35     +21.66     +3.96         +7.55          +14.73
+  voteQ7d drop from clean -1.11     -1.27      -1.49      -1.08         -1.93          -2.48
+
+Prediction (learner): Cora 10% voteQ7d(worst) - mlpQ7 between 0 and +2. Observed +5.38 [+4.15, +6.62]: above +2,
+so the prediction was wrong (too pessimistic), as with transfer poisoning.
+
+What this says
+1. Meta-PGD is a strong attack on plain GraphSAGE: at 20% plain falls to 57.96 (Cora) and 58.92 (Citeseer); worst-kind
+   poison accuracy for plain is 2.96-19.90 points below worst-kind evasion accuracy (aggregate worst-kind
+   comparisons, not a same-flip comparison).
+2. The same attacks move voteQ7d by only 1.1-2.5 points from clean. For voteQ7d, poison - evasion is within about
+   0.6 points of zero (only Cora 5% has an interval excluding 0: -0.60).
+3. The attacks aimed at the vote's members did not beat the plain-aimed attack by much for voteQ7d: the worst kind per
+   graph is split across all three on Cora; on Citeseer vrule is the worst kind on 6/12, 9/12 and 11/12 graphs.
+4. The vote-aimed kinds place far fewer flips at training nodes (Cora 40-49%, Citeseer 13-14%) than the plain-aimed
+   kind (75-92%). The reported additions fraction is 1.00 for every row (rounded).
+5. Unpaired cross-run comparison: among the cited results, voteQ7d was 75.18 on Cora under PRBCD evasion (10%),
+   76.94 under D20 fatk (20%), and 73.24 on Citeseer under D16 vatk (20%). Meta-PGD at the same budgets left
+   voteQ7d higher than these.
+
+Limits
+- The surrogate is under-trained relative to the members (see above) and uses one seed per member, while the vote
+  averages 5 seeds and uses edge-drop inference; an attack with a closer surrogate (early stopping, dropout, several
+  seeds, edge-drop in the outer loss) might be stronger.
+- The vote rule itself is not differentiable; margin and vrule only approximate it.
+- 100 outer steps, one learning-rate schedule; no tuning of the attack was done.

@@ -1,0 +1,48 @@
+Step B2 — PRBCD POISONING (transfer) on voteQ7d
+==============================================
+Raw output: prbcd_poison_raw.txt (scratch_checks/prbcd_poison_check.py --report). Compare with step B (evasion):
+prbcd_analysis.txt. 12 non-seed-0 graphs per dataset, paired t intervals (95%), per-graph worst of the 3 attacks per arm.
+
+Threat model
+- The perturbation is computed exactly as in step B (surrogate of the clean-trained models: plain / vote / vote_eot;
+  same labels, seeds and budgets set via ms.n_flips at 5% and 10%). Then EVERY graph member is retrained from scratch on
+  the perturbed graph with the same selection rules, and all arms are scored on it. The text MLPs are unchanged.
+- "Transfer" poisoning: the attacker does not anticipate the retraining (no meta-gradients). The learner chose this
+  transfer variant; a re-attack round and Meta-PGD were considered but not run.
+- Reproduction of step B: the recomputed perturbations, scored with the clean-trained models, differ from step B's
+  evasion accuracies by at most 1.69 points (mean 0.25) — the recomputation is close but not bit-identical.
+  The poison-vs-evasion differences below use the evasion scores recomputed in this run (same graphs).
+
+Results (per-graph worst attack, mean of 12 graphs)
+                            Cora 5%   Cora 10%   Citeseer 5%   Citeseer 10%
+  voteQ7d poison            78.80     77.27      74.96         73.87
+  plain poison              76.45     72.51      73.71         71.90
+  mlpQ7 (no edges)          74.47     74.47      70.75         70.75
+  voteQ7d - mlpQ7           +4.33     +2.80      +4.21         +3.12      (all ABOVE TEXT, 12/12 wins)
+  voteQ7d - plain           +2.36     +4.77      +1.24         +1.96      (all intervals > 0, 10-12/12 wins)
+  voteQ7d poison - evasion  +1.00     +2.13      +0.06 (n.s.)  +0.36
+  plain   poison - evasion  +0.22 ns  +0.30 ns   -0.14 ns      -0.02 ns
+
+Prediction (learner): Cora 10% voteQ7d(worst) - mlpQ7 between 0 and +2. Observed +2.80 [+1.86, +3.74]: ABOVE +2,
+so the prediction was wrong (too pessimistic).
+
+What this says
+1. Under this transfer poisoning voteQ7d stays above the text-only model on both datasets and both budgets, including
+   Cora 10%, where evasion had pulled it to text level (+0.71, interval crossing 0).
+2. In this run, voteQ7d's accuracy after retraining on the poisoned graph is higher than its clean-trained evasion
+   accuracy on Cora (+1.00 / +2.13) and Citeseer 10% (+0.36); plain's differences are not significant (all intervals
+   cross 0). On Cora 10% the gap over plain is +4.77 under poisoning; against this run's recomputed evasion scores it
+   widens by about 1.83 points (recomputed evasion gap about +2.94; step B reported +2.91).
+3. Therefore, among the attacks run so far with PRBCD, EVASION remains the worst case for voteQ7d; the headline for
+   the adaptive-attack question is still step B's Cora 10% AT TEXT.
+4. Why retraining helps voteQ7d more than plain is not tested here. One hypothesis: its members are trained with
+   pseudo-labels from the edge-free text MLP on test nodes and with edge drop, so retraining refits to the new edges
+   with supervision the attack did not touch; plain gets only the training labels. This is a hypothesis, not a result.
+
+Limits
+- Transfer poisoning is a weak poisoner by construction: the perturbation was optimised for models that are then
+  replaced. A poisoner that anticipates retraining (meta-gradients / Meta-PGD, or alternating re-attack rounds) was not
+  run and might be stronger.
+- Not comparable to Metattack/D16/D19/D20 numbers (different attack families, budgets set the same way but different
+  objectives).
+- The vote rule itself is not in the surrogate.

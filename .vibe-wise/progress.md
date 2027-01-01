@@ -981,3 +981,102 @@ ECE than voteC in all 8 cells. Codex fact-check: 3 fixes applied, 1 rejected (vo
 - Lesson: the 12 h limit was set from the 5% runtime; doubling the budget more than doubled the time.
 
 ---
+
+## ✦ Decision: run all four — better text labeler (A), end-to-end PRBCD attack on the vote (B), neighbour-disagreement gate (C), calibration + bigger graph (D) (2026-12-31)
+- Evidence: 85–90% of the vote's extra errors under D16 sit on MLP-wrong nodes; Qwen-7B features lifted worst-node by ~5; Cora homophily loss matches the MLP's weak spot; D20 breaks the vote through the MLP-reliant members.
+- Learner's prediction (A): if the text labeler's clean accuracy rises, voteQ7d's Cora worst-attack accuracy (76.9) rises by More than +2.
+- Constraint kept: text is model input / pseudo-label source only, never edge weights. GPU work waits for Qwen-32B to get its GPUs.
+
+---
+
+## ✦ Status: steps A–D submitted (2026-12-31)
+- A: qwen_prior_any.py (new repo file; 7B zero-shot scores for Cora + Citeseer) → scratch labeler_check.py (mlpZ, mlpA, voteAd primary, voteAA; 330 tasks; not adaptive). Jobs zs7 36530489 (starts after q32_feat starts), lab_chk 36530490, lab_rep 36530491.
+- B: scratch prbcd_check.py, PRBCD evasion on voteQ7d's 10 GraphSAGE members (full graph and edge-drop-aware EOT) and on plain, 5% / 10%. Jobs 36530492 / 36530493.
+- C + D(calibration): scratch gate_check.py wraps paper_eval_check: neighbour-disagreement gate (tau on validation) + temperature scaling. Jobs 36530494 / 36530495.
+- D(bigger graph): Pubmed deferred until A–C report; the vote pipeline is tied to the Cora/Citeseer graphs.
+- Codex review: HIGH (PRBCD ignores edge weights) checked and rejected (parent-class method is called explicitly); its suggested gradient check added anyway. MEDIUM (zero-shot metadata check) and LOW (prediction reading when the condition fails) fixed.
+
+---
+
+## ✦ Result: neighbour-disagreement gate (C) + temperature scaling (D) (2026-12-31)
+- Cora homophily OOD-worst: gateQ7d - voteQ7d +4.66 [+2.14, +7.17] (80.50 -> 85.16; plain 83.17 cross-run). Pre-set reading CLOSES.
+- Cost under attack: Cora vatk -0.83 [-1.31, -0.35] (short of the -1 COSTLY rule); meta -0.10, fatk +0.42. Citeseer small, crossing 0.
+- Temperature: ECE down in all 20 cells (Cora clean 13.74 -> 2.99, Citeseer 25.02 -> 4.74); T < 1 in 174/180 and 179/180 -> votes under-confident.
+- Saved gate_calibration_raw.txt / _analysis.txt; Codex fact-check applied.
+
+---
+
+## ✦ Result: Step B PRBCD adaptive evasion attack on voteQ7d (2026-12-31)
+- Worst of 3 PRBCD attacks per graph (plain / vote-members / vote-members+EOT). Cora: voteQ7d − mlpQ7 +3.24 at 5% (ABOVE TEXT), +0.71 [−0.68, +2.09] at 10% (AT TEXT). Citeseer: +4.16 / +2.87 (ABOVE TEXT).
+- voteQ7d beats plain under each one's worst attack everywhere (+1.05 to +2.91).
+- The script's headline line fixed the attack to EOT, which was the weaker attack on Cora; a supplement (prbcd_worst.py) took the per-graph worst. Evasion only; the vote rule itself was not in the surrogate.
+- Codex fact-check: numbers OK, 5 wording fixes applied. Files: experiments/vgae-followup/prbcd_raw.txt, prbcd_analysis.txt.
+
+---
+
+## ✦ Decision: PRBCD poisoning = transfer variant (2026-12-31)
+- Learner chose: transfer poisoning (step-B perturbations recomputed, all graph members retrained on the poisoned graph). Rejected: extra re-attack round (2× cost), Meta-PGD (new implementation, days).
+- Prediction: Cora 10% voteQ7d(worst) − mlpQ7 lands between 0 and +2 (evasion was +0.71).
+- Script scratch_checks/prbcd_poison_check.py (Codex: VERDICT OK). Jobs 36550575 (180 tasks), report 36550576.
+
+---
+
+## ✦ Result: PRBCD transfer poisoning (2026-12-31)
+- voteQ7d stays ABOVE TEXT everywhere under poisoning: Cora +4.33 / +2.80, Citeseer +4.21 / +3.12 (12/12). Beats plain +1.24 to +4.77.
+- Prediction (Cora 10% between 0 and +2): WRONG — observed +2.80 [+1.86, +3.74]; poisoning was weaker than evasion for voteQ7d (+2.13 on Cora 10%), plain unchanged.
+- So evasion (step B, Cora 10% AT TEXT) remains the worst PRBCD case. Evasion recomputation matched step B within 1.69 pts (mean 0.25).
+- Codex fact-check: 4 fixes applied (mixed-run comparison, wording). Files: experiments/vgae-followup/prbcd_poison_raw.txt, prbcd_poison_analysis.txt.
+
+---
+
+## ✦ Decision: Meta-PGD poisoning design (2026-12-31)
+- Learner chose: both objectives (margin on the unrolled members + D16's vote-rule-aware loss), plus a plain-target reference; budgets 5%, 10%, 20%.
+- Prediction: Cora 10% voteQ7d(worst) − mlpQ7 between 0 and +2.
+- Script scratch_checks/metapgd_check.py (dense unrolled Adam, PGD on relaxed flips, retrain-and-score). Codex review: 4 fixes applied (validation-label wording, surrogate called an approximation with val acc reported, exact-budget fill, runtime benchmark first). Smoke test 36568917 (tasks 5, 266).
+
+---
+
+## ✦ Result: Meta-PGD poisoning (2027-01-01)
+- voteQ7d ABOVE TEXT everywhere (Cora +5.54/+5.38/+5.15, Citeseer +4.30/+3.45/+2.90 at 5/10/20%), drop from clean only 1.1–2.5. Plain collapses (Cora 57.96, Citeseer 58.92 at 20%).
+- Prediction (Cora 10% between 0 and +2): WRONG — +5.38 [+4.15, +6.62].
+- Caveat: unrolled surrogate 2.6–4.8 pts below real members on validation; one seed, no edge-drop in the outer loss.
+- Codex: numbers OK, 3 wording fixes. Files: metapgd_raw.txt, metapgd_analysis.txt.
+
+---
+
+## ✦ Result: Step A better text labeler (2027-01-01)
+- mlpZ (Qwen-7B zero-shot) weak: Cora 60.19, Citeseer 66.45 (below mlpQ7). mlpA +1.43 / +1.83 over mlpQ7 clean.
+- voteAd − voteQ7d: Cora worst-kind +1.72 (only fatk significant, +1.73, the attack that knew mlpQ7); Citeseer +0.83 worst, clean +0.74 significant. Non-adaptive.
+- Prediction (More than +2): WRONG (band +0.5 to +2).
+- Codex: numbers OK, 3 wording fixes. Files: labeler_raw.txt, labeler_analysis.txt.
+
+## ✦ Note: Qwen-32B feature job failed (2027-01-01)
+- q32_feat 36420544 finished all Cora nodes, then stopped: "some node features are missing or non-finite"; requeued once, now held. WikiCS holds released since the priority reason no longer applies.
+
+---
+
+## ✦ Status: Qwen-32B features fixed and resubmitted (2027-01-01)
+- Likely cause: mean_pool multiplies by the mask, so a NaN at a padding position (bf16, 32B) makes the whole feature NaN. New qwen_features_big_v2.py: padding excluded with torch.where (same dtype/ops as mean_pool, identical for finite states), single-row retry, row-id diagnostics in meta. Codex: 2 fixes applied (keep bf16 arithmetic, store row ids).
+- Old chain 36420544–46 cancelled; new feat 36661721 → chk 36661722 → rep 36661723. Pending WikiCS tasks held until q32 starts (auto-release).
+
+---
+
+## ✦ Decision: next four steps after the attack series (2027-01-01)
+- Learner chose all four: (1) adversarially train the vote's graph members against PRBCD, (2) close attack gaps (attack aimed at mlpA, attack aimed at the gate, Meta-PGD with a closer surrogate), (3) combine voteAd + gate + temperature with an ablation table, (4) certify the edge-drop vote (randomized smoothing).
+- Prediction: adversarial training lifts Cora 10% PRBCD-evasion voteQ7d − mlpQ7 (now +0.71) above +2.
+
+---
+
+## ✦ Status: six next steps submitted; Qwen-32B NaN diagnosis (2027-01-01)
+- Scripts (scratch_checks): cert_check (certificates, keep 0.5/0.2/0.1), advt_check (PRBCD adversarial training), gatk_check (attack aimed at the gate), metapgd2_check (closer Meta-PGD surrogate), aatk_attack + aatk_check (D20 aimed at mlpA, GPU), combo_check (full = temp(gate(voteAd)) + ablations). Each: smoke task first, array afterok. IDs in scratchpad next6_ids.txt.
+- Codex batch review: cert "sum not max" finding rejected after checking (overlap is min of (1-k)^|D|, (1-k)^|R|); gatk per-directed-edge EOT documented as step-B approximation; metapgd2 memory -> smoke first at 128G; path findings not applicable (cluster layout).
+- Qwen-32B: padding fix did not help (2618/2708 rows NaN). Diagnostics on gpu22 (A100-40GB, torch 2.12+cu130, transformers 5.12): weights finite; NaN from layer 1 even for 4-token inputs with sdpa, eager and math kernels; nondeterministic across runs -> suspect GPU node / library, not the model code. Test on L40: job 36682559.
+
+---
+
+## ✦ Note: faulty GPU node gpu22 (2027-01-01)
+- Same 32B diagnostic on L40 (gpu43): all finite, normal activation scale (~13k early layers). On gpu22 (A100): ~0.6 then NaN from layer 1 -> gpu22 computes wrong values, even where finite.
+- Earlier jobs on gpu22: mt_atk (Amendment 16 Metattack) graphs 0, 3, 5; ca_atk (cut_attack) 4 graphs; lc_atk (leftover_cut) all 30. No Qwen feature job, no D16–D20 attack ran there.
+- Actions: gpu22 excluded from pending GPU jobs; float32 health test on gpu22 vs a control A100 (36682578 / 36682579); Qwen-32B rerun on a100|l40 without gpu22 (36682580 -> 36682581 -> 36682582).
+
+---
