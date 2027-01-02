@@ -1080,3 +1080,65 @@ ECE than voteC in all 8 cells. Codex fact-check: 3 fixes applied, 1 rejected (vo
 - Actions: gpu22 excluded from pending GPU jobs; float32 health test on gpu22 vs a control A100 (36682578 / 36682579); Qwen-32B rerun on a100|l40 without gpu22 (36682580 -> 36682581 -> 36682582).
 
 ---
+
+## ✦ Result: gpu22 health test (2027-01-01)
+- float32 Qwen-7B features on gpu22 match the saved gpu21 file (max |diff| 3.5e-4 at row scale ~171), identical to a control A100 (gpu39); fp32 and bf16 4096x4096 matmuls identical to the control. -> December float32 attacks on gpu22 (mt_atk 3 graphs, ca_atk 4, lc_atk 30) are not in doubt.
+- The fault is specific to the Qwen-32B bf16 run there (both failed runs and both NaN diagnostics show gpu22's 3x A100-PCIE-40GB header). gpu22 stays excluded for LLM jobs. Qwen-32B rerun 36682580 running on gpu43 (L40).
+
+---
+
+## ✦ Result: Qwen-32B rerun (2027-01-01)
+Features rerun on L40 (gpu43): 0 non-finite rows on Cora and Citeseer. Check: 240 tasks; report 36682582.
+mlpQ32 − mlpQ7: Cora +0.63 [+0.07, +1.19]; Citeseer −0.37 [−1.82, +1.08].
+voteQ32 − voteQ7: no condition significant on either dataset (Citeseer vatk −0.86, p=0.058).
+Learner's prediction ("32B should be better", Citeseer) → WRONG on the mean; interval includes 0.
+Takeaway: labeler size past 7B doesn't move the defence; the supervised mlpA moved the text MLP more. Qwen-7B stays the default.
+Analysis: experiments/vgae-followup/qwen32_analysis.txt (Codex-checked, 3 wording fixes).
+
+---
+
+## ✦ Result: attack aimed at mlpA (aatk) (2027-01-01)
+D20 fatk re-aimed at mlpA, poisoning, 12 graphs/dataset. voteAd(aatk) − voteAd(fatk): Cora −1.20 [−1.50, −0.90], Citeseer −0.51 → HOLDS.
+Labeler gain voteAd(aatk) − voteQ7d(fatk): Cora +0.51, Citeseer +0.53, both intervals include 0 → UNCLEAR. The earlier +1.72 / +0.83 was partly from not attacking mlpA.
+Analysis: experiments/vgae-followup/aatk_analysis.txt (Codex: no errors).
+
+---
+
+## ✦ Result: combined method + ablations (step H) (2027-01-01)
+full = temperature(gate(voteAd)). vs voteQ7d: Cora clean +1.02*, hom-OOD +4.29*; Citeseer PRBCD10 +0.97*; never significantly worse.
+Gate: Cora hom-OOD +4.37*, but poison worst −0.86* and PRBCD10 −1.47* (gate costs under attack); Citeseer inert (fires on 10%).
+Vote helps under attack, edge-drop under OOD and attack, temperature cuts ECE (Citeseer −16 pts), mlpA adds little.
+mask0.5 exposes mlpA (55.98 / 50.77 vs mlpQ7 73.26 / 67.63).
+Analysis: experiments/vgae-followup/combo_analysis.txt (Codex: no errors).
+
+---
+
+## ✦ Result: randomized-smoothing certificates (step E) (2027-01-01)
+Edge-deletion smoothing, 12 graphs/dataset. Max radius is capped by the bound: KEEP 0.5 → 0, 0.2 → 3, 0.1 → 6 (insertions and deletions each).
+vote > plain at every certifiable radius (KEEP 0.1, r≥4: Cora +5.52, Citeseer +8.94). vote > mlpQ7 only at 1–2 flips (Citeseer up to r≥2 at KEEP 0.1; Cora r≥1 only).
+Certificates are tiny against empirical budgets (hundreds of edges); supports stability, not certified robustness at realistic budgets.
+Codex "sum not max" objection rejected again with a written derivation; one wording fix.
+Analysis: experiments/vgae-followup/cert_analysis.txt
+
+---
+
+## ✦ Decision: next tries to widen the advantage (2027-01-01)
+Learner chose all four: attack-resistant gate, two-referee vote (mlpQ7 + mlpA), heavier drop at inference (smoothed vote), and wait for adversarial training to compare.
+Prediction: best of these lifts Cora PRBCD 10% voteQ7d − mlpQ7 (now +0.71) above +2.
+Plan: each new arm is also attacked with PRBCD aimed at it (adaptive), not only with step B's transferred perturbations.
+
+---
+
+## ✦ Design: widen_check (step I) (2027-01-01)
+60 tasks: 30 std (attacked, evasion) + 30 homophily-OOD (clean).
+New arms:
+- rgate: the gate fires only if d > tau on at least a share qf of 32 keep-0.5 resamples; (tau, qf) chosen on validation.
+- vote2: keep s if it agrees with either referee (mlpQ7 or mlpA); else a if it does; else s.
+- smooth20 / smooth10: voteQ7d with inference drop at keep 0.2 / 0.1, T=60.
+- vote2_s20 / vote2_s10: vote2 on the smoothed members.
+Attacks: step B's 3, plus adaptive rgate_eot, smooth20_eot and smooth10_eot. The surrogates use voteQ7d's selection rule (Codex MEDIUM fix); a gradient check runs before each attack.
+Readings: W − mlpQ7, W − voteQ7d(W), clean cost, rgate vs gateQ7d on homophily OOD-worst; prediction on Cora 10% best arm (post hoc, noted).
+Codex review: no blocking issues; MEDIUM (surrogate mean vs vote rule) fixed; LOW (masks shared across members) documented.
+Smoke 36693168 (tasks 0, 30; 3+2 PRBCD epochs) passed. Array 36693308 (60 tasks), report 36693309.
+
+---

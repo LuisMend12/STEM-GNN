@@ -1,0 +1,48 @@
+Step H: combined method and ablations - analysis
+================================================
+Source: combo_raw.txt (180 check tasks 36682551, report 36682552).
+full = temperature(gate(voteAd, joint_drop, mlpA labels)). Ablations each remove one part:
+  abl_nogate = temperature(voteAd)   abl_noA = temperature(gateQ7d)   abl_nodrop = no edge-drop members
+  abl_novote = temperature(joint_drop)   abl_notemp = gate without temperature (ECE only).
+Protocol: TRUE test labels; 12 non-seed-0 graphs; paired t. "W" columns = per-graph worst over the listed
+attacks (poisonW: meta / vatk / fatk; prbcd10W: PRBCD plain / vote / vote_eot at 10%). OODw = worse of the
+two OOD splits. Attacks are NOT adaptive to the gate or to mlpA (gatk and aatk checks cover those).
+Temperature does not change predictions, so abl_nogate accuracy equals voteAd's (the rows match).
+
+1. full vs the current default voteQ7d
+   Cora: clean +1.02 [+0.25, +1.80]; hom-OODw +4.29 [+2.07, +6.51]; deg-OODw +0.94 (p=0.061);
+         poisonW +0.78 (p=0.077); prbcd10W +0.04 (p=0.92).
+   Citeseer: clean +0.73 (p=0.055); prbcd10W +0.97 [+0.38, +1.56]; others n.s.
+   -> full is never significantly worse than voteQ7d and is better in 3 of 10 readings.
+
+2. What each part contributes (full - ablation; significant at p<0.05 marked *)
+   Gate (vs abl_nogate):
+     Cora: hom-OODw +4.37*, deg-OODw +1.46*, clean +0.52*, but poisonW -0.86* and prbcd10W -1.47* (0/12 wins).
+     Citeseer: all within +/-0.23, none significant; the gate fires on only 10% of nodes (Cora 33%).
+     -> the gate trades attack robustness for homophily-shift robustness on Cora; near-inert on Citeseer.
+   mlpA referee (vs abl_noA): Cora none significant; Citeseer prbcd10W +0.73*.
+   Edge-drop members (vs abl_nodrop): Cora hom-OODw +1.03*, deg-OODw +0.78*;
+     Citeseer clean +0.38*, hom-OODw +0.61*, prbcd10W +0.75*.
+   Vote (vs abl_novote): poisonW +1.12* (Cora) / +1.11* (Citeseer); prbcd10W +1.66* / +0.50*. Not under OOD.
+   Temperature (ECE, full - abl_notemp): Cora clean -6.17*, Citeseer clean -16.30*, fatk -15.11*;
+     Cora fatk -1.80 (n.s.). Calibration only; accuracy unchanged.
+
+3. Attack-time best arm
+   Under attack, the gate is the weak link on Cora: voteAd (= abl_nogate) beats full on poisonW
+   (78.59 vs 77.72) and prbcd10W (76.68 vs 75.21). Under homophily shift full wins (84.77 vs 80.40).
+   On Citeseer full and voteAd are within 0.25 everywhere.
+
+4. Feature masking exposes mlpA
+   mask0.5 (Bernoulli masking of test-row features at rate 0.5; the Qwen block of the text MLPs' input is masked too): mlpA 55.98 / 50.77 vs mlpQ7 73.26 / 67.63.
+   The vote arms absorb most of it (voteAd 79.77 / 76.13), but mlpA is the less robust referee to feature loss.
+
+Reading
+- Every part earns its place somewhere, but in different regimes: vote and edge-drop under attack, gate under
+  homophily shift, temperature for calibration. The gate's attack cost on Cora (-0.86 / -1.47) is the main
+  conflict; whether it is worth it depends on which threat matters more.
+- mlpA adds little over mlpQ7 inside the full method (one significant reading), consistent with aatk.
+
+Caveats
+- Non-adaptive attacks; the gate-aware attack (gatk) is still running.
+- PRBCD perturbations were computed against voteQ7d's clean members and transferred to this run's members.
+- 12 graphs per dataset; 64 paired readings (32 per dataset), no multiple-comparison correction, so a few * may be chance.

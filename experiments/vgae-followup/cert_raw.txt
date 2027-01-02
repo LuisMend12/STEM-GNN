@@ -1,0 +1,34 @@
+cert_check_report.txt
+Step E: randomized-smoothing certificates (edge deletion smoothing, keep probability KEEP). TRUE test labels;
+12 non-seed-0 graphs per dataset. N0 = 100, N = 1000, alpha = 0.01. Certified accuracy = smoothed prediction
+correct AND certified radius >= r, where r = max(#inserted, #deleted) edges. mlpQ7 ignores edges (all radii).
+
+# cora: 12 graphs. unsmoothed clean acc: plain 81.74  voteQ7d 81.12  mlpQ7 74.47
+  keep  arm     smoothed abstain    r>=0    r>=1    r>=2    r>=3    r>=4    r>=6    r>=8   r>=12
+  0.5   vote       80.62    5.08   78.66    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  0.5   plain      80.93    8.18   77.66    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  0.2   vote       77.60    2.81   76.62   73.88   68.30   61.86    0.00    0.00    0.00    0.00
+  0.2   plain      75.68    5.24   73.81   69.09   61.61   52.97    0.00    0.00    0.00    0.00
+  0.1   vote       76.23    0.44   76.08   75.85   75.33   74.44   72.91   64.10    0.00    0.00
+  0.1   plain      72.76    0.92   72.43   72.04   71.28   69.95   67.39   56.42    0.00    0.00
+  keep 0.2 r>=1: vote - plain +4.79 [+4.05, +5.53] p=0.0000 wins 12/12;  vote - mlpQ7 -0.59 [-1.32, +0.14] p=0.1009 wins 3/12
+  keep 0.2 r>=2: vote - plain +6.69 [+5.45, +7.93] p=0.0000 wins 12/12;  vote - mlpQ7 -6.17 [-6.78, -5.57] p=0.0000 wins 0/12
+  keep 0.2 r>=4: vote - plain +0.00 [+0.00, +0.00] p=1.0000 wins 0/12;  vote - mlpQ7 -74.47 [-76.04, -72.90] p=0.0000 wins 0/12
+  keep 0.1 r>=1: vote - plain +3.80 [+2.98, +4.62] p=0.0000 wins 12/12;  vote - mlpQ7 +1.37 [+0.34, +2.41] p=0.0139 wins 8/12
+  keep 0.1 r>=2: vote - plain +4.05 [+3.25, +4.84] p=0.0000 wins 12/12;  vote - mlpQ7 +0.86 [-0.04, +1.77] p=0.0596 wins 6/12
+  keep 0.1 r>=4: vote - plain +5.52 [+4.67, +6.37] p=0.0000 wins 12/12;  vote - mlpQ7 -1.56 [-2.27, -0.86] p=0.0005 wins 1/12
+
+# citeseer: 12 graphs. unsmoothed clean acc: plain 75.47  voteQ7d 76.09  mlpQ7 70.73
+  keep  arm     smoothed abstain    r>=0    r>=1    r>=2    r>=3    r>=4    r>=6    r>=8   r>=12
+  0.5   vote       75.63    6.96   72.80    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  0.5   plain      73.66   13.42   68.24    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  0.2   vote       73.66    1.12   73.24   71.93   67.92   65.39    0.00    0.00    0.00    0.00
+  0.2   plain      67.63    3.07   66.53   63.65   58.44   55.67    0.00    0.00    0.00    0.00
+  0.1   vote       73.05    0.18   72.99   72.89   72.72   72.34   71.42   66.64    0.00    0.00
+  0.1   plain      65.68    0.78   65.37   65.04   64.49   63.75   62.48   56.95    0.00    0.00
+  keep 0.2 r>=1: vote - plain +8.28 [+4.87, +11.70] p=0.0002 wins 11/12;  vote - mlpQ7 +1.20 [+0.17, +2.22] p=0.0258 wins 10/12
+  keep 0.2 r>=2: vote - plain +9.48 [+6.10, +12.86] p=0.0001 wins 12/12;  vote - mlpQ7 -2.81 [-4.05, -1.56] p=0.0004 wins 1/12
+  keep 0.2 r>=4: vote - plain +0.00 [+0.00, +0.00] p=1.0000 wins 0/12;  vote - mlpQ7 -70.73 [-71.69, -69.77] p=0.0000 wins 0/12
+  keep 0.1 r>=1: vote - plain +7.85 [+4.21, +11.50] p=0.0006 wins 11/12;  vote - mlpQ7 +2.16 [+1.17, +3.15] p=0.0005 wins 11/12
+  keep 0.1 r>=2: vote - plain +8.23 [+4.51, +11.95] p=0.0005 wins 11/12;  vote - mlpQ7 +1.98 [+0.99, +2.98] p=0.0011 wins 10/12
+  keep 0.1 r>=4: vote - plain +8.94 [+5.24, +12.64] p=0.0002 wins 11/12;  vote - mlpQ7 +0.69 [-0.37, +1.75] p=0.1819 wins 8/12

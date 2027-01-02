@@ -1,0 +1,35 @@
+aatk: D20's feature-aware attack aimed at mlpA (closing attack gap 3a) - analysis
+================================================================================
+Source: aatk_raw.txt (attacks 36682554 on GPU without gpu22, 60 check tasks, report 36682556).
+Protocol: poisoning, all graph members retrained on the attacked graph; TRUE test labels; 12 non-seed-0 graphs
+per dataset; paired t intervals. fatk = D20's attack aimed at mlpQ7 (the earlier run); aatk = the same attack
+with mlpA's probabilities put in place of mlpQ7's. Same flip budget (Cora 1056, Citeseer 845 per graph).
+
+Why: voteAd swaps mlpQ7 for the supervised text MLP mlpA. Its earlier gain over voteQ7d was measured only
+against attacks aimed at mlpQ7 (fatk). An attacker who knows mlpA is the referee aims at mlpA instead.
+
+1. Does voteAd hold against the attack aimed at it? (HOLDS: d > -2 and lower end > -4)
+   voteAd(aatk) - voteAd(fatk): Cora -1.20 [-1.50, -0.90] p<0.0001 (0/12 wins) -> HOLDS, but a real cost.
+                                Citeseer -0.51 [-1.10, +0.08] p=0.081 (3/12) -> HOLDS.
+
+2. Does the labeler gain survive? voteAd under its own attack vs voteQ7d under its own attack:
+   voteAd(aatk) - voteQ7d(fatk): Cora +0.51 [-0.21, +1.23] p=0.15; Citeseer +0.53 [-0.28, +1.34] p=0.18
+   -> UNCLEAR on both: positive means, intervals include 0. The earlier worst-case gain (+1.72 Cora,
+   +0.83 Citeseer) was partly an artefact of not attacking mlpA.
+
+3. Side readings
+   - Aiming at mlpA makes the attack weaker against voteQ7d: voteQ7d(aatk) - voteQ7d(fatk) +1.12 [+0.57, +1.66]
+     on Cora, +0.58 [-0.10, +1.26] on Citeseer. So each attack is targeted: it hurts the vote whose referee it aims at.
+   - voteAd(aatk) stays above mlpA: +1.54 [+0.91, +2.16] Cora, +1.41 [+0.97, +1.84] Citeseer (text-only floor cleared).
+   - plain is unchanged between the two attacks (76.50 vs 76.53; 72.69 vs 72.91).
+   - Worst over {fatk, aatk} per arm (means): Cora voteAd 77.45 vs voteQ7d 76.94; Citeseer voteAd 73.97 vs voteQ7d 73.44.
+
+Reading
+- voteAd still defends when attacked directly (HOLDS), but mlpA's edge over mlpQ7 as a referee is no longer
+  significant once the attacker aims at it. Keep voteAd as an option; the claim "the labeler adds robustness"
+  is not supported at this sample size.
+
+Caveats
+- One attack family (D20 fatk); PRBCD or Meta-PGD aimed at mlpA was not run.
+- 12 graphs; effects below about 1 point cannot be ruled out.
+- The attacker knows mlpA's output probabilities (white-box on the referee), which is the intended threat.

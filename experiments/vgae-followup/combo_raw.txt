@@ -1,0 +1,111 @@
+Step H: combined method (full = temperature(gate(voteAd))) and ablations. TRUE test labels; 12 non-seed-0 graphs.
+Attacks here are NOT adaptive to the gate or to mlpA (see gatk / aatk checks). PRBCD columns are evasion with
+step B's recomputed perturbations (aimed at voteQ7d's clean members) on this run's members.
+
+# cora: 12 graphs. accuracy (x100)
+  arm              clean   edge0.5   mask0.5  deg-OODw  hom-OODw      meta      vatk      fatk   poisonW   prbcd5W  prbcd10W
+  plain            81.78     78.34     80.80     82.72     83.17     46.80     74.97     76.52     46.80     76.21     72.26
+  mlpQ7            74.47     74.47     73.26     80.73     71.53     74.47     74.47     74.47     74.47     74.47     74.47
+  mlpA             75.91     75.91     55.98     80.34     72.87     75.91     75.91     75.91     75.91     75.91     75.91
+  voteQ7d          81.12     79.59     81.13     83.39     80.48     80.69     79.19     76.94     76.94     77.78     75.17
+  voteAd           81.62     79.80     79.77     82.88     80.40     80.83     79.45     78.65     78.59     78.82     76.68
+  full             82.14     79.83     81.29     84.34     84.77     80.79     78.24     78.18     77.72     77.97     75.21
+  abl_nogate       81.62     79.80     79.77     82.88     80.40     80.83     79.45     78.65     78.59     78.82     76.68
+  abl_noA          82.00     79.84     81.52     85.02     85.20     80.57     78.43     77.24     77.16     77.82     74.51
+  abl_nodrop       82.02     79.67     81.43     83.56     83.74     80.61     78.06     77.74     77.33     77.74     74.40
+  abl_novote       81.81     79.17     81.29     84.77     85.04     79.52     77.12     77.04     76.61     77.10     73.55
+  ECE (x100): clean / fatk / prbcd_vote_b10
+    voteQ7d      13.72    6.81   11.22
+    voteAd       11.69    6.61    9.04
+    abl_notemp    9.34    6.02    6.59
+    full          3.17    4.22    6.65
+    abl_nogate    3.42    3.68    4.43
+    abl_noA       3.51    4.51    6.95
+  paired differences (points; 12 graphs):
+    clean     full - voteQ7d     +1.02 [+0.25, +1.80] p=0.0146 wins 10/12
+    hom-OODw  full - voteQ7d     +4.29 [+2.07, +6.51] p=0.0014 wins 11/12
+    deg-OODw  full - voteQ7d     +0.94 [-0.05, +1.94] p=0.0610 wins 11/12
+    poisonW   full - voteQ7d     +0.78 [-0.10, +1.66] p=0.0770 wins 11/12
+    prbcd10W  full - voteQ7d     +0.04 [-0.97, +1.05] p=0.9248 wins 6/12
+    clean     full - abl_nogate  +0.52 [+0.02, +1.01] p=0.0432 wins 8/12
+    hom-OODw  full - abl_nogate  +4.37 [+2.75, +5.99] p=0.0001 wins 12/12
+    deg-OODw  full - abl_nogate  +1.46 [+0.53, +2.38] p=0.0053 wins 9/12
+    poisonW   full - abl_nogate  -0.86 [-1.45, -0.27] p=0.0080 wins 1/12
+    prbcd10W  full - abl_nogate  -1.47 [-1.94, -1.00] p=0.0000 wins 0/12
+    clean     full - abl_noA     +0.14 [-0.44, +0.72] p=0.6145 wins 7/12
+    hom-OODw  full - abl_noA     -0.43 [-0.97, +0.11] p=0.1058 wins 4/12
+    deg-OODw  full - abl_noA     -0.68 [-1.59, +0.23] p=0.1298 wins 3/12
+    poisonW   full - abl_noA     +0.56 [-0.27, +1.40] p=0.1664 wins 9/12
+    prbcd10W  full - abl_noA     +0.70 [-0.46, +1.86] p=0.2116 wins 9/12
+    clean     full - abl_nodrop  +0.12 [-0.31, +0.56] p=0.5426 wins 6/12
+    hom-OODw  full - abl_nodrop  +1.03 [+0.30, +1.75] p=0.0095 wins 10/12
+    deg-OODw  full - abl_nodrop  +0.78 [+0.24, +1.32] p=0.0089 wins 10/12
+    poisonW   full - abl_nodrop  +0.39 [-0.11, +0.89] p=0.1121 wins 9/12
+    prbcd10W  full - abl_nodrop  +0.81 [-0.16, +1.78] p=0.0935 wins 10/12
+    clean     full - abl_novote  +0.33 [-0.11, +0.77] p=0.1250 wins 9/12
+    hom-OODw  full - abl_novote  -0.27 [-0.88, +0.34] p=0.3561 wins 5/12
+    deg-OODw  full - abl_novote  -0.43 [-1.50, +0.64] p=0.3951 wins 6/12
+    poisonW   full - abl_novote  +1.12 [+0.52, +1.71] p=0.0017 wins 10/12
+    prbcd10W  full - abl_novote  +1.66 [+0.67, +2.65] p=0.0036 wins 11/12
+    clean     full - plain       +0.36 [-0.42, +1.15] p=0.3304 wins 9/12
+    hom-OODw  full - plain       +1.60 [+0.06, +3.14] p=0.0432 wins 8/12
+    deg-OODw  full - plain       +1.62 [+0.75, +2.50] p=0.0018 wins 11/12
+    poisonW   full - plain       +30.93 [+27.80, +34.05] p=0.0000 wins 12/12
+    prbcd10W  full - plain       +2.95 [+1.75, +4.16] p=0.0002 wins 12/12
+    ECE clean full - abl_notemp -6.17 [-9.69, -2.65] p=0.0027 wins 0/12
+    ECE fatk  full - abl_notemp -1.80 [-4.13, +0.53] p=0.1169 wins 4/12
+  gated share (clean, full): mean 0.327
+
+# citeseer: 12 graphs. accuracy (x100)
+  arm              clean   edge0.5   mask0.5  deg-OODw  hom-OODw      meta      vatk      fatk   poisonW   prbcd5W  prbcd10W
+  plain            75.47     72.08     74.69     73.27     74.35     46.51     69.77     72.69     46.51     73.85     71.92
+  mlpQ7            70.73     70.73     67.63     71.87     67.89     70.73     70.73     70.73     70.73     70.73     70.73
+  mlpA             72.57     72.57     50.77     71.28     68.69     72.57     72.57     72.57     72.57     72.57     72.57
+  voteQ7d          76.08     74.80     75.29     73.71     74.84     75.66     73.24     73.44     72.97     74.86     73.44
+  voteAd           76.82     75.73     76.13     73.57     75.16     76.36     73.83     74.49     73.66     75.73     74.45
+  full             76.81     75.75     76.12     73.79     74.93     76.32     73.67     74.47     73.59     75.62     74.41
+  abl_nogate       76.82     75.73     76.13     73.57     75.16     76.36     73.83     74.49     73.66     75.73     74.45
+  abl_noA          76.51     75.01     75.54     73.83     74.80     75.85     73.36     73.65     73.06     75.21     73.68
+  abl_nodrop       76.44     75.63     75.86     73.46     74.32     76.25     73.32     74.09     72.99     75.09     73.66
+  abl_novote       76.72     75.46     75.87     73.38     74.91     75.82     72.48     74.08     72.48     75.45     73.91
+  ECE (x100): clean / fatk / prbcd_vote_b10
+    voteQ7d      25.10   20.76   24.49
+    voteAd       20.60   19.77   20.27
+    abl_notemp   21.13   20.38   20.77
+    full          4.83    5.27    4.74
+    abl_nogate    4.44    5.01    4.26
+    abl_noA       4.87    5.39    4.59
+  paired differences (points; 12 graphs):
+    clean     full - voteQ7d     +0.73 [-0.02, +1.47] p=0.0545 wins 8/12
+    hom-OODw  full - voteQ7d     +0.09 [-0.70, +0.88] p=0.8067 wins 4/12
+    deg-OODw  full - voteQ7d     +0.09 [-0.50, +0.68] p=0.7501 wins 6/12
+    poisonW   full - voteQ7d     +0.62 [-0.52, +1.77] p=0.2570 wins 7/12
+    prbcd10W  full - voteQ7d     +0.97 [+0.38, +1.56] p=0.0041 wins 11/12
+    clean     full - abl_nogate  -0.00 [-0.18, +0.17] p=0.9684 wins 3/12
+    hom-OODw  full - abl_nogate  -0.23 [-0.64, +0.18] p=0.2367 wins 2/12
+    deg-OODw  full - abl_nogate  +0.23 [-0.20, +0.66] p=0.2702 wins 7/12
+    poisonW   full - abl_nogate  -0.07 [-0.19, +0.06] p=0.2501 wins 1/12
+    prbcd10W  full - abl_nogate  -0.05 [-0.11, +0.02] p=0.1755 wins 1/12
+    clean     full - abl_noA     +0.31 [-0.12, +0.73] p=0.1382 wins 9/12
+    hom-OODw  full - abl_noA     +0.13 [-0.42, +0.67] p=0.6204 wins 5/12
+    deg-OODw  full - abl_noA     -0.03 [-0.82, +0.75] p=0.9237 wins 6/12
+    poisonW   full - abl_noA     +0.53 [-0.49, +1.56] p=0.2767 wins 7/12
+    prbcd10W  full - abl_noA     +0.73 [+0.34, +1.12] p=0.0017 wins 10/12
+    clean     full - abl_nodrop  +0.38 [+0.02, +0.73] p=0.0407 wins 8/12
+    hom-OODw  full - abl_nodrop  +0.61 [+0.11, +1.11] p=0.0208 wins 10/12
+    deg-OODw  full - abl_nodrop  +0.33 [-0.13, +0.79] p=0.1402 wins 8/12
+    poisonW   full - abl_nodrop  +0.60 [-0.14, +1.35] p=0.1016 wins 10/12
+    prbcd10W  full - abl_nodrop  +0.75 [+0.27, +1.22] p=0.0055 wins 10/12
+    clean     full - abl_novote  +0.09 [-0.10, +0.27] p=0.3163 wins 6/12
+    hom-OODw  full - abl_novote  +0.02 [-0.20, +0.23] p=0.8569 wins 6/12
+    deg-OODw  full - abl_novote  +0.42 [-0.00, +0.84] p=0.0509 wins 9/12
+    poisonW   full - abl_novote  +1.11 [+0.65, +1.57] p=0.0002 wins 10/12
+    prbcd10W  full - abl_novote  +0.50 [+0.17, +0.83] p=0.0063 wins 9/12
+    clean     full - plain       +1.34 [+0.75, +1.93] p=0.0004 wins 12/12
+    hom-OODw  full - plain       +0.57 [+0.03, +1.11] p=0.0398 wins 8/12
+    deg-OODw  full - plain       +0.52 [-0.00, +1.05] p=0.0515 wins 9/12
+    poisonW   full - plain       +27.08 [+24.34, +29.82] p=0.0000 wins 12/12
+    prbcd10W  full - plain       +2.49 [+1.99, +2.99] p=0.0000 wins 12/12
+    ECE clean full - abl_notemp -16.30 [-22.48, -10.12] p=0.0001 wins 1/12
+    ECE fatk  full - abl_notemp -15.11 [-19.84, -10.38] p=0.0000 wins 0/12
+  gated share (clean, full): mean 0.101

@@ -1,0 +1,49 @@
+Step E: randomized-smoothing certificates (edge deletion smoothing) - analysis
+==============================================================================
+Source: cert_raw.txt (30 tasks 36682539, report 36682540). Code: scratch_checks/cert_check.py.
+Protocol: each undirected edge kept with probability KEEP; N0=100, N=1000, alpha=0.01 per node (Clopper-Pearson);
+TRUE test labels; 12 non-seed-0 graphs per dataset. Base classifiers: vote (voteQ7d's rule on each sampled
+subgraph) and plain GraphSAGE. Certified accuracy at r = smoothed prediction correct AND radius >= r, where
+r = max(#inserted, #deleted) edges anywhere in the graph. Radius = largest rho with (1-KEEP)^rho > 3/2 - pL.
+
+1. Maximum possible radius is set by the bound, not the model
+   Since pL <= 1, (1-KEEP)^rho > 1/2 is required: KEEP 0.5 -> 0, KEEP 0.2 -> 3, KEEP 0.1 -> 6.
+   The report matches: every r above these caps is 0.00 for every arm.
+
+2. vote vs plain (certified accuracy)
+   KEEP 0.2, r>=1: Cora +4.79 [+4.05, +5.53] (12/12); Citeseer +8.28 [+4.87, +11.70] (11/12).
+   KEEP 0.2, r>=2: Cora +6.69; Citeseer +9.48.
+   KEEP 0.1, r>=4: Cora +5.52 [+4.67, +6.37]; Citeseer +8.94 [+5.24, +12.64].
+   KEEP 0.1, r>=6: Cora vote 64.10 vs plain 56.42; Citeseer 66.64 vs 56.95.
+   -> The vote certifies more correct nodes than plain at every nonzero radius that can be certified.
+
+3. vote vs the text-only floor mlpQ7 (certified at every radius by construction)
+   KEEP 0.1: Cora r>=1 +1.37 [+0.34, +2.41]; r>=2 +0.86 (n.s.); r>=4 -1.56 [-2.27, -0.86].
+             Citeseer r>=1 +2.16 [+1.17, +3.15]; r>=2 +1.98 [+0.99, +2.98]; r>=4 +0.69 (n.s.).
+   KEEP 0.2: Cora r>=1 -0.59 (n.s.), r>=2 -6.17; Citeseer r>=1 +1.20 [+0.17, +2.22], r>=2 -2.81.
+   -> The vote beats mlpQ7 with a guarantee only for 1-2 edge flips (Citeseer up to 2 at KEEP 0.1);
+      beyond that the text-only MLP is the better certified model.
+
+4. Cost of smoothing on clean accuracy (smoothed column vs unsmoothed vote)
+   Cora 81.12 -> 80.62 (KEEP 0.5) / 77.60 (0.2) / 76.23 (0.1); Citeseer 76.09 -> 75.63 / 73.66 / 73.05.
+   plain loses more: Cora 81.74 -> 72.76, Citeseer 75.47 -> 65.68 at KEEP 0.1.
+
+Reading
+- The certificates are real but tiny: at most 6 insertions and 6 deletions (rho = max, so up to 12 flips) per
+  graph, against attack budgets of hundreds
+  of edges (5% of edges) in the empirical attacks. They support "the vote is more stable than plain GraphSAGE
+  under heavy edge deletion" but not a certified-robustness claim at realistic budgets.
+- The bound used is simple and valid, not the tightest. Tighter certificates exist (sparsity-aware smoothing,
+  Bojchevski et al. 2020; locality-aware collective certificates, Schuchardt et al. 2021) and could raise the
+  radii; not run here.
+
+Caveats
+- Certified with respect to the smoothed classifier, not the deployed (unsmoothed) voteQ7d.
+- alpha is per node (no correction across nodes).
+- Members were trained on the clean graph; this is an evasion certificate, not a poisoning one.
+
+Codex fact-check (2027-01-01): all numbers, signs and significance wording confirmed. Codex claimed the overlap
+should be (1-KEEP)^(|R|+|D|). Rejected after re-deriving: the two distributions share support only on subsets S of
+the common edges E\D; there mu(S) = P_shared(S)(1-KEEP)^|D| and nu(S) = P_shared(S)(1-KEEP)^|R|, so
+sum_S min(mu, nu) = (1-KEEP)^max(|R|,|D|). The sum version is valid but looser. Wording fix applied: the budget is
+max(insertions, deletions), i.e. up to 6 of each, not 6 flips in total.

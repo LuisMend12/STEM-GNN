@@ -1,0 +1,47 @@
+Qwen2.5-32B features (rerun on L40, gpu43) - analysis
+=====================================================
+Source: qwen32_raw.txt (report job 36682582, 240 check tasks 36682581, features 36682580).
+
+Feature health
+- Job ran on 2x NVIDIA L40 (gpu43), bfloat16, batch 8, masked mean of last hidden state.
+- Cora and Citeseer: nonfinite_after_batch = 0, rows_with_nonfinite_padding = 0, still_nonfinite = [].
+  dim 5120. Not shown by this report alone, but by the earlier diagnostics: v2 (masked pooling) on gpu22
+  still gave 2,618/2,708 non-finite Cora rows, NaN appeared from layer 1 even on 4-token inputs, and the
+  same model was all finite on an L40. So the earlier failure is tied to the 32B bf16 run on gpu22;
+  the masked pooling is a safeguard, not the fix.
+
+Protocol: 12 non-seed-0 graphs per dataset, TRUE test labels, paired t intervals, not adaptive.
+Attacks: clean, meta, sa1, sa2, rand, st80, stall, vatk (same as previous size-curve reports).
+
+1. Text-only MLP size curve (clean; MLPs ignore the graph)
+   Cora     mlpQ 72.76 -> mlpQ7 74.47 -> mlpQ14 74.67 -> mlpQ32 75.10 (rises, small steps after 7B)
+   Citeseer mlpQ 69.60 -> mlpQ7 70.73 -> mlpQ14 70.58 -> mlpQ32 70.36 (peaks at 7B)
+   mlpQ32 - mlpQ7: Cora +0.63 [+0.07, +1.19] p=0.031 (8/12); Citeseer -0.37 [-1.82, +1.08] p=0.59 (6/12).
+
+2. Vote arm (voteQ32 - voteQ7), all 8 conditions
+   Cora: between -0.35 and +0.17; no interval excludes 0.
+   Citeseer: between -0.86 and +0.17; no interval excludes 0. Largest: vatk -0.86 [-1.75, +0.03] p=0.058.
+   Worst case: Cora voteQ32 79.00 vs voteQ7 78.88; Citeseer 71.86 vs 72.72.
+
+3. voteQ32 vs text-free voteC
+   Cora: significant gain in all 8 conditions (+0.85 to +2.72).
+   Citeseer: no condition significant (-0.01 to +0.95); vatk +0.95 p=0.061.
+
+Verdict on the learner's prediction ("32B should be better"; tested as Citeseer mlpQ32 - mlpQ7 > 0):
+   WRONG on the mean (-0.37). The interval [-1.82, +1.08] includes 0, so 32B is not shown to be better,
+   and not shown to be worse either. On Cora the 32B MLP is slightly better (+0.63), but the gain does
+   not reach the vote arm on either dataset.
+
+Reading
+- Scaling the labeler past 7B gives at most ~0.6 points of text-only accuracy (Cora) and nothing on Citeseer.
+- The defence's accuracy is insensitive to labeler size from 7B to 32B; Qwen-7B stays the default labeler.
+- The supervised mlpA labeler (+1.43 / +1.83 over mlpQ7, labeler analysis) moved the text MLP more than
+  a 4.5x larger LLM did.
+
+Caveats
+- Confound: 32B and 14B use bfloat16 (14B: progress.md, Qwen-14B decision entry), 7B uses float32. The size effect cannot be separated from dtype.
+- 12 graphs per dataset; intervals near +/-1 point, so effects below ~1 point cannot be ruled out.
+- Non-adaptive attacks only; not a worst-case robustness claim.
+
+Codex fact-check (2027-01-01): all numbers confirmed; three wording fixes applied (gpu22 cause cited
+to earlier diagnostics, 14B dtype sourced, verdict softened to 'WRONG on the mean').

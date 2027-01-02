@@ -1,0 +1,20 @@
+Gap 3a: D20's attack aimed at mlpA (aatk) vs at mlpQ7 (fatk); poisoning, members retrained on the attacked graph.
+TRUE test labels for scoring. 12 non-seed-0 graphs per dataset.
+
+# cora: 12 graphs; flips per graph 1056
+  kind       plain     mlpQ7      mlpA   voteQ7d    voteAd
+  fatk       76.50     74.47     75.91     76.94     78.65
+  aatk       76.53     74.47     75.91     78.05     77.45
+  READING HOLDS: voteAd(aatk) - voteAd(fatk) -1.20 [-1.50, -0.90] p=0.0000 wins 0/12
+  LABELER GAIN UNCLEAR: voteAd(aatk) - voteQ7d(fatk) +0.51 [-0.21, +1.23] p=0.1501 wins 8/12
+  voteQ7d(aatk) - voteQ7d(fatk) +1.12 [+0.57, +1.66] p=0.0009 wins 11/12
+  voteAd(aatk) - mlpA +1.54 [+0.91, +2.16] p=0.0002 wins 11/12
+
+# citeseer: 12 graphs; flips per graph 845
+  kind       plain     mlpQ7      mlpA   voteQ7d    voteAd
+  fatk       72.69     70.73     72.57     73.44     74.49
+  aatk       72.91     70.73     72.57     74.02     73.97
+  READING HOLDS: voteAd(aatk) - voteAd(fatk) -0.51 [-1.10, +0.08] p=0.0812 wins 3/12
+  LABELER GAIN UNCLEAR: voteAd(aatk) - voteQ7d(fatk) +0.53 [-0.28, +1.34] p=0.1777 wins 8/12
+  voteQ7d(aatk) - voteQ7d(fatk) +0.58 [-0.10, +1.26] p=0.0881 wins 8/12
+  voteAd(aatk) - mlpA +1.41 [+0.97, +1.84] p=0.0000 wins 12/12
